@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  quantity, start,
+  candles, quantity, start,
   restore,
   trade,
   worth,
@@ -51,4 +51,12 @@ test('sector news affects related firms, leaves unrelated firms flat at neutral 
 test('custom order sizes cannot fall through to Max',()=>{
   for(const text of ['','0','-2','1e2','0.7','abc','1234567890123'])assert.equal(quantity(text),null)
   assert.equal(quantity('007'),7)
+})
+
+test('rolling candles derive actual extrema and reuse the previous closing quote',()=>{
+  assert.deepEqual(candles([10,6,14,12,8,5,9],3),[
+    {open:10,high:14,low:6,close:12},{open:12,high:12,low:5,close:9}
+  ])
+  assert.equal(candles(start().positions[0].history,6).length,4)
+  assert.throws(()=>candles([1,2],0))
 })

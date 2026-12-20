@@ -3,7 +3,7 @@ import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
-  quantity,advance,
+  candles,quantity,advance,
   equipment,
   firms,
   install,
@@ -135,6 +135,13 @@ function notice(message: string) {
   clearTimeout(timer);
   timer = window.setTimeout(() => (el("notice").hidden = true), 3100);
 }
+let stride=1
+const periods=document.querySelectorAll<HTMLButtonElement>('[data-stride]')
+periods.forEach(b=>b.onclick=()=>{
+  stride=Number(b.dataset.stride)
+  periods.forEach(p=>p.setAttribute('aria-pressed',String(p===b)))
+  chart()
+})
 function chart() {
   const points = game.positions[selected].history;
   const ctx = (el("chart") as HTMLCanvasElement).getContext("2d")!;
@@ -144,14 +151,15 @@ function chart() {
   ctx.clearRect(0, 0, 680, 240);
   ctx.fillStyle = "#254056";
   for (let i = 0; i < 6; i++) ctx.fillRect(0, 19 + i * 40, 680, 2);
-  for (let i = 1; i < points.length; i++) {
-    const a = y(points[i - 1]),
-      b = y(points[i]),
-      x = 28 * i - 12;
-    ctx.fillStyle = a >= b ? "#61e7b0" : "#ff8986";
-    ctx.fillRect(x - 1, Math.min(a, b) - 9, 2, Math.abs(a - b) + 18);
-    ctx.fillRect(x - 9, Math.min(a, b), 18, Math.max(3, Math.abs(a - b)));
-  }
+  const bars=candles(points,stride)
+  const gap=680/bars.length,width=Math.min(66,gap*.64)
+  bars.forEach(({open,close,low,high},i)=>{
+    const a=y(open),b=y(close),x=gap*(i+.5)
+    ctx.fillStyle=close>=open?'#61e7b0':'#ff8986'
+    ctx.fillRect(x-2,y(high),4,Math.max(2,y(low)-y(high)))
+    ctx.fillRect(x-width/2,Math.min(a,b),width,Math.max(3,Math.abs(a-b)))
+  })
+  el('chart').setAttribute('aria-label',bars.length+' candles, '+(stride*3)+' seconds each. Range '+money(low)+' to '+money(high))
 }
 const orderSize = (buy: boolean) =>
   amount===null?0:amount ||
@@ -222,6 +230,7 @@ function market() {
   el("headline").textContent = game.news;
   el("owned").textContent =
     p.qty + " shares held  ·  P/L " + money(p.qty * price - p.basis);
+  el("positionValue").textContent="Position "+money(p.qty*price)
   const limit=Math.floor(game.cash/price)
   custom.setAttribute("aria-invalid",String(amount===null))
   const estimate=el('estimate')

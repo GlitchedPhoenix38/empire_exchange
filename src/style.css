@@ -591,3 +591,9 @@ header .pause{min-width:44px}
 #quantity{width:60%;min-width:0;padding:6px;border:1px solid #54728d;background:#11253e;color:white;text-align:right;border-radius:7px;font-size:16px;min-height:40px}
 #quantity[aria-invalid=true]{border-color:#ef837a}
 #estimate{overflow-wrap:anywhere}
+
+.period{display:flex;gap:5px;margin-top:5px}
+.period button{padding:4px 10px;font-size:.85rem;min-width:46px;min-height:38px}
+.period [aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#194943}
+#positionValue{font-size:.86rem;color:#c2d2e6}
+@media(max-height:450px){.graph #chart{max-height:17dvh}}

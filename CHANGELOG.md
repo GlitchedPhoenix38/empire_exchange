@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.3 · 2026-12-20 · Rolling candlesticks
+
+Replaced terminal chart decorations with open, high, low and close values derived from actual simulated quotes. Select 3, 9 or 18 seconds per candle over the latest 24 moves. Added marked position value to the order section.
+
+Passed 13 tests and production build. Checked extrema, shared boundaries and interval validation. Chromium 1050×640 and emulated 844×390 switched through all three periods, verified 8, 4 and 24 bars, traded, upgraded and reloaded. Inspected short landscape layout.
+
+Files · `package-lock.json`, `index.html`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`. No files removed.
+
 ## V1.2 · 2026-12-20 · Custom share orders
 
 Added numeric share entry alongside presets, separate maximum buy and sell sizes and clear affordability feedback. Empty or invalid entries disable both buttons and cannot become a Max order.

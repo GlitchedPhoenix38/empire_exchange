@@ -218,3 +218,13 @@ export function quantity(text:string){
   if(!/^\d{1,12}$/.test(text))return null
   return Number(text)||null
 }
+
+export function candles(points:number[],stride:number){
+  if(![1,3,6].includes(stride))throw Error("Unsupported candle interval")
+  const bars=[]
+  for(let i=0;i<points.length-1;i+=stride){
+    const slice=points.slice(i,i+stride+1)
+    bars.push({open:slice[0],close:slice.at(-1)!,low:Math.min(...slice),high:Math.max(...slice)})
+  }
+  return bars
+}

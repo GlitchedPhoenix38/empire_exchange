@@ -73,11 +73,16 @@
         <section class="graph">
           <small id="ticker"></small>
           <div><b id="price"></b> <span id="change"></span></div>
+          <div class="period" aria-label="Candle length">
+            <button data-stride="1" aria-pressed="true">3s</button>
+            <button data-stride="3" aria-pressed="false">9s</button>
+            <button data-stride="6" aria-pressed="false">18s</button>
+          </div>
           <canvas id="chart" width="680" height="240"></canvas
           ><div class="bounds"><span id="low"></span><span id="high"></span></div><span id="headline"></span>
         </section>
         <section class="orders">
-          <small id="orderLabel"></small><div id="owned"></div>
+          <small id="orderLabel"></small><div id="owned"></div><div id="positionValue"></div>
           <div class="qty">
             <button>1</button><button>10</button><button>100</button
             ><button>Max</button>
