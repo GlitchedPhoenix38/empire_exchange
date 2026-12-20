@@ -116,6 +116,9 @@ function portfolio(){
 }
 function hud() {
   if(holdings.open)portfolio()
+  el("intro").hidden=!game.guided||game.step>=3
+  button("resumeGuide").hidden=game.guided||game.step>=3
+  button("interact").classList.toggle("highlight",!el("intro").hidden)
   el('income').textContent=game.upgraded?'+$4/s':'$0/s'
   el('level').textContent=game.step===4?'Founder':'Lv. '+(1+game.step)
   ;(el('xp') as HTMLProgressElement).value=game.step
@@ -255,6 +258,29 @@ function risk(){
   })
   el("exposure").textContent=sector+" holdings · "+money(exposure)
 }
+function teach(){
+  const enabled=game.guided && game.step<3
+  el("coach").hidden=!enabled
+  for(const id of ["buy","sell","upgrade"])button(id).classList.remove("highlight")
+  if(!enabled)return
+  const action=button("hintAction")
+  const owned=game.positions.findIndex(p=>p.qty>0)
+  const needsCash=game.step===2 && button("upgrade").disabled
+  const sell=game.step===1 || needsCash
+  const focus=sell ? (game.positions[selected].qty ? selected : owned) :
+    firms.findIndex((_,i)=>quote(game,i)<=game.cash)
+  const target=sell?"sell":game.step===0?"buy":"upgrade"
+  const ready=!button(target).disabled
+  el("guideStep").textContent="Desk guide · "+(game.step+1)+" / 3"
+  action.hidden=ready || focus<0
+  action.textContent=focus>=0?"Select 1 "+firms[focus].code:""
+  action.onclick=()=>rows[focus]?.click()
+  if(ready)button(target).classList.add("highlight")
+  el("lesson").textContent=target==="buy"?
+    (ready?"Check the total, then buy. Prices can fall.":"Choose a share you can afford."):
+    sell ? (needsCash?"Sell shares to free up $350.":ready?"Sell to lock in a gain or loss. Check P/L first.":"Select a share you hold to sell it."):
+    worth(game)<equipment?"Recover your shortfall to fund the monitor.":"Install a second screen for $12 every 3 seconds."
+}
 function market() {
   const p = game.positions[selected],
     price = quote(game, selected);
@@ -304,6 +330,7 @@ function market() {
     : game.cash < equipment
       ? "Sell holdings for $350"
       : "Second monitor · " + money(equipment);
+  teach();
   chart();
 }
 function complete(message: string) {
@@ -389,6 +416,15 @@ function launch() {
       auto = true;
     }
   }
+
+  function guide(on:boolean){
+    game.guided=on
+    save();hud()
+    if(terminal.open)teach()
+    if(menu.open)menu.close()
+  }
+  button("skipDesk").onclick=button("skipOffice").onclick=()=>guide(false)
+  button("resumeGuide").onclick=()=>guide(true)
   button('assets').onclick=()=>{
     reset();portfolio();holdings.showModal()
   }
@@ -413,7 +449,10 @@ function launch() {
       b.addEventListener("click", () => b.closest("dialog")!.close()),
     );
   button("pause").onclick = pause;
-  button("interact").onclick = interact;
+  button("interact").onclick = ()=>{
+    interact()
+    if(game.guided && game.step<3)pendingOpen=auto
+  }
   addEventListener("keydown", (e) => {
     if (terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;

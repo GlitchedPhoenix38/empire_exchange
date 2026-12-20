@@ -59,6 +59,9 @@
       <button id="interact"></button>
       <div id="tip"></div>
     </div>
+    <div id="intro" hidden>
+      <button id="skipOffice">Skip guide</button>
+    </div>
     <div class="news card">
       <small>Market wire</small><span id="wire"></span>
     </div>
@@ -71,6 +74,10 @@
         </div>
         <strong id="funds"></strong
         ><button class="close" aria-label="Close trading desk">×</button>
+      </div>
+      <div class="coach" id="coach" hidden>
+        <div><small id="guideStep"></small><span id="lesson"></span></div>
+        <button id="hintAction"></button><button id="skipDesk">Skip guide</button>
       </div>
       <div class="layout">
         <section class="watch"><small>Market watch</small><div id="list"></div></section>
@@ -140,6 +147,7 @@
         Buy a share, sell when ready and install a second screen for a steady
         income. All companies and money are fictional.
       </p>
+      <button id="resumeGuide">Resume guide</button>
       <p id="storage"></p>
       <button class="green close">Resume</button>
     </dialog>

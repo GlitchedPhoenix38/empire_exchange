@@ -619,3 +619,22 @@ header .pause{min-width:44px}
 #balance{margin-bottom:5px}
 #returns{color:#cfdef1;font-size:.92rem}
 @media(min-width:601px) and (max-height:480px){footer>div{display:flex;align-items:center;gap:10px}}
+
+#intro{position:fixed;bottom:calc(7% + 90px);left:50%;transform:translateX(-50%)}
+#intro button,#skipDesk{background:#0a1a30de;color:#f3dcad;font-size:.85rem;padding:6px 10px}
+.coach:not([hidden]){display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px 10px;border:1px solid #fddc9059;border-radius:10px;background:linear-gradient(110deg,#473926,#1a293d 75%);font-size:.89rem}
+.coach div{margin-right:auto}
+.coach button{flex-shrink:0;padding:6px 9px}
+.highlight{outline:2px solid #ffda81;outline-offset:2px}
+@media(pointer:coarse),(max-width:760px){
+ #intro{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-height:450px){
+ .coach:not([hidden]){padding:2px 7px;margin-bottom:4px}
+ .coach button{min-height:36px}
+ #terminal:has(.coach:not([hidden])) #chart{max-height:11dvh}
+}
+@media(max-width:600px){
+ .coach:not([hidden]){flex-wrap:wrap}
+ .coach div{flex:1 1 145px}
+}

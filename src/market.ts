@@ -146,7 +146,8 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 4,
+    marketVersion: 5,
+    guided: true,
     realized: 0,
     dividends: 0,
     activity: [] as Entry[],
@@ -180,7 +181,7 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>4)throw new RangeError("Newer market")
+  if(s?.marketVersion>5)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -191,8 +192,10 @@ export function restore(raw: string | null): Game {
   }
   if (s?.marketVersion===3)
     Object.assign(s,{marketVersion:4,realized:0,dividends:0,activity:[]})
+  if(s?.marketVersion===4)
+    Object.assign(s,{marketVersion:5,guided:s.step===0})
   if (
-    s?.version === 1 && s.marketVersion===4 &&
+    s?.version === 1 && s.marketVersion===5 && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&

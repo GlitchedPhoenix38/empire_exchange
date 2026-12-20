@@ -23,3 +23,7 @@ The market clock determines phase and shock duration. Store the selected event i
 ## V1.5 · Market format 4
 
 Persist signed realized profit and nonnegative dividends in cents. Keep the latest 40 buys, sells and dividend payments in chronological order. A record stores tick, issuer index, kind, share count, per-share cents and sale profit. Existing saves lack historical trades, so new counters start at zero on migration. Current holdings, cost basis and cash remain unchanged.
+
+## V1.6 · Market format 5
+
+The guided flag belongs to the saved office. Migration enables hints for unstarted offices and leaves players who already traded in control. Tutorial progress uses the existing objective counter, so hiding or resuming instructions never changes cash, inventory or rewards.

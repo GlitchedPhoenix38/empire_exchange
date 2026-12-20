@@ -147,3 +147,16 @@ test('older portfolios start fresh realized totals without changing open losses'
   assert.equal(loaded.activity.length,1)
   assert.equal(loaded.dividends,0)
 })
+test('skipping guidance never skips objectives or changes existing trades',()=>{
+  const g=start()
+  g.guided=false
+  const loaded=restore(JSON.stringify(g))
+  assert.deepEqual(loaded,g)
+  assert.equal(trade(loaded,0,1,true).bonus,10000)
+  delete loaded.guided
+  loaded.marketVersion=4
+  const migrated=restore(JSON.stringify(loaded))
+  assert.equal(migrated.guided,false)
+  assert.equal(migrated.step,1)
+  assert.equal(migrated.positions[0].qty,1)
+})
