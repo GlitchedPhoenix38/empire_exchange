@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.9 · 2026-12-20 · Office browser regression checks
+
+Added a repeatable desktop and touch smoke test. Compact balances preserve space on phones and Portfolio shows the full amount. Market timing now handles low frame rates separately from movement and discards time away from the tab. Reset interrupted camera drags.
+
+Passed 9 tests, production build and five Chromium layouts (1280×720, 800×450, touch emulation at 667×375, 360×740 with resize and 1024×768). Checked trading, upgrade, reload, billion-dollar balances, overflow and pause. Fixed the QA script’s optional dependency lookup after an initial import failure. Real device sign-off pending.
+
+Files · `package.json`, `package-lock.json`, `src/main.ts`, `src/style.css`, `qa/browser.mjs`. No files removed.
+
 ## V0.8 · 2026-12-20 · Sound and graphics settings
 
 Added on-device preferences, optional synthesized button clicks and a lower graphics mode with capped resolution, shadows off and simplified lighting. Progress and preferences use separate keys.

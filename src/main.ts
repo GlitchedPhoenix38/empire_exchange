@@ -26,6 +26,12 @@ const money = (n: number) =>
     currency: "USD",
     minimumFractionDigits: n % 100 ? 2 : 0,
   }).format(n / 100);
+const compact=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',notation:'compact',maximumFractionDigits:1})
+function balance(id:string,n:number){
+  const label=el(id)
+  label.title=money(n)
+  label.textContent=n>=1000000?compact.format(n/100):label.title
+}
 function storage(){
   try {return window.localStorage} catch {return null}
 }
@@ -100,8 +106,8 @@ function hud() {
   el('income').textContent=game.upgraded?'+$4/s':'$0/s'
   el('level').textContent=game.step===4?'Founder':'Lv. '+(1+game.step)
   ;(el('xp') as HTMLProgressElement).value=game.step
-  el("cash").textContent = money(game.cash);
-  el("worth").textContent = money(worth(game));
+  balance("cash",game.cash)
+  balance("worth",worth(game))
   el("wire").textContent = game.news;
   el("chapter").textContent =
     game.step < 4
@@ -270,6 +276,7 @@ function launch() {
   const stick = el("stick");
   function reset() {
     pendingOpen=false;
+    drag=undefined;
     keys.clear();
     path = [];
     auto = false;
@@ -336,6 +343,7 @@ function launch() {
   addEventListener("keyup", (e) => keys.delete(e.code));
   addEventListener("blur", reset);
   document.addEventListener("visibilitychange", () => {
+    last=performance.now()
     if (document.hidden) {
       reset();
       save();
@@ -389,10 +397,11 @@ function launch() {
   let last = performance.now(),
     elapsed = 0;
   function draw(time: number) {
-    const dt = Math.min(0.1, (time - last) / 1000);
+    const activeSeconds=Math.max(0,Math.min(1,(time-last)/1000))
+    const dt = Math.min(0.1,activeSeconds);
     last = time;
     if (!menu.open && !recovery.open && !document.hidden) {
-      elapsed += dt;
+      elapsed += activeSeconds;
       if (elapsed >= 3) {
         elapsed -= 3;
         const bonus = advance(game);

@@ -40,3 +40,9 @@ Passed 9 tests and production build. Chromium touch emulation at 640×320 and 36
 ## V0.8
 
 Passed 9 tests and production build. Chromium at 1050×640 and emulated touch 844×390 checked pause across a market interval, settings persistence through reload and a purchase with low graphics and effects muted. Audio playback was not assessed by ear.
+
+## V0.9
+
+Passed 9 tests, production build and five Chromium layouts (1280×720, 800×450, touch emulation at 667×375, 360×740 with resize and 1024×768). Checked trading, upgrade, reload, billion-dollar balances, overflow and pause. Fixed the QA script’s optional dependency lookup after an initial import failure. Real device sign-off pending.
+
+In an isolated checkout, run `npm ci`, `npm run build`, `npm install --no-save --package-lock=false playwright@1.62.1`, `npx playwright install chromium` and `node qa/browser.mjs`. Optional CHROME_PATH selects a local Chromium executable. Keep port 4288 free. Tests use fresh browser contexts and sample balances.
