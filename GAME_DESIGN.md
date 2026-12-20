@@ -36,3 +36,7 @@ The highlighted walk button routes to the terminal. Follow the gold outline thro
 ## Starter suite · planning view
 
 Office or B lifts the camera over an eight-by-six floor. Columns run A–H from the shelf to the right edge and rows run 1–6 from the desk wall toward the entrance. The selection is a real ray intersection with the ground. The founder stays in place while market time continues. Exit using Done, Escape or B to return to the previous camera.
+
+## V2.2 · Starter furnishings
+
+Furnish opens a touch and keyboard accessible catalog. An inspected tile becomes the starting point for the preview. Without a selection, an owned item starts at its saved position and a new item starts at a suggested tile. Rotate or R turns the footprint. Arrow keys move one tile. The highlighted gold ring in front of the workstation chair reserves space for staff access. A blocked move, Cancel or leaving planning discards the preview. The catalog shows the price or Move for each owned item. The workstation mirrors the selected stock. The founder still trades at the original desk. Recruitment follows in V2.3.

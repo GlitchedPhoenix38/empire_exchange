@@ -27,7 +27,7 @@
       <div class="stats card">
         <div><small>Cash</small><strong id="cash"></strong></div>
         <div><small>Net worth</small><strong id="worth"></strong></div>
-        <div class="passive"><small>Desk income</small><strong id="income"></strong></div>
+        <div class="passive"><small>Office income</small><strong id="income"></strong></div>
       </div>
       <div class="row"><button id="camera" class="card">Follow</button><button class="card pause" id="pause" aria-label="Pause game">
         <svg width="20" viewBox="0 0 20 20" fill="currentColor">
@@ -49,14 +49,27 @@
     <div id="plan" hidden>
       <div class="card" id="suite"><small>Office plan</small><b>Starter suite · 8 × 6 m</b></div>
       <div class="card" id="planBar">
-        <div><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
-        <button id="planter">Planter · Free</button>
-        <button id="turn" hidden aria-label="Rotate planter">Rotate</button>
+        <div aria-live="polite"><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
+        <button id="furnish" aria-haspopup="dialog">Furnish</button>
+        <button id="turn" hidden aria-keyshortcuts="R">Rotate</button>
         <button id="cancelPlan" hidden>Cancel</button>
         <button id="place" hidden class="green">Place</button>
         <button id="done" class="green">Done</button>
       </div>
     </div>
+    <dialog id="catalog" aria-labelledby="catalogTitle">
+      <div class="title">
+        <div><small>Starter suite · One of each</small><h1 id="catalogTitle">Furnish office</h1></div>
+        <button class="close" aria-label="Close furnishings">×</button>
+      </div>
+      <div id="choices">
+        <button id="workstation"><svg viewBox="0 0 32 32"><path d="M3 27V16h26v11M3 20h26M16 16v-4M8 4h16v8H8zM22 20v7h7"/></svg></button>
+        <button id="server"><svg viewBox="0 0 32 32"><path d="M5 4h22v24H5zM5 12h22M5 20h22M9 8h1m3 0h2M9 16h1m3 0h2M9 24h1m3 0h2"/></svg></button>
+        <button id="cabinet"><svg viewBox="0 0 32 32"><path d="M6 4h20v24H6zM6 16h20M13 9h6m-6 12h6"/></svg></button>
+        <button id="planter"><svg viewBox="0 0 32 32"><path d="M5 18h22l-3 10H8zM16 18Q13 5 26 4q0 11-10 11M16 16Q5 16 5 7q9 0 11 9"/></svg></button>
+      </div>
+      <p>Preview first. Pay only when you place. Move owned items for free.</p>
+    </dialog>
     <dialog id="holdings" aria-labelledby="portfolioTitle">
       <div class="title"><div><small>Aurelia Exchange</small><h1 id="portfolioTitle">Portfolio</h1></div><button class="close" aria-label="Close portfolio">×</button></div>
       <div id="breakdown"></div>

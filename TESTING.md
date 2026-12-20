@@ -134,3 +134,15 @@ Use QA_LITE=1 and QA_SCALE=0.4 with node qa/browser.mjs on slow software WebGL h
 ## V2.2 partial
 
 36 Node tests and both production builds passed. Checked chair access, collisions, cancelled quotes, free moves, recovery, income, migration and backup preservation. Browser verification awaits the catalog and models.
+
+## Office regression procedure
+
+Run node qa/office.mjs against the standalone production build. The desktop path uses B, arrows, R, Escape and mouse clicks. The touch path uses the Office and Furnish controls. Both paths must reject a blocked preview, restore a saved planter at F5 after cancelling a move to G4, cancel a paid preview, charge once on purchase, rotate the owned cabinet for free, and keep all four items across reload. Check income, Portfolio and trading access. QA_CAPTURE=1 also saves the catalog and furnished suite for review.
+
+## V2.2
+
+37 Node tests, standalone and CrazyGames builds, and all six browser scripts passed. Checked trading and recovery in both builds, nested handoff, official SDK local mode, platform mute, the 45 ms click and the saved sound switch. In Chromium the 1100×675 laptop and 667×375 touch workflows placed and restored all four items. Touch purchasing ran at 360×740. Checked controls down to 320×568 and 568×320. Full-resolution workstation purchases also passed at 1366×768 and 844×390. All 82 valid V2.1 planter layouts migrated and the V2.1 client protected newer saves. Software WebGL and emulated touch only. Vite still warns about a 536 kB chunk. No upload or private preview.
+
+Run node qa/audio.mjs after the local CrazyGames production build with port 4296 free. The script intercepts the SDK, checks one short non-looping buffer, verifies mute and confirms the touch setting persists. This checks playback behavior programmatically. It does not assess audible quality.
+
+The five-layout smoke test and trading checks used low graphics and device scales 0.4–0.45. Office and audio checks used 0.5. Additional standard graphics checks used scale 1. For rollback testing, load the V2.1 SaveSlot from 1907cef in an isolated folder. Enumerate the 192 anchor and orientation pairs, save each valid layout, migrate it with V2.2 and confirm the old slot reports future without changing either record.

@@ -1,9 +1,10 @@
 import {platform} from "./platform"
 import { preferences } from "./preferences";
-import {desk,route,type Point,inspectTile,type Placement,validPlan,clear} from "./navigation";
+import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
+  furnishings,quotePlacement,placeItem,income,
   candles,quantity,advance,outlook,contract,settle,invoices,
   equipment,
   firms,
@@ -38,6 +39,7 @@ function balance(id:string,n:number){
 function storage(){
   try {return window.localStorage} catch {return null}
 }
+const catalog=el("catalog") as HTMLDialogElement
 const slot=new SaveSlot(platform.progress)
 const recovery=el("recovery") as HTMLDialogElement
 let game=slot.game
@@ -59,7 +61,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){platform.play(false);job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){platform.play(false);catalog.close();job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -104,6 +106,10 @@ function portfolio(){
     }
   })
   if(game.upgraded)line('Second monitor',equipment)
+  for(const {kind} of game.layout){
+    const item=furnishings[kind]
+    if(item.cost)line(item.name,item.cost)
+  }
   el("returns").textContent="Realized "+money(game.realized)+" · Dividends "+money(game.dividends)
   el("entries").replaceChildren(...game.activity.slice().reverse().map(e=>{
     const row=document.createElement("div")
@@ -123,7 +129,7 @@ function hud() {
   el("intro").hidden=!game.guided||game.step>=3
   button("resumeGuide").hidden=game.guided||game.step>=3
   button("interact").classList.toggle("highlight",!el("intro").hidden)
-  el('income').textContent=game.upgraded?'+$4/s':'$0/s'
+  el('income').textContent=income(game)?'+'+money(income(game)/3)+'/s':'$0/s'
   el('level').textContent=game.step===4?'Founder':'Lv. '+(1+game.step)
   ;(el('xp') as HTMLProgressElement).value=game.step
   balance("cash",game.cash)
@@ -138,7 +144,7 @@ function hud() {
   el("reward").textContent =
     game.step < 4
       ? "Reward  +" + money(rewards[game.step])
-      : "Desk income  +$12 / 3s";
+      : "Office income  +"+money(income(game))+" / 3s";
 }
 let selected = 0,
   amount:number|null = 1;
@@ -418,29 +424,71 @@ function launch() {
   let managing=false
   let preview:Placement|undefined
   let shown=game.layout
+  let inspected:Point|null=null
+  const defaults:Record<Kind,Point>={
+    planter:{x:1.5,z:1.5},workstation:{x:-1.5,z:1.5},
+    server:{x:3.5,z:.5},cabinet:{x:3.5,z:2.5}
+  }
   function renderPlan(item?:Placement){
     preview=item
-    const valid=!!item&&validPlan([item],view.pos)
+    inspected=null
+    const quote=item&&quotePlacement(game,item,view.pos)
+    const valid=!!quote&&!("error" in quote)
     for(const id of ["turn","cancelPlan","place"])button(id).hidden=!item
     button("place").disabled=!valid
-    button("done").hidden=button("planter").hidden=!!item
-    button("planter").textContent=game.layout.length?"Move planter":"Planter · Free"
-    el("planBar").classList.toggle("placing",!!item)
+    button("done").hidden=button("furnish").hidden=!!item
     view.inspect(null,false)
-    view.furnish(item??game.layout[0],!!item,valid)
-    el("cell").textContent=item?"Planter · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
-    el("cellInfo").textContent=!item?"Select a tile to check the space":valid?"Tap a tile · Free":"Blocked · select another tile"
+    view.furnish(game.layout,item,valid)
+    el("cell").textContent=item?furnishings[item.kind].name+" · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
+    const info=el("cellInfo")
+    info.classList.toggle("down",!!item&&!valid)
+    if(!quote){
+      info.textContent="Select a tile or choose Furnish"
+      return
+    }
+    info.textContent="error" in quote?quote.error:quote.owned?"Move · Free":quote.cost?
+      "After purchase · "+money(game.cash-quote.cost):"Tap a tile · Free"
+    button("place").textContent=!("error" in quote)&&quote.cost?"Place · "+money(quote.cost):"Place"
   }
   renderPlan()
-  button("planter").onclick=()=>renderPlan(game.layout[0]??{x:1.5,z:1.5,turn:0,kind:"planter"})
-  button("cancelPlan").onclick=()=>renderPlan()
+  const choices=new Map<Kind,HTMLElement>()
+  for(const kind of Object.keys(furnishings) as Kind[]){
+    const item=furnishings[kind],choice=button(kind)
+    const title=document.createElement("b"),detail=document.createElement("span"),price=document.createElement("strong")
+    title.textContent=item.name
+    detail.textContent=spans[kind]+" × 1 · "+item.detail
+    choice.append(title,detail,price)
+    choices.set(kind,price)
+    choice.onclick=()=>{
+      catalog.close()
+      const owned=game.layout.find(entry=>entry.kind===kind)
+      const {x,z}=inspected??owned??defaults[kind]
+      renderPlan({kind,x,z,turn:owned?.turn??0})
+      button("turn").focus()
+    }
+  }
+  button("furnish").onclick=()=>{
+    for(const [kind,price] of choices){
+      const owned=game.layout.some(entry=>entry.kind===kind)
+      price.textContent=owned?"Move":furnishings[kind].cost?money(furnishings[kind].cost):"Free"
+      price.classList.toggle("up",owned)
+    }
+    catalog.showModal()
+  }
+  function cancelPlan(){
+    renderPlan()
+    button("furnish").focus()
+  }
+  button("cancelPlan").onclick=cancelPlan
   button("turn").onclick=()=>{if(preview)renderPlan({...preview,turn:(preview.turn+1)%4})}
   button("place").onclick=()=>{
-    if(!preview||!validPlan([preview],view.pos))return
-    game.layout=[preview]
+    if(!preview||!placeItem(game,preview,view.pos))return
+    const name=furnishings[preview.kind].name
     shown=game.layout
     renderPlan()
-    el("cellInfo").textContent="Planter placed"
+    el("cellInfo").textContent=name+" placed"
+    button("furnish").focus()
+    hud()
     save()
   }
   function manage(on:boolean){
@@ -528,13 +576,19 @@ function launch() {
     if(game.guided && game.step<3)pendingOpen=auto
   }
   addEventListener("keydown", (e) => {
-    if (terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
+    if (catalog.open || terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
     if(e.code==="KeyB"&&!e.repeat){manage(!managing);return}
     if(managing){
       if(e.key==="Escape"){
-        if(preview)renderPlan()
+        if(preview)cancelPlan()
         else manage(false)
+      }
+      if(preview&&e.key.startsWith("Arrow")){
+        e.preventDefault()
+        const x=preview.x+Number(e.key==="ArrowRight")-Number(e.key==="ArrowLeft")
+        const z=preview.z+Number(e.key==="ArrowDown")-Number(e.key==="ArrowUp")
+        if(inspectTile({x,z}))renderPlan({...preview,x,z})
       }
       if(e.code==="KeyR"&&preview&&!e.repeat)button("turn").click()
       return
@@ -595,7 +649,14 @@ function launch() {
         if(selected)renderPlan({...preview,x:selected.x,z:selected.z})
         return
       }
-      if(selected)selected.free=selected.free&&clear(selected.x,selected.z,game.layout)
+      inspected=selected
+      if(selected){
+        const reserved:Point[]=[spawn,view.pos]
+        const station=game.layout.find(item=>item.kind==="workstation")
+        if(station)reserved.push(chairApproach(station))
+        selected.free=selected.free&&clear(selected.x,selected.z,game.layout)&&
+          reserved.every(p=>Math.abs(selected.x-p.x)>=.65||Math.abs(selected.z-p.z)>=.65)
+      }
       view.inspect(selected,!!selected?.free)
       el("cell").textContent=selected?"Tile "+selected.name:"Inspect floor"
       el("cellInfo").textContent=selected?(selected.free?"Open floor · 1 m²":"Reserved · keep clear"):"Select inside the suite"
@@ -652,6 +713,7 @@ function launch() {
         }
         save();
         hud();
+        if(preview)renderPlan(preview)
         if (terminal.open) {
           market();
           if (bonus)

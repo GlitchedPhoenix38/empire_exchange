@@ -2,7 +2,7 @@ import test from "node:test"
 import assert from "node:assert/strict"
 import {Platform} from "../src/platform.ts"
 import {SaveSlot,key,backupKey} from "../src/storage.ts"
-import {start,trade} from "../src/market.ts"
+import {start,trade,placeItem,income} from "../src/market.ts"
 
 function mock(){
   const events=[],db=new Map()
@@ -75,4 +75,30 @@ test("disabled data, network failures and timeouts never create a local primary"
     assert.equal(slot.status,"unavailable")
     assert.equal(db.size,0)
   }
+})
+
+test("a furnished suite survives a simulated portal handoff and stale clients cannot rebuy",async()=>{
+  const {sdk,db}=mock()
+  async function client(){
+    const platform=new Platform()
+    await platform.connect(async()=>sdk,()=>{})
+    return new SaveSlot(platform.progress)
+  }
+  const laptop=await client()
+  laptop.write()
+  const phone=await client()
+  const workstation={kind:'workstation',x:-1.5,z:1.5,turn:0}
+  const server={kind:'server',x:3.5,z:.5,turn:0}
+  assert.ok(placeItem(laptop.game,workstation))
+  assert.ok(placeItem(laptop.game,server))
+  laptop.write()
+  const before=db.get(key)
+  assert.ok(placeItem(phone.game,server))
+  phone.write()
+  assert.equal(phone.status,'conflict')
+  assert.equal(db.get(key),before)
+  const reloaded=await client()
+  assert.equal(reloaded.game.cash,47000)
+  assert.deepEqual(reloaded.game.layout,[workstation,server])
+  assert.equal(income(reloaded.game),300)
 })

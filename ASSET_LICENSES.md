@@ -17,3 +17,7 @@ The button sound is an original, short, filtered noise burst generated in src/pr
 ## Office planning
 
 The V2.0 floor markings and V2.1 planter are original Three.js geometry built in src/office.ts using existing procedural materials and plant shapes. The rendered game uses no pixels from the concept gallery.
+
+## V2.2 · Starter suite
+
+The workstation, server and cabinet are original Three.js geometry in src/office.ts. The screen reuses the in-game stock chart. The catalog icons are original inline SVG paths in index.html. No external models, textures, fonts or sounds were added.

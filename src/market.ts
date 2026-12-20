@@ -349,13 +349,14 @@ export function candles(points:number[],stride:number){
 }
 
 // Quoting and confirming share the same validation. The preview never mutates the office.
-export function quotePlacement(g:Game,item:Placement,player?:Point){
+type PlacementQuote={error:string}|{layout:Placement[],cost:number,owned:boolean}
+export function quotePlacement(g:Game,item:Placement,player?:Point):PlacementQuote{
   const owned=g.layout.some(existing=>existing.kind===item.kind)
   const layout=[...g.layout.filter(existing=>existing.kind!==item.kind),{...item}]
-  if(!validPlan(layout,player))return {error:"Blocked · keep aisles clear"} as const
+  if(!validPlan(layout,player))return {error:"Blocked · keep aisles clear"}
   const cost=owned?0:furnishings[item.kind].cost
-  if(cost>g.cash)return {error:"Not enough cash"} as const
-  if(cost&&!g.upgraded&&g.cash-cost<equipment)return {error:"Keep $350 for the monitor"} as const
+  if(cost>g.cash)return {error:"Not enough cash"}
+  if(cost&&!g.upgraded&&g.cash-cost<equipment)return {error:"Keep $350 for the monitor"}
   return {layout,cost,owned}
 }
 

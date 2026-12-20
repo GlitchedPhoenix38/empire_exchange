@@ -1,4 +1,4 @@
-import { clear,visible,type Point,footprint,type Placement } from "./navigation";
+import { clear,visible,type Point,footprint,type Placement,chairApproach } from "./navigation";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -367,6 +367,7 @@ export function office(canvas: HTMLCanvasElement) {
   const ctx=feed.getContext('2d')!
   const live=new T.CanvasTexture(feed)
   live.colorSpace=T.SRGBColorSpace
+  let planDirty=true
   function updateFeed(values:number[],code:string){
     ctx.fillStyle='#092036';ctx.fillRect(0,0,256,144)
     ctx.font='bold 23px sans-serif';ctx.fillStyle='#b7fbe9'
@@ -380,6 +381,7 @@ export function office(canvas: HTMLCanvasElement) {
       ctx.fillRect(i*10+11,Math.min(a,b)-6,2,Math.abs(a-b)+12)
       ctx.fillRect(i*10+9,Math.min(a,b),6,Math.max(2,Math.abs(a-b)))
     })
+    planDirty=true
     live.needsUpdate=true
   }
   const primary=screen(scene, -1.83, -2.3, 1);
@@ -480,10 +482,12 @@ export function office(canvas: HTMLCanvasElement) {
   plan.add(tile)
   plan.visible=false
   function manage(enabled:boolean){
+    planDirty=true
     plan.visible=enabled
     tile.visible=false
   }
   function inspect(point:Point|null,free:boolean){
+    planDirty=true
     tile.visible=!!point
     if(point)tile.position.set(point.x,.076,point.z)
     tile.material.color.setHex(free?0x43ffc1:0xff645e)
@@ -496,22 +500,75 @@ export function office(canvas: HTMLCanvasElement) {
   for(const x of [-.57,0,.57])plant(planter,x,.39,0,x===0?.72:.58)
   batch(planter)
   planter.visible=false
+  const workstation=group(scene)
+  box(workstation,oak,0,.79,-.17,1.88,.10,.62,.04)
+  for(const x of [-.82,.82])box(workstation,navy,x,.37,-.17,.10,.75,.56,.018)
+  box(workstation,wood,0,.6,-.41,1.68,.32,.06)
+  box(workstation,ink,0,.98,-.36,.09,.3,.08)
+  box(workstation,ink,0,1.26,-.34,.96,.54,.07,.025)
+  box(workstation,navy,0,.86,.01,.56,.035,.17,.01)
+  for(const x of [-.67,.67])box(workstation,gold,x,.87,-.22,.22,.055,.23,.012)
+  cyl(workstation,ink,0,.22,.31,.065,.4)
+  cyl(workstation,ink,0,.055,.31,.18,.06)
+  box(workstation,navy,0,.46,.27,.55,.1,.38,.05)
+  box(workstation,0x236371,0,.71,.44,.54,.51,.09,.04)
+  batch(workstation)
+  // Reuse the founder's live stock texture without creating another chart or timer.
+  const display=new T.Mesh(new T.PlaneGeometry(.89,.47),new T.MeshBasicMaterial({map:live}))
+  display.position.set(0,1.26,-.302)
+  workstation.add(display)
+
+  const server=group(scene)
+  box(server,ink,0,.60,0,.78,1.2,.76,.044)
+  box(server,navy,0,1.22,0,.8,.06,.77,.022)
+  for(let j=0;j<5;j++){
+    const y=.18+j*.21
+    box(server,navy,0,y,.39,.68,.17,.035,.012)
+    box(server,ink,-.075,y,.413,.42,.055,.012)
+    box(server,j===4?gold:0x52eab7,.23,y,.413,.07,.04,.014)
+  }
+  batch(server)
+
+  const cabinet=group(scene)
+  box(cabinet,wood,0,.50,0,.87,1,.74,.03)
+  box(cabinet,oak,0,1.02,0,.93,.08,.82,.02)
+  for(const y of [.21,.51,.81]){
+    box(cabinet,navy,0,y,.38,.78,.265,.05,.015)
+    box(cabinet,gold,0,y,.42,.24,.045,.05,.012)
+  }
+  for(let i=0;i<3;i++)box(cabinet,[navy,cream,0x367870][i],-.1+i*.04,1.10+i*.08,0,.48,.075,.36,.008)
+  batch(cabinet)
+  const furniture={planter,workstation,server,cabinet}
+  const approach=new T.Mesh(new T.RingGeometry(.17,.23,24),
+    new T.MeshBasicMaterial({color:0xffdc94,side:T.DoubleSide}))
+  approach.rotation.x=-Math.PI/2
+  plan.add(approach)
   const outline=new T.Mesh(new T.PlaneGeometry(1,1),
     new T.MeshBasicMaterial({transparent:true,opacity:.52,depthWrite:false}))
   outline.rotation.x=-Math.PI/2
   outline.visible=false
   plan.add(outline)
-  function furnish(item:Placement|undefined,preview:boolean,valid=true){
-    outline.visible=!!item&&preview
-    planter.visible=!!item
-    if(!item)return
-    const b=footprint(item)
-    planter.position.set(b.x,preview?.2:.06,b.z)
-    planter.rotation.y=-Math.PI/2*item.turn
-    outline.position.set(b.x,.083,b.z)
-    outline.scale.set(b.w-.04,b.d-.04,1)
-    outline.material.color.setHex(valid?0x36f6a7:0xff5759)
-    if(preview)tile.visible=false
+  function furnish(layout:Placement[],preview?:Placement,valid=true){
+    planDirty=true
+    for(const model of Object.values(furniture))model.visible=false
+    outline.visible=!!preview
+    approach.visible=false
+    for(const item of preview?[...layout,preview]:layout){
+      const model=furniture[item.kind],b=footprint(item)
+      model.visible=true
+      model.position.set(b.x,item===preview ? .2 : .06,b.z)
+      model.rotation.y=-Math.PI/2*item.turn
+      if(item.kind==="workstation"){
+        const point=chairApproach(item)
+        approach.position.set(point.x,.087,point.z)
+        approach.visible=true
+      }
+      if(item===preview){
+        outline.position.set(b.x,.083,b.z)
+        outline.scale.set(b.w-.04,b.d-.04,1)
+        outline.material.color.setHex(valid?0x36f6a7:0xff5759)
+      }
+    }
   }
   const target = new T.Vector3(0, 1.84, 0);
   let low=false
@@ -523,6 +580,7 @@ export function office(canvas: HTMLCanvasElement) {
     resize()
   }
   function resize() {
+    planDirty=true
     const w = innerWidth,
       h = innerHeight,
       aspect = w / h;
@@ -556,7 +614,8 @@ export function office(canvas: HTMLCanvasElement) {
     const bars=innerHeight<=540||innerWidth<=760?130:205
     const available=Math.max(.46,1-bars/innerHeight)
     const planZoom=Math.min((camera.top-camera.bottom)*available/9.25,(camera.right-camera.left)/10.6)
-    camera.zoom=T.MathUtils.damp(camera.zoom,plan.visible?planZoom:follow?1.72:zoom,8,dt)
+    camera.zoom=plan.visible&&lift>.999?planZoom:
+      T.MathUtils.damp(camera.zoom,plan.visible?planZoom:follow?1.72:zoom,8,dt)
     camera.position.set(Math.sin(yaw)*15.65,follow?7.1:10.25,Math.cos(yaw)*15.65)
     camera.position.lerp(planCamera,lift).add(aim)
     camera.lookAt(aim)
@@ -575,7 +634,11 @@ export function office(canvas: HTMLCanvasElement) {
     );
     return ray.ray.intersectPlane(plane, new T.Vector3());
   }
+  const nearDesk=()=>Math.hypot(pos.x+1.45,pos.z+1.4)<1.66
   function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number,items:Placement[]) {
+    // Low graphics can reuse the settled plan until a tile, feed or camera changes.
+    if(low&&plan.visible&&lift>.999&&!planDirty)return nearDesk()
+    planDirty=false
     const speed = (pace * dt) / Math.max(1, Math.hypot(dx, dz));
     const x = pos.x + speed * dx,
       z = pos.z + speed * dz;
@@ -592,7 +655,7 @@ export function office(canvas: HTMLCanvasElement) {
     animate(dt,pos.x-ox,pos.z-oz)
     extra.visible = upgraded;
     renderer.render(scene, camera);
-    return Math.hypot(pos.x + 1.45, pos.z + 1.4) < 1.66;
+    return nearDesk()
   }
   function computer(x:number,y:number){
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
