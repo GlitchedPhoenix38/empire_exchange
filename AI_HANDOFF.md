@@ -1,6 +1,14 @@
-# Empire Exchange · V2.8
+# Empire Exchange · V2.9 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.9 partial · 2026-12-20 · Company progression and endurance
+
+Added a self-funded progression harness covering all hires, two purchases of rooms, fully furnished offices, scheduled wages, both research projects and ten headquarters tiers. The 10,000-tick stress run saved every tick, reloaded every 25 ticks and traded across all twelve companies.
+
+64 Node tests and both builds passed. Node 24 measured 497, 512 and 497 active ticks to tier ten for Leo, Sara and Dev respectively under the three scripted paths. The long simulation took 2,769 ms here and the two serialized saves peaked at 11,294 bytes. These are simulation results only. Next measure rendered performance, rerun key browser flows and document limitations before V3.0.
+
+Files · qa/company.mjs, tests/company.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No gameplay changes or removals.
 
 ## V2.8 · 2026-12-20 · Headquarters tiers and decoration
 
