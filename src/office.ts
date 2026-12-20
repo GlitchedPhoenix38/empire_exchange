@@ -125,70 +125,84 @@ function plant(p: Parent, x: number, y: number, z: number, s: number) {
   }
 }
 function character(scene: T.Scene) {
-  const hero = group(scene, 0.7, 0, 0.5);
-  const body = group(hero),
-    skin = 0xbf7146,
-    hair = 0x38201d;
-  const legs = [],
-    arms = [];
-  for (const i of [-1, 1]) {
-    const leg = group(body, i * 0.146, 0.85, 0);
-    legs.push(leg);
-    box(leg, 0x292d40, 0, -0.35, 0, 0.244, 0.75, 0.28, 0.08);
-    box(leg, 0xfff7e7, 0, -0.736, 0.062, 0.26, 0.19, 0.418, 0.075);
-    box(leg, 0xbac4cc, 0, -0.81, 0.06, 0.265, 0.057, 0.425, 0.023);
-    const arm = group(body, i * 0.352, 1.36, 0);
-    arms.push(arm);
-    arm.rotation.z = i * 0.14;
-    box(arm, navy, 0, -0.234, 0, 0.19, 0.59, 0.24, 0.087);
-    oval(arm, skin, 0, -0.557, 0.02, 0.091, 0.134, 0.099);
-    oval(body, skin, i * 0.377, 1.81, 0, 0.076, 0.119, 0.084);
+  const hero=group(scene,.7,0,.5),body=group(hero),torso=group(body,0,.9)
+  const skin=0xc88354,hair=0x361f1c,denim=0x272f41,white=0xfffaf4
+  const legs:T.Group[]=[],knees:T.Group[]=[],arms:T.Group[]=[],eyes:T.Group[]=[]
+  for(const side of [-1,1]){
+    const thigh=group(body,.14*side,.91), calf=group(thigh,0,-.405)
+    legs.push(thigh);knees.push(calf)
+    box(thigh,denim,0,-.2,0,.24,.52,.27,.095)
+    box(calf,denim,0,-.168,0,.225,.49,.24,.083)
+    box(calf,0x404b5e,0,-.323,0,.232,.064,.25,.02)
+    box(calf,white,0,-.41,.06,.246,.164,.41,.074)
+    box(calf,0xc6cfde,0,-.48,.06,.255,.05,.42,.024)
+    for(let j=0;j<3;j++)box(calf,0xcbd6da,0,-.341,.07+j*.039,.16,.018,.014)
+    const arm=group(torso,.325*side,.538)
+    arms.push(arm)
+    arm.rotation.z=side*.146
+    box(arm,navy,0,-.122,0,.195,.436,.256,.09)
+    const elbow=group(arm,0,-.28)
+    elbow.rotation.x=-.24
+    box(elbow,navy,0,-.11,0,.18,.355,.211,.082)
+    cyl(elbow,0x42577a,0,-.241,0,.102,.079)
+    oval(elbow,skin,0,-.365,0,.08,.119,.092)
+    oval(elbow,skin,-side*.05,-.345,.064,.042,.07,.046)
+    box(torso,navy,side*.173,.313,0,.279,.72,.366,.086)
+    box(torso,0x435677,side*.102,.575,.165,.093,.24,.04,.02).rotation.z=-.43*side
+    box(torso,0x617898,side*.209,.12,.185,.105,.018,.012).rotation.z=.32*side
   }
-  box(body, navy, 0, 1.126, 0, 0.638, 0.68, 0.38, 0.109);
-  box(body, cream, 0, 1.134, 0.193, 0.18, 0.617, 0.023, 0.01);
-  cyl(body, skin, 0, 1.488, 0, 0.129, 0.2);
-  box(body, skin, 0, 1.844, 0, 0.738, 0.736, 0.662, 0.212);
-  oval(body, hair, 0, 2.096, -0.075, 0.439, 0.275, 0.4);
-  oval(body, hair, 0, 1.94, -0.216, 0.384, 0.302, 0.211);
-  for (let i = 0; i < 5; i++)
-    oval(
-      body,
-      i % 2 ? 0x4c2921 : hair,
-      -0.27 + i * 0.124,
-      2.14 + i * 0.023,
-      0.161,
-      0.154,
-      0.123,
-      0.254,
-    ).rotation.z = -0.54;
-  for (const i of [-1, 1]) {
-    oval(body, 0xfff5e5, i * 0.155, 1.852, 0.325, 0.076, 0.091, 0.022);
-    oval(body, 0x291d21, i * 0.155, 1.85, 0.344, 0.052, 0.069, 0.016);
-    oval(body, 0xffffff, i * 0.155 - 0.013, 1.88, 0.361, 0.014, 0.014, 0.007);
-    box(
-      body,
-      hair,
-      i * 0.158,
-      1.982,
-      0.321,
-      0.161,
-      0.042,
-      0.032,
-      0.014,
-    ).rotation.z = i * 0.09;
+  box(torso,white,0,.298,0,.347,.696,.37,.07)
+  cyl(torso,skin,0,.697,0,.132,.19)
+  const head=group(torso,0,.734),face=group(head)
+  box(face,skin,0,.287,0,.692,.694,.642,.234)
+  oval(face,hair,0,.578,-.072,.39,.231,.407)
+  oval(face,hair,0,.403,-.197,.371,.32,.198)
+  for(const side of [-1,1]){
+    oval(face,skin,side*.344,.259,.01,.078,.105,.077)
+    oval(face,hair,side*.315,.465,-.013,.067,.193,.163)
+    const eye=group(head,side*.148,.30,.307)
+    eyes.push(eye)
+    oval(eye,white,0,0,0,.075,.083,.022)
+    oval(eye,0x40241d,0,0,.015,.054,.070,.018)
+    oval(eye,ink,0,0,.025,.036,.049,.014)
+    oval(eye,white,-.012,.023,.039,.013,.013,.006)
+    box(face,hair,side*.151,.417,.299,.156,.044,.036,.017).rotation.z=-side*.08
   }
-  oval(body, 0xcf8058, 0, 1.761, 0.339, 0.046, 0.045, 0.043);
-  const smile = mesh(
-    body,
-    new T.TorusGeometry(0.085, 0.01, 5, 14, 1.85),
-    0x633321,
-    0,
-    1.72,
-    0.329,
-  );
-  smile.rotation.z = 3.79;
-  hero.rotation.y = 0.36;
-  return { hero, body, legs, arms };
+  // Swept locks across the brow, with a shorter tapered side part.
+  for(let i=0;i<4;i++){
+    const lock=oval(face,i%2?0x4a2a21:0x543228,-.05,.588+i*.05,.252-i*.077,.342-i*.015,.097,.147)
+    lock.rotation.z=.28;lock.rotation.y=.16
+  }
+  oval(face,hair,.277,.551,.154,.113,.11,.177).rotation.z=-.58
+  oval(face,0xd89364,0,.206,.321,.047,.046,.042)
+  mesh(face,new T.TorusGeometry(.096,.01,5,14,1.85),0x67372a,0,.203,.304).rotation.z=3.79
+  hero.rotation.y=.14
+  let stride=0,phase=0,weight=0
+  function animate(dt:number,dx:number,dz:number){
+    const travel=Math.hypot(dx,dz)
+    phase+=dt
+    if(travel>0){
+      const diff=Math.atan2(dx,dz)-hero.rotation.y
+      hero.rotation.y+=Math.atan2(Math.sin(diff),Math.cos(diff))*(1-Math.exp(-16*dt))
+      stride+=travel*4.45
+    }
+    weight=T.MathUtils.damp(weight,travel>0?1:0,12,dt)
+    const swing=Math.sin(stride)*weight,idle=(1-weight)*Math.sin(phase*2.5)
+    for(let i=0;i<2;i++){
+      const sign=i===0?1:-1
+      const bend=.70*weight*Math.max(0,Math.cos(stride)*sign)
+      legs[i].rotation.x=sign*swing*.48-bend*.46
+      knees[i].rotation.x=bend
+      arms[i].rotation.x=-sign*swing*.43+.032*idle
+      eyes[i].scale.y=1-.96*Math.max(0,1-Math.abs(phase%3.6-3.42)*11)
+    }
+    body.position.y=.054*Math.abs(swing)
+    torso.position.y=.90+.012*idle
+    torso.rotation.y=.1*swing
+    head.rotation.y=-.095*swing+.105*Math.sin(phase*1.4)*(1-weight)
+    head.rotation.x=-.105+.027*idle
+  }
+  return {hero,animate}
 }
 
 export function office(canvas: HTMLCanvasElement) {
@@ -426,7 +440,7 @@ export function office(canvas: HTMLCanvasElement) {
       -1.53 + i * 0.49,
     ).scale.x = 0.08;
   batch(room);
-  const { hero, body, legs, arms } = character(scene);
+  const { hero, animate } = character(scene);
   const target = new T.Vector3(0, 1.84, 0);
   function resize() {
     const w = innerWidth,
@@ -449,7 +463,6 @@ export function office(canvas: HTMLCanvasElement) {
   }
   resize();
   addEventListener("resize", resize);
-  let stride = 0;
   const pos = hero.position;
   function clear(x: number, z: number) {
     return (
@@ -479,19 +492,7 @@ export function office(canvas: HTMLCanvasElement) {
       oz = pos.z;
     if (clear(x, pos.z)) pos.x = x;
     if (clear(pos.x, z)) pos.z = z;
-    const travel = Math.hypot(pos.x - ox, pos.z - oz);
-    if (travel > 0) {
-      const diff = Math.atan2(dx, dz) - hero.rotation.y;
-      hero.rotation.y +=
-        Math.atan2(Math.sin(diff), Math.cos(diff)) * Math.min(dt * 16, 1);
-      stride += travel * 4.4;
-    }
-    const swing = travel > 0 ? Math.sin(stride) * 0.51 : 0;
-    for (let i = 0; i < 2; i++) {
-      legs[i].rotation.x = swing * (i === 0 ? 1 : -1);
-      arms[i].rotation.x = -legs[i].rotation.x * 0.8;
-    }
-    body.position.y = 0.045 + Math.abs(swing) * 0.12;
+    animate(dt,pos.x-ox,pos.z-oz)
     extra.visible = upgraded;
     renderer.render(scene, camera);
     return Math.hypot(pos.x + 1.45, pos.z + 1.4) < 1.66;

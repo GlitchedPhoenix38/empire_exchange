@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.3 · 2026-12-20 · Bring the founder to life
+
+Reworked the procedural founder around reference 09 with a swept fringe, detailed eyes, jacket, cuffs and sneakers. Added articulated knees and elbows, blinking, breathing, head turns and distance-driven strides blended into idle. Facing follows actual displacement.
+
+Production build and seven tests passed. Chromium reached and opened the terminal using keys at 1200×700 and emulated joystick input at 844×390.
+
+Files · `package.json`, `package-lock.json`, `src/office.ts`. No files removed.
+
 ## V0.2 · 2026-12-20 · Recoverable local saves
 
 Added a typed local save adapter with a revision envelope, legacy import, previous-good backup and explicit recovery. Older tabs pause on changes. Future saves and failed writes offer session-only play.
