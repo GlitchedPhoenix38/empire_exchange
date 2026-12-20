@@ -17,6 +17,7 @@ const el = (id: string) => document.getElementById(id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const terminal = el("terminal") as HTMLDialogElement,
   menu = el("menu") as HTMLDialogElement;
+const holdings=el("holdings") as HTMLDialogElement
 const canvas = el("world") as HTMLCanvasElement;
 const money = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -46,7 +47,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){terminal.close();menu.close();holdings.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -68,7 +69,36 @@ button('session').onclick=()=>{slot.status="session";recovery.close();saveStatus
 addEventListener('storage',e=>{
   if(e.key===key||e.key===null){slot.check();saveStatus()}
 })
+function portfolio(){
+  const list=el('breakdown')
+  list.replaceChildren()
+  function line(name:string,amount:number,profit?:number){
+    const item=document.createElement('div'),value=document.createElement('span')
+    item.className='asset'
+    value.textContent=money(amount)
+    if(profit!==undefined){
+      const gain=document.createElement('em')
+      gain.className=profit<0?'down':'up'
+      gain.textContent='Open P/L '+money(profit)
+      value.append(gain)
+    }
+    item.append(name,value);list.append(item)
+  }
+  line('Cash',game.cash)
+  game.positions.forEach((p,i)=>{
+    if(p.qty){
+      const value=p.qty*quote(game,i)
+      line(firms[i].name+' × '+p.qty,value,value-p.basis)
+    }
+  })
+  if(game.upgraded)line('Second monitor',equipment)
+  el('balance').textContent='Net worth  '+money(worth(game))
+}
 function hud() {
+  if(holdings.open)portfolio()
+  el('income').textContent=game.upgraded?'+$4/s':'$0/s'
+  el('level').textContent=game.step===4?'Founder':'Lv. '+(1+game.step)
+  ;(el('xp') as HTMLProgressElement).value=game.step
   el("cash").textContent = money(game.cash);
   el("worth").textContent = money(worth(game));
   el("wire").textContent = game.news;
@@ -235,7 +265,7 @@ function launch() {
     (stick.firstElementChild as HTMLElement).style.transform = "";
   }
   function interact() {
-    if (terminal.open || menu.open || recovery.open) return;
+    if (terminal.open || holdings.open || menu.open || recovery.open) return;
     reset();
     if (near) {
       el("receipt").textContent = targets[game.step] ?? "Office established";
@@ -246,6 +276,10 @@ function launch() {
       auto = true;
     }
   }
+  button('assets').onclick=()=>{
+    reset();portfolio();holdings.showModal()
+  }
+  button('goDesk').onclick=()=>{holdings.close();interact();pendingOpen=auto}
   function pause() {
     if (!terminal.open && !menu.open) {
       reset();
@@ -260,13 +294,15 @@ function launch() {
   button("pause").onclick = pause;
   button("interact").onclick = interact;
   addEventListener("keydown", (e) => {
-    if (terminal.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
+    if (terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
     if (e.key === "Escape") {
       e.preventDefault();
       pause();
       return;
     }
+    if(e.code==='KeyP'&&!e.repeat)button('assets').click()
+    if(e.code==='KeyC'&&!e.repeat)button('camera').click()
     if (e.code === "KeyE" && !e.repeat) interact();
     if (
       [
@@ -377,7 +413,7 @@ function launch() {
           dz /= divisor;
         }
       }
-      if (!terminal.open) {
+      if (!terminal.open && !holdings.open) {
         const series=game.positions[selected].history
         if(feedHistory!==series||game.tick!==feedTick){
           view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick

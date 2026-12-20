@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.6 · 2026-12-20 · Founder HUD and portfolio
+
+Added opening goal progress, average desk income, desktop shortcuts and a live portfolio. The portfolio itemizes cash, positions, open profit or loss and the second monitor. Players can open trading from anywhere via the portfolio.
+
+Passed 9 tests and production build. Chromium 1050×640 and touch-emulated 844×390 opened the portfolio, routed to the terminal, purchased a share and verified restored holdings after reload. Inspected desktop HUD.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/style.css`. No files removed.
+
 ## V0.5 · 2026-12-20 · Live starter office
 
 Both screens show the selected stock’s live price and recent moves. Picking a monitor routes the founder to the computer and opens trading automatically. Added a brass reading lamp, desk notes and a wall clock synchronized to local time.

@@ -27,6 +27,7 @@
       <div class="stats card">
         <div><small>Cash</small><strong id="cash"></strong></div>
         <div><small>Net worth</small><strong id="worth"></strong></div>
+        <div class="passive"><small>Desk income</small><strong id="income"></strong></div>
       </div>
       <div class="row"><button id="camera" class="card">Follow</button><button class="card pause" id="pause" aria-label="Pause game">
         <svg width="20" viewBox="0 0 20 20" fill="currentColor">
@@ -35,9 +36,18 @@
       </button></div>
     </header>
     <div class="card mission">
+      <div class="rank"><span id="level"></span><progress id="xp" max="4" aria-label="Opening goals completed"></progress></div>
       <small id="chapter"></small><b id="objective"></b
       ><span id="reward"></span>
     </div>
+    <aside id="tools">
+      <button id="assets" class="card" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0M12 13v4"/></svg>Portfolio <kbd>P</kbd></button>
+    </aside>
+    <dialog id="holdings" aria-labelledby="portfolioTitle">
+      <div class="title"><div><small>Aurelia Exchange</small><h1 id="portfolioTitle">Portfolio</h1></div><button class="close" aria-label="Close portfolio">×</button></div>
+      <div id="breakdown"></div>
+      <p id="balance"></p><button id="goDesk" class="green">Open trading desk</button>
+    </dialog>
     <div id="notice" role="status" hidden></div>
     <div id="stick" aria-label="Move"><div></div></div>
     <div id="action">
@@ -97,7 +107,7 @@
       </div>
       <p>
         Move with WASD, arrow keys or the joystick. Tap the floor to walk. Drag to rotate. Follow zooms in on your character. At
-        the desk press E or tap Trade. Escape closes a panel.
+        the desk press E or tap Trade. P opens your portfolio. C changes camera. Escape closes a panel.
       </p>
       <p>
         Buy a share, sell when ready and install a second screen for a steady

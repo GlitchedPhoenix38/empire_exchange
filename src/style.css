@@ -490,3 +490,23 @@ footer {
 #recovery button{margin:5px 0;width:100%}
 
 @media(max-width:600px){#camera{position:absolute;right:0;top:55px}}
+
+#income,#level{color:var(--mint)}
+.rank,#tools button,.asset {display:flex;align-items:center;gap:10px}
+.rank{margin-bottom:10px;font-weight:800;font-size:.87rem}
+#xp{width:84px;height:9px;accent-color:var(--mint)}
+#tools{position:fixed;right:max(var(--pad),env(safe-area-inset-right));top:calc(var(--pad) + 82px)}
+#tools svg{color:var(--gold)}
+kbd{font:inherit;font-size:.82rem;padding:2px 6px;background:#ffffff18;border-radius:5px}
+#holdings{width:min(94vw,480px)}
+.asset{justify-content:space-between;border-top:1px solid var(--line);padding:12px 0;font-variant-numeric:tabular-nums}
+.asset span{text-align:right}
+.asset em{display:block;font-size:.87rem;font-style:normal}
+#balance{color:var(--gold);font-size:1.15rem;font-weight:800}
+#goDesk{width:100%}
+@media(max-width:960px),(max-height:540px),(pointer:coarse){
+.passive,.rank,#tools kbd{display:none}
+#tools{top:calc(var(--pad) + 54px)}
+#tools button{padding:6px 10px;font-size:.88rem;gap:5px}
+}
+@media(max-width:600px){#tools{top:calc(115px + env(safe-area-inset-top))}}

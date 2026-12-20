@@ -28,3 +28,7 @@ Passed 9 tests, production build and Chromium at 1050×640 and touch-emulated 84
 ## V0.5
 
 Initial build caught a malformed chart label. A browser run against stale output timed out. After correcting and rebuilding, 9 tests and production build passed. Repeated direct monitor selection, buy, sale, upgrade and reload on Chromium at 1050×640 and touch-emulated 844×390.
+
+## V0.6
+
+Passed 9 tests and production build. Chromium 1050×640 and touch-emulated 844×390 opened the portfolio, routed to the terminal, purchased a share and verified restored holdings after reload. Inspected desktop HUD.
