@@ -254,6 +254,17 @@ function launch() {
   let joyX = 0,
     joyY = 0,
     active: number | null = null;
+  let sprint=false
+  const run=button('run')
+  run.onclick=()=>{
+    sprint=!sprint
+    run.setAttribute('aria-pressed',String(sprint))
+  }
+  const fold=button('fold')
+  fold.onclick=()=>{
+    const folded=fold.parentElement!.classList.toggle('folded')
+    fold.setAttribute('aria-expanded',String(!folded))
+  }
   const stick = el("stick");
   function reset() {
     pendingOpen=false;
@@ -306,7 +317,7 @@ function launch() {
     if (e.code === "KeyE" && !e.repeat) interact();
     if (
       [
-        "KeyW",
+        "KeyW","ShiftLeft","ShiftRight",
         "KeyA",
         "KeyS",
         "KeyD",
@@ -399,6 +410,7 @@ function launch() {
         path = [];
         auto = false;
       }
+      const speed=(sprint||keys.has("ShiftLeft")||keys.has("ShiftRight"))?5.35:3.4
       const destination=path[0]
       if (destination) {
         dx = destination.x - view.pos.x;
@@ -408,7 +420,7 @@ function launch() {
           path.shift();
           dx = dz = 0;
         } else {
-          const divisor = Math.max(length, 3.4 * dt);
+          const divisor = Math.max(length, speed * dt);
           dx /= divisor;
           dz /= divisor;
         }
@@ -419,7 +431,7 @@ function launch() {
           view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick
         }
         const prev = near;
-        near = view.frame(dt, dx, dz, game.upgraded);
+        near = view.frame(dt, dx, dz, game.upgraded,speed);
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";
           el("tip").textContent = near

@@ -32,3 +32,7 @@ Initial build caught a malformed chart label. A browser run against stale output
 ## V0.6
 
 Passed 9 tests and production build. Chromium 1050×640 and touch-emulated 844×390 opened the portfolio, routed to the terminal, purchased a share and verified restored holdings after reload. Inspected desktop HUD.
+
+## V0.7
+
+Passed 9 tests and production build. Chromium touch emulation at 640×320 and 360×740 checked mission folding, sprint toggle, portfolio, movement to desk, purchase and restored holdings. Inspected both layouts. Portrait balance labels need extra room for larger values.

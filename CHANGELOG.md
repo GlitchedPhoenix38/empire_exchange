@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.7 · 2026-12-20 · Compact touch controls
+
+Added a touch sprint toggle, Shift to sprint on keyboards, a collapsible mission panel, larger pause target and space for touch controls on short and narrow screens. Movement and route braking share the same speed.
+
+Passed 9 tests and production build. Chromium touch emulation at 640×320 and 360×740 checked mission folding, sprint toggle, portfolio, movement to desk, purchase and restored holdings. Inspected both layouts. Portrait balance labels need extra room for larger values.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/office.ts`, `src/style.css`. No files removed.
+
 ## V0.6 · 2026-12-20 · Founder HUD and portfolio
 
 Added opening goal progress, average desk income, desktop shortcuts and a live portfolio. The portfolio itemizes cash, positions, open profit or loss and the second monitor. Players can open trading from anywhere via the portfolio.

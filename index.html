@@ -37,7 +37,7 @@
     </header>
     <div class="card mission">
       <div class="rank"><span id="level"></span><progress id="xp" max="4" aria-label="Opening goals completed"></progress></div>
-      <small id="chapter"></small><b id="objective"></b
+      <button id="fold" aria-expanded="true" aria-controls="objective reward"><small id="chapter"></small></button><b id="objective"></b
       ><span id="reward"></span>
     </div>
     <aside id="tools">
@@ -51,6 +51,7 @@
     <div id="notice" role="status" hidden></div>
     <div id="stick" aria-label="Move"><div></div></div>
     <div id="action">
+      <button id="run" aria-pressed="false" class="card">Sprint</button>
       <button id="interact"></button>
       <div id="tip"></div>
     </div>

@@ -513,8 +513,8 @@ export function office(canvas: HTMLCanvasElement) {
     );
     return ray.ray.intersectPlane(plane, new T.Vector3());
   }
-  function frame(dt: number, dx: number, dz: number, upgraded: boolean) {
-    const speed = (3.4 * dt) / Math.max(1, Math.hypot(dx, dz));
+  function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number) {
+    const speed = (pace * dt) / Math.max(1, Math.hypot(dx, dz));
     const x = pos.x + speed * dx,
       z = pos.z + speed * dz;
     const ox = pos.x,
