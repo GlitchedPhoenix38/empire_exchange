@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.1 · 2026-12-20 · Planter placement on laptop and phone
+
+Expanded the office test to reload the saved planter, move it to a different tile, cancel and reopen the original position before returning to trading. Added an optional low graphics mode to browser QA and documented touch, keyboard and non-musical audio requirements. The runtime and save format are unchanged from the partial checkpoint.
+
+31 Node tests and standalone and CrazyGames production builds passed. Chromium with software WebGL passed the office workflow on 1100×675 mouse/keyboard and 667×375 emulated touch. The planter stayed at F5, 90° after cancelling a move to G4. Checked the toolbar at 360×740, 1024×768 and 640×320. The five-layout smoke test, standalone and simulated portal trading with and without recovery, nested handoff and official SDK localhost save, mute and failure checks passed. Used low graphics and device scales 0.4–0.5. No upload, private preview or hardware testing.
+
+Files · AGENTS.md, AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, qa/browser.mjs, qa/office.mjs. No files removed.
+
 ## V2.1 partial · 2026-12-20 · Planter model and input
 
 Added a movable two-tile wooden planter with a live 3D preview. Rotation, cancellation, collision and route validation share the same footprint. A confirmed placement persists in the office. Rejected or cancelled positions leave the save untouched.

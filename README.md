@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.0 · Elevated office management view** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.1 · Office placement** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -38,7 +38,7 @@ If you run out of trading capital, open Recovery contract at the desk. Match an 
 
 The standard build saves in this browser. For portal testing, npm run build:crazygames creates dist-crazygames with the CrazyGames Data provider. See CRAZYGAMES.md for the remaining private preview checks.
 
-Choose Office or press B to inspect the floor grid. Tap a square, then choose Done or press Escape to return. Market time continues while planning.
+Choose Office or press B to inspect the floor grid. Choose Planter and tap or click a tile. Use Rotate or R to turn the preview. Place saves it. Red marks blocked space. Cancel or Escape discards a preview, including a move. Choose Done or press Escape again to return. Market time continues while planning.
 
 ## Play locally
 

@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V2.1 partial. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
+Current checkpoint V2.1. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 
@@ -35,7 +35,7 @@ Exit when the first trade, loss recovery and save/resume pass in private preview
 ## C · Company building
 
 - 2.0 Elevated management view · implemented and browser tested
-- 2.1 Grid placement, rotate and cancel
+- 2.1 Grid placement, rotate and cancel · verified in Chromium on desktop and emulated touch
 - 2.2 Workstations, equipment and furnishings
 - 2.3 Recruitment and desk assignment
 - 2.4 Staff paths, activities and reactions
@@ -91,7 +91,7 @@ Free flight, boating and shared multiplayer are possible later expansions. Keep 
 
 - 6.0 Visual consistency and lighting
 - 6.1 Animation polish
-- 6.2 Approved ambience and effects
+- 6.2 Halal audio · non-musical effects and natural ambience only, no music or vocals
 - 6.3 Mobile performance
 - 6.4 Desktop, tablet and low-memory QA
 - 6.5 Cross-device save checks

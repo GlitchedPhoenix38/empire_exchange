@@ -10,7 +10,12 @@ let server
 try{
   server=await preview({preview:{host:'127.0.0.1',port:4288,strictPort:true}})
   for(const [width,height,touch] of [[1280,720,false],[800,450,false],[667,375,true],[360,740,true],[1024,768,true]]){
-    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch})
+    const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch,
+      deviceScaleFactor:Number(process.env.QA_SCALE||1)})
+    page.setDefaultTimeout(90000)
+    if(process.env.QA_LITE)await page.addInitScript(()=>{
+      localStorage.setItem('empire-exchange:options',JSON.stringify({lite:true,sound:false}))
+    })
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     const click=id=>page.locator(id)[touch?'tap':'click']()
