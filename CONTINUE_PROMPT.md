@@ -72,6 +72,12 @@ After EVERY version:
 
 Keep main reserved for tested stable checkpoints. Develop on develop.
 
+Push only to the existing develop branch. Never force push, create a branch or PR, or modify main. Verify the remote commit, tree and unchanged main after every checkpoint. GitHub is the only delivery destination. Defer CrazyGames previews, uploads and submissions.
+
+Keep audio optional and halal. Use only non-musical effects and natural ambience. No melodies, music, songs or vocals. Respect both mute controls and document licenses. Expand the interactive tutorial with each system using actual values, costs, risks, worked examples, recovery, touch and keyboard guidance. Keep skip, resume, review, pause while reading and action-based goals. Reading must never spend funds, execute trades or duplicate rewards.
+
+Run npm test, both production builds and relevant QA on fixed output. Check small embedded, portrait and landscape layouts, previous saves, backups, future saves and repeated actions. Distinguish emulated checks from hardware and cloud results.
+
 STEP 5 — AUTOMATIC CHECKPOINT AND INTERRUPTION PROTECTION
 
 This is extremely important.

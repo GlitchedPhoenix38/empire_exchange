@@ -8,33 +8,42 @@ export function footprint(item:Placement){
   const dx=extra*[1,0,-1,0][item.turn],dz=extra*[0,1,0,-1][item.turn]
   return {x:item.x+dx*.5,z:item.z+dz*.5,w:1+Math.abs(dx),d:1+Math.abs(dz)}
 }
-export function clear(x:number,z:number,items:Placement[]=[]){
+type Clearance={margin:number,avoid?:Point}
+export function clear(x:number,z:number,items:Placement[]=[],space?:Clearance){
+  const margin=space?.margin??.15
+  if(space?.avoid&&Math.hypot(space.avoid.x-x,space.avoid.z-z)<.75)return false
   for(const item of items){
     const b=footprint(item)
-    if(Math.abs(x-b.x)<b.w/2+.15 && Math.abs(z-b.z)<b.d/2+.15)return false
+    if(Math.abs(x-b.x)<b.w/2+margin && Math.abs(z-b.z)<b.d/2+margin)return false
   }
   return Math.abs(x)<3.63&&Math.abs(z)<2.69&&!(x<.41&&z< -1.08)&&
     !(x< -2.9&&z>.34)&&!(x< -2.7&&z<=.34)&&
     !(x>1.96&&z<-.65)&&Math.hypot(x+2.45,z+.6)>.82
 }
-export function visible(a:Point,b:Point,items:Placement[]=[]){
+export function visible(a:Point,b:Point,items:Placement[]=[],space?:Clearance){
   const steps=Math.max(1,Math.ceil(Math.hypot(a.x-b.x,a.z-b.z)/.035))
   for(let i=1;i<=steps;i++){
-    if(!clear(a.x+(b.x-a.x)*i/steps,a.z+(b.z-a.z)*i/steps,items))return false
+    if(!clear(a.x+(b.x-a.x)*i/steps,a.z+(b.z-a.z)*i/steps,items,space))return false
   }
   return true
 }
 // The room is small enough for a visibility graph of aisle corners.
 const aisle=[desk,{x:.55,z:-.93},{x:1.82,z:-.52},{x:-1.43,z:.44},{x:-2.56,z:.52},{x:0,z:0}]
-export function route(from:Point,to:Point,items:Placement[]=[]):Point[]{
-  if(!clear(to.x,to.z,items))return []
+export function route(from:Point,to:Point,items:Placement[]=[],space?:Clearance):Point[]{
+  if(!clear(to.x,to.z,items,space))return []
+  if(visible(from,to,items,space))return [to]
   const corners:Point[]=[]
+  const pad=space?space.margin+.04:.2
+  if(space?.avoid)for(let i=0;i<8;i++){
+    const a=i*Math.PI/4
+    corners.push({x:space.avoid.x+.84*Math.cos(a),z:space.avoid.z+.84*Math.sin(a)})
+  }
   for(const item of items){
     const box=footprint(item)
     for(const dx of [-1,1])for(const dz of [-1,1])
-      corners.push({x:box.x+dx*(box.w/2+.2),z:box.z+dz*(box.d/2+.2)})
+      corners.push({x:box.x+dx*(box.w/2+pad),z:box.z+dz*(box.d/2+pad)})
   }
-  const passable=[...aisle,...corners].filter(p=>clear(p.x,p.z,items))
+  const passable=[...aisle,...corners].filter(p=>clear(p.x,p.z,items,space))
   const nodes=[from,...passable,to], last=nodes.length-1
   const distance=nodes.map(()=>Infinity), parent:number[]=[],seen=new Set<number>()
   distance[0]=0
@@ -46,7 +55,7 @@ export function route(from:Point,to:Point,items:Placement[]=[]):Point[]{
     seen.add(i)
     nodes.forEach((b,j)=>{
       const a=nodes[i], next=best+Math.hypot(a.x-b.x,a.z-b.z)
-      if(!seen.has(j)&&next<distance[j]&&visible(a,b,items)){
+      if(!seen.has(j)&&next<distance[j]&&visible(a,b,items,space)){
         distance[j]=next;parent[j]=i
       }
     })
