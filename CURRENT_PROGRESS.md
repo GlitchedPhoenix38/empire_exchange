@@ -1,5 +1,13 @@
 # Working checkpoint on develop
 
+## V2.6 partial · 2026-12-20 · Research and break scheduling
+
+Added two sequential timed projects, a percentage scanner and explicit break scheduling for repeat shifts. Market format 10 migrates format 9 payroll without changing a schedule. No new controls yet. Next wire Team, Market wire and the tutorial to research, then test purchase, cancellation, rest and reload on touch and laptop.
+
+56 Node tests and both builds passed. Browser checks pending. No new audio. Hardware and cloud checks remain deferred.
+
+Files · src/research.ts, src/market.ts, src/payroll.ts, tests/research.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals.
+
 ## V2.5 · 2026-12-20 · Wages, productivity and morale
 
 Implemented opt-in paid shifts, automatic renewal by choice, morale recovery, a productivity and wage preview, totals in Portfolio and lesson nine. Existing hires keep their free reports. No new audio. See 83d8d24 for the simulation, tests and migration.

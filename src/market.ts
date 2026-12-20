@@ -1,5 +1,6 @@
 import {validEmployee,type Employee} from './staff.ts'
 import {newPayroll,validPayroll,payrollTick,forecast} from './payroll.ts'
+import {newResearch,validResearch,researchTick} from './research.ts'
 import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
@@ -149,7 +150,8 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 9,
+    marketVersion: 10,
+    research:newResearch(),
     payroll: newPayroll(),
     employee: null as Employee|null,
     layout: [] as Placement[],
@@ -200,7 +202,7 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>9)throw new RangeError("Newer market")
+  if(s?.marketVersion>10)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -222,9 +224,10 @@ export function restore(raw: string | null): Game {
   }
   if(s?.marketVersion===7)Object.assign(s,{marketVersion:8,employee:null})
   if(s?.marketVersion===8)Object.assign(s,{marketVersion:9,payroll:newPayroll()})
+  if(s?.marketVersion===9)Object.assign(s,{marketVersion:10,research:newResearch()})
   if (
-    s?.version === 1 && s.marketVersion===9 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
-    validPayroll(s.payroll,s.employee) && typeof s.guided==="boolean" &&
+    s?.version === 1 && s.marketVersion===10 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
+    validPayroll(s.payroll,s.employee,s.research?.breaks===true) && validResearch(s) && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
@@ -338,6 +341,7 @@ export function advance(g: Game, random=Math.random) {
   });
   g.cash += income(g);
   payrollTick(g)
+  researchTick(g)
   g.tick++;
   // Announce before the first affected quote. A reload keeps the original draw.
   if (g.tick%20===7) g.event=Math.floor(random()*shocks.length)
