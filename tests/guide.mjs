@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {chapter,chapters,lessons} from '../src/guide.ts'
 import {start,restore,trade,install,placeItem,advance} from '../src/market.ts'
 import {hire,assign} from '../src/staff.ts'
+import {startShift} from '../src/payroll.ts'
 const money=n=>'$'+n/100
 test('guide tracks real actions, resumes after reload and cannot advance rewards by reading',()=>{
   const g=start(),before=structuredClone(g)
@@ -26,6 +27,11 @@ test('guide tracks real actions, resumes after reload and cannot advance rewards
   assert.equal(chapter(g),7)
   g.cash=200000
   advance(g,()=>.5)
+  assert.equal(chapter(g),8)
+  const cash=g.cash
+  assert.match(lessons(g,0,money)[8].example,/\$18 net/)
+  assert.equal(g.cash,cash)
+  assert.ok(startShift(g))
   assert.equal(chapter(g),chapters.length)
 })
 test('recovery, skipped guidance and out-of-order office tasks use the actual save',()=>{

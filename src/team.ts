@@ -1,5 +1,6 @@
 import {staffReport,type Game} from './market'
 import {candidates,seatName,hireIssue,hire,assign} from './staff'
+import {terms,shiftQuote,startShift} from './payroll'
 
 type Candidate=typeof candidates[number]
 const color=(n:number)=>'#'+n.toString(16).padStart(6,'0')
@@ -29,6 +30,39 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
   const button=(id:string)=>el(id) as HTMLButtonElement
   const panel=el('recruit') as HTMLDialogElement
   let selected:Candidate=candidates[0]
+  const repeat=el('renew') as HTMLInputElement
+  function shifts(g:Game){
+    const q=shiftQuote(g),p=g.payroll
+    el('payroll').hidden=!q
+    if(!q)return
+    const active=p.remaining>0
+    el('shiftState').textContent=active?p.remaining+' ticks left · '+(p.renew?'Repeating':'One shift'):'Paid shift · 10 ticks'
+    el('morale').textContent='Morale '+p.morale+'/100'
+    ;(el('energy') as HTMLProgressElement).value=p.morale
+    el('output').textContent=q.productivity+'% productivity · '+money(q.gross)+' sales − '+money(q.wage)+' wage = '+money(q.net)+' net'
+    el('shiftAdvice').textContent=active?
+      money(q.gross/10)+' per tick. '+(p.renew?'Next wage '+money(q.wage)+' unless funds or morale run low.':'Rest begins after this shift.'):
+      q.issue||'Pay upfront. Each shift costs 10 morale. Rest restores '+(g.layout.some(i=>i.kind==='planter')?5:4)+' per tick (3s).'
+    el('renewLabel').hidden=active
+    button('startShift').hidden=active
+    button('startShift').disabled=!!q.issue
+    button('startShift').textContent='Start · '+money(q.wage)
+    button('stopShift').hidden=!p.renew
+    el('payHistory').textContent=p.shifts?'Total sales '+money(p.earned)+' · Wages paid '+money(p.shifts*q.wage):''
+  }
+  button('startShift').onclick=()=>{
+    if(!startShift(state(),repeat.checked))return
+    repeat.checked=false
+    changed()
+    render()
+  }
+  button('stopShift').onclick=()=>{
+    const p=state().payroll
+    if(!p.renew)return
+    p.renew=false
+    changed()
+    render()
+  }
   const cards=candidates.map(c=>{
     const card=document.createElement('button')
     card.innerHTML=portrait(c)
@@ -59,7 +93,8 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
     el('reportText').textContent=person?.assigned?staffReport(g,money):c.detail
     el('hireInfo').textContent=person?
       (person.assigned?'Assigned to '+seat+' · Report updates every 3s.':'Hired · Assign the seat for free to activate the report.'):
-      issue||'One-time fee · Permanent hire. Cash after hiring '+money(g.cash-c.fee)+'.'
+      issue||'Permanent hire · '+money(g.cash-c.fee)+' left. Optional shifts cost '+money(terms[c.id].wage)+' each.'
+    shifts(g)
     button('addDesk').hidden=!!seat
     const recruit=button('hire'),place=button('assign')
     recruit.hidden=!!person||!seat
@@ -82,7 +117,7 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
   }
   button('addDesk').onclick=()=>{panel.close();planDesk()}
   return {
-    open(){render();panel.showModal()},
+    open(){repeat.checked=false;render();panel.showModal();panel.scrollTop=0},
     refresh(){if(panel.open)render()}
   }
 }

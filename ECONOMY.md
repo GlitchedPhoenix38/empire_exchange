@@ -33,3 +33,13 @@ The starter suite holds one of each kind. A workstation costs $350 and provides 
 ## V2.3 · Starter team
 
 Recruiting costs a one-time fee. Leo costs $120, Sara $180 and Dev $150. The purchase reduces both cash and net worth and reserves $350 if the monitor is still missing. Assignment is free and activates an information report. No salary deductions, automatic trades or staff income apply in this version.
+
+## V2.5 · Payroll
+
+| Role | Wage per 10 ticks | Sales per tick at full morale |
+|---|---:|---:|
+| Leo | $18 | $3.60 |
+| Sara | $24 | $4.60 |
+| Dev | $21 | $4.10 |
+
+Debit wages before the shift. Productivity is 40 plus the integer part of 60% of morale, as a percentage. Round sales down to whole cents each tick. Completing a shift costs 10 morale. Each resting tick restores four points, or five with the planter, up to 100. Shift starts require at least 30 morale and the same $350 pre-upgrade reserve as recruitment. A repeat starts immediately after the tenth payment if eligible. No arrears, offline charges or automatic trades.

@@ -1,6 +1,16 @@
-# Empire Exchange · V2.5 partial
+# Empire Exchange · V2.5
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.5 · 2026-12-20 · Wages, productivity and morale
+
+Implemented opt-in paid shifts, automatic renewal by choice, morale recovery, a productivity and wage preview, totals in Portfolio and lesson nine. Existing hires keep their free reports. No new audio. See 83d8d24 for the simulation, tests and migration.
+
+52 Node tests, both builds and all nine QA scripts passed. Chromium payroll at 1100×675 and emulated touch 568×320 and 360×740 checked the tutorial, repeat, mid-shift reload, renewal, stop and rest. Corrected a timeout in the controlled test clock with integer timestamps and independent polling. Reviewed all three payroll screens. Other QA included standalone and simulated portal recovery trading, local official SDK, handoff, staff motion and office checks. Used software WebGL at half scale. Four genuine V2.4 save and rollback combinations preserved assignments, preferences and backups. No physical hardware or live sync claims.
+
+Files · index.html, src/guide.ts, src/main.ts, src/style.css, src/team.ts, tests/guide.mjs, qa/team.mjs, qa/payroll.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, README.md, ROADMAP.md, KNOWN_ISSUES.md, ECONOMY.md, GAME_DESIGN.md, ARCHITECTURE.md, TESTING.md. No removals.
+
+Next · V2.6 research and automation. Keep purchases explicit, show the practical outcome and teach it. Preserve payroll, old saves and player control of trades.
 
 ## V2.5 partial · 2026-12-20 · Payroll simulation and migration
 
@@ -38,4 +48,4 @@ Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GA
 
 ## Outstanding checks
 
-Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Payroll, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
+Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Research, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.

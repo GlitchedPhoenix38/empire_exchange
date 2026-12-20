@@ -50,3 +50,7 @@ The gold guide follows the player's actions, including steps completed out of or
 ## V2.4 · Working at the desk
 
 Pending hires wait on the floor. After assignment, close Team to see them walk to the ring, pull in the chair, type, use the mouse and read the display. They rise after 32 seconds of visible desk work. A selected stock move of at least 1.2% prompts a raised hand or slump. A fresh sector announcement takes priority. These cues explain past moves and confer no trading advantage.
+
+## V2.5 · Paid shifts
+
+The free employee report remains available after assignment. Team offers a separate paid sales shift, with the wage, productivity and net earnings shown before payment. A player can choose one shift or repeat until stopped. Rest restores morale. The ninth lesson appears after the opening goals and assignment. Starting an earlier shift also counts. Reading the lesson never starts payroll.

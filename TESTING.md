@@ -162,3 +162,7 @@ Run node qa/team.mjs after the standalone build with port 4298 free. Set CHROME_
 ## V2.4 · Staff motion
 
 Run node qa/motion.mjs on port 4299 after the standalone build. QA_CAPTURE=1 records walking, sitting, working and standing frames in /tmp. The test drives a pending hire around a server, pauses the walk, checks all three reactions using controlled market noise, rotates the desk and reloads the assigned save. The controlled animation clock cannot measure frame rate. Use QA_SCALE=1 for visual review.
+
+## V2.5 · Payroll
+
+Use node qa/payroll.mjs on port 4300. Load a format 8 hire, check the backup, open lesson nine, start repeating work, reload after four ticks, verify the second debit and stop. Check both totals in Portfolio and morale recovery. QA_CAPTURE=1 saves review frames. Integer test timestamps and independent polling keep the controlled three-second tick exact. Repeat rollback with the V2.4 SaveSlot loaded from 98b5c0e on a separate test store.

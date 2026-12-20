@@ -1,7 +1,8 @@
 import {contract, equipment, firms, furnishings, income, quote, worth, type Game} from './market.ts'
 import {candidates, seatName, workstation} from './staff.ts'
+import {shiftQuote} from './payroll.ts'
 
-export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth']
+export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift']
 
 // Use the actual office as the checkpoint. Reading ahead cannot pay rewards or finish tasks.
 export function chapter(g:Game,atDesk=false){
@@ -10,7 +11,8 @@ export function chapter(g:Game,atDesk=false){
   if(!workstation(g.layout))return 4
   if(!g.employee)return 5
   if(!g.employee.assigned)return 6
-  return g.step===4?chapters.length:7
+  if(g.step<4)return 7
+  return g.payroll.shifts?chapters.length:8
 }
 
 export function lessons(g:Game,selected:number,money:(n:number)=>string){
@@ -18,6 +20,7 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
   const current=worth(g),earnings=income(g),gap=Math.max(0,200000-current)
   const shortfall=contract(g)?.due
   const seat=seatName(g.layout)
+  const shift=shiftQuote(g)
   const person=candidates.find(c=>c.id===g.employee?.id)
   const sale=g.activity.slice().reverse().find(e=>e.kind==='sell')
   return [
@@ -74,6 +77,13 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
       why:'Net worth adds cash, current share value and owned equipment. Every 40 moves, dividends pay cash and reduce the share quote by the same amount.',
       example:g.step===4?'Opening goals complete. Net worth '+money(current)+'.':money(current)+' now · '+money(gap)+' to go. '+(earnings?'At unchanged share values and no spending, about '+Math.ceil(gap/earnings)*3+' active seconds.':'Install income equipment to earn while playing.'),
       tip:'The goal is checked on a market tick after the monitor is installed. Review these lessons anytime from Pause.'
+    },
+    {
+      action:'Open Office → Team or press T. Review the wage and net earnings, leave Repeat off and choose Start for one paid shift.',
+      why:'Pay once upfront. Each of the next 10 market ticks earns sales. After a shift, morale falls by 10 and productivity drops. Rest between shifts to recover.',
+      example:shift?'At '+g.payroll.morale+' morale, '+shift.productivity+'% productivity earns '+money(shift.gross)+' less '+money(shift.wage)+' wages = '+money(shift.net)+' net. Cash now '+money(g.cash)+'.':
+        'Assign a desk first. At full morale Leo earns $36 in sales less $18 wages over 10 ticks.',
+      tip:'Repeat prepays another shift every 10 ticks. Choose Stop after shift to rest. Below 30 morale or short of cash? Wait for recovery or sell shares. Pause freezes the clock.'
     }
   ]
 }

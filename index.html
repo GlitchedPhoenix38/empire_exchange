@@ -27,7 +27,7 @@
       <div class="stats card">
         <div><small>Cash</small><strong id="cash"></strong></div>
         <div><small>Net worth</small><strong id="worth"></strong></div>
-        <div class="passive"><small>Office income</small><strong id="income"></strong></div>
+        <div class="passive"><small>Equipment</small><strong id="income"></strong></div>
       </div>
       <div class="row"><button id="camera" class="card">Follow</button><button class="card pause" id="pause" aria-label="Pause game">
         <svg width="20" viewBox="0 0 20 20" fill="currentColor">
@@ -76,13 +76,25 @@
         <button id="hire" class="green"></button>
         <button id="assign" class="green"></button>
       </div>
+      <section id="payroll" hidden aria-label="Paid shifts">
+        <div class="shiftHeading"><b id="shiftState"></b><span id="morale"></span></div>
+        <progress id="energy" max="100" aria-label="Morale"></progress>
+        <p id="output"></p>
+        <p id="shiftAdvice"></p>
+        <div id="shiftActions">
+          <label id="renewLabel"><input id="renew" type="checkbox">Repeat every 10 ticks</label>
+          <button id="startShift" class="green"></button>
+          <button id="stopShift" hidden>Stop after shift</button>
+        </div>
+        <p id="payHistory"></p>
+      </section>
     </dialog>
     <dialog id="manual" aria-labelledby="lessonTitle">
       <div class="title">
         <div><small id="pageCount"></small><h1 id="lessonTitle"></h1></div>
         <button class="close" aria-label="Close tutorial">×</button>
       </div>
-      <progress id="lessonProgress" max="8" aria-label="Lesson number"></progress>
+      <progress id="lessonProgress" aria-label="Lesson number"></progress>
       <div id="lessonBody">
         <p id="instruction"></p><p id="reason"></p>
         <div id="example"></div><p id="helpTip"></p>

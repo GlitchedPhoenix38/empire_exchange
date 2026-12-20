@@ -1,6 +1,7 @@
 import {chapter,chapters,lessons} from './guide'
 import {teamPanel} from './team'
 import {marketReaction} from './staffMotion'
+import {shiftQuote} from './payroll'
 import {platform} from "./platform"
 import { preferences } from "./preferences";
 import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
@@ -104,6 +105,11 @@ function portfolio(){
     item.append(name,value);list.append(item)
   }
   line('Cash',game.cash)
+  const shift=shiftQuote(game)
+  if(shift&&game.payroll.shifts){
+    line('Staff sales to date',game.payroll.earned)
+    line('Wages paid to date',-game.payroll.shifts*shift.wage)
+  }
   game.positions.forEach((p,i)=>{
     if(p.qty){
       const value=p.qty*quote(game,i)
@@ -134,11 +140,11 @@ function hud() {
   const step=chapter(game)
   const guiding=game.guided&&step<chapters.length
   el("intro").hidden=!guiding
-  button("guideOpen").textContent=guiding?"Guide "+(step+1)+"/8 · "+chapters[step]:"Tutorial"
+  button("guideOpen").textContent=guiding?"Guide "+(step+1)+"/"+chapters.length+" · "+chapters[step]:"Tutorial"
   button("resumeGuide").hidden=step===chapters.length
   button("resumeGuide").textContent=game.guided?"Hide guide":"Resume guide"
-  for(const [id,on] of Object.entries({interact:step<4,manage:step>=4&&step<=6,
-    assets:step===7,furnish:step===4,workstation:step===4,team:step===5||step===6,assign:step===6})){
+  for(const [id,on] of Object.entries({interact:step<4,manage:step>=4&&step<=6||step===8,
+    assets:step===7,furnish:step===4,workstation:step===4,team:step===5||step===6||step===8,assign:step===6,startShift:step===8})){
     button(id).classList.toggle("highlight",guiding&&on)
   }
   el('income').textContent=income(game)?'+'+money(income(game)/3)+'/s':'$0/s'
@@ -156,7 +162,7 @@ function hud() {
   el("reward").textContent =
     game.step < 4
       ? "Reward  +" + money(rewards[game.step])
-      : "Office income  +"+money(income(game))+" / 3s";
+      : game.payroll.remaining?"Shift · "+game.payroll.remaining+" ticks left":"Equipment +"+money(income(game))+" / 3s";
 }
 let selected = 0,
   amount:number|null = 1;
@@ -300,7 +306,7 @@ function teach(){
     firms.findIndex((_,i)=>quote(game,i)<=game.cash)
   const target=sell?"sell":game.step===0?"buy":"upgrade"
   const ready=!button(target).disabled
-  el("guideStep").textContent="Guide "+(chapter(game,true)+1)+"/8 · "+chapters[chapter(game,true)]
+  el("guideStep").textContent="Guide "+(chapter(game,true)+1)+"/"+chapters.length+" · "+chapters[chapter(game,true)]
   action.hidden=ready || focus<0
   action.textContent=focus>=0?"Select 1 "+firms[focus].code:""
   action.onclick=()=>rows[focus]?.click()
@@ -468,7 +474,7 @@ function launch() {
     if(!quote){
       const step=chapter(game)
       info.textContent=game.guided&&step===4?"Furnish → Workstation":
-        game.guided&&(step===5||step===6)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
+        game.guided&&(step===5||step===6||step===8)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
       return
     }
     info.textContent="error" in quote?quote.error:quote.owned?"Move · Free":quote.cost?
@@ -583,7 +589,9 @@ function launch() {
     const content=lessons(game,selected,money)[page]
     el("pageCount").textContent="Tutorial · "+(page+1)+" / "+chapters.length+" · Market paused"
     el("lessonTitle").textContent=chapters[page]
-    ;(el("lessonProgress") as HTMLProgressElement).value=page+1
+    const progress=el("lessonProgress") as HTMLProgressElement
+    progress.max=chapters.length
+    progress.value=page+1
     el("instruction").textContent=content.action
     el("reason").textContent=content.why
     el("example").textContent=content.example

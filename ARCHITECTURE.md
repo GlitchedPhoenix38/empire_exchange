@@ -49,3 +49,7 @@ Market format 8 adds employee, either null or a candidate ID and an assigned boo
 StaffMotion owns the visual clock, route and chair transition. Only a committed layout or assignment change can replan. The planner prefers a wide path around the founder and falls back to a nearby reachable start on constrained layouts. The employee is hidden while previewing furniture. On confirmation a blocked origin is replaced by a clear entry. Cancellation preserves the previous pose. The animation never changes the format 8 employee or earns cash. Loaded assignments resume seated.
 
 Vite separates the Three.js core and renderer for caching between game updates. Both are required to play. Keep all generated chunks together.
+
+## V2.5 · Payroll persistence
+
+Market format 9 adds a payroll record to envelope 3 games. Format 8 hires migrate with 100 morale and no schedule. Persist the shift count, cumulative sales in cents, ticks remaining, renewal choice and morale. Validate against the assigned role and completed tick count. Derive cumulative wages from the immutable role terms and shift count. Preserve those terms or migrate historical wages explicitly before changing rates. The payroll clock runs once after equipment income per market tick. Dev's minute forecast runs the same calculation on a copy.

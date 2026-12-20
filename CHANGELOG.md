@@ -2,6 +2,16 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.5 · 2026-12-20 · Wages, productivity and morale
+
+Implemented opt-in paid shifts, automatic renewal by choice, morale recovery, a productivity and wage preview, totals in Portfolio and lesson nine. Existing hires keep their free reports. No new audio. See 83d8d24 for the simulation, tests and migration.
+
+52 Node tests, both builds and all nine QA scripts passed. Chromium payroll at 1100×675 and emulated touch 568×320 and 360×740 checked the tutorial, repeat, mid-shift reload, renewal, stop and rest. Corrected a timeout in the controlled test clock with integer timestamps and independent polling. Reviewed all three payroll screens. Other QA included standalone and simulated portal recovery trading, local official SDK, handoff, staff motion and office checks. Used software WebGL at half scale. Four genuine V2.4 save and rollback combinations preserved assignments, preferences and backups. No physical hardware or live sync claims.
+
+Files · index.html, src/guide.ts, src/main.ts, src/style.css, src/team.ts, tests/guide.mjs, qa/team.mjs, qa/payroll.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, README.md, ROADMAP.md, KNOWN_ISSUES.md, ECONOMY.md, GAME_DESIGN.md, ARCHITECTURE.md, TESTING.md. No removals.
+
+Next · V2.6 research and automation. Keep purchases explicit, show the practical outcome and teach it. Preserve payroll, old saves and player control of trades.
+
 ## V2.5 partial · 2026-12-20 · Payroll simulation and migration
 
 Added paid work, opt-in renewal, morale recovery, role-specific earnings and Dev's forecast. Format 9 imports format 8 staff off shift and preserves envelope 3. No player controls yet. Next add shift quotes and renewal controls to Team, update the tutorial and HUD, then run browser QA including reload, stop and small touch screens.

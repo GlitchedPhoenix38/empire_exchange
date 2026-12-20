@@ -2,6 +2,27 @@
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
+
+#payroll{margin-top:8px;line-height:1.35}
+#payroll p{margin:6px 0;font-size:.92rem}
+#payroll #shiftAdvice,#payHistory{color:#c2d2e6}
+#payHistory:empty{display:none}
+.shiftHeading,#shiftActions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.shiftHeading b{color:var(--gold)}
+#energy{display:block;width:100%;height:8px;margin-top:6px;accent-color:var(--mint)}
+#renewLabel:not([hidden]){display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+#renew{margin:0;width:22px;height:22px;accent-color:var(--mint)}
+#shiftActions button{margin-left:auto}
+@media(max-width:530px){
+  #shiftActions button{width:100%}
+  #payroll{padding:9px}
+}
+@media(max-height:450px){
+  #recruit:has(#payroll:not([hidden])) #portrait{display:none}
+  #recruit:has(#payroll:not([hidden])) #profile{padding:0}
+  #recruit:has(#payroll:not([hidden])) #offer{border:0;padding:0}
+  #payroll p{margin:3px 0}
+}
 :root {
   font:
     15px system-ui,
