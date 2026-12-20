@@ -86,3 +86,7 @@ For a loss-recovery playthrough run `QA_RECOVERY=1 node qa/trading.mjs` in a POS
 ## V1.7
 
 22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.
+
+## V1.8 partial
+
+25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.

@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.8 partial · 2026-12-20 · CrazyGames save adapter
+
+Added a typed adapter for the CrazyGames v3 Data, Game and User APIs. It waits for initialization, blocks stale writes on account transitions and tracks platform mute. Runtime still uses browser storage.
+
+25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/platform.ts, src/storage.ts, tests/platform.mjs. No files removed.
+
 ## V1.7 · 2026-12-20 · Recovery contracts
 
 Replaced the instant grant with a free playable invoice check. Its live fee accounts for remaining investments, blocks repeat payments for a covered shortfall, and allows an office with zero cash and no shares to trade again.

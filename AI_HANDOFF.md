@@ -1,18 +1,18 @@
-# Empire Exchange · V1.7
+# Empire Exchange · V1.8 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
 
 ## Next task
 
-V1.8 · Add a separate CrazyGames production build. Await SDK initialization before reading progress, isolate guests and accounts from standalone storage, preserve migrations, and test disabled Data and interrupted saves.
+Last complete milestone is V1.7. Finish V1.8 by connecting the adapter before startup in a separate portal build. Test desktop and touch, lifecycle and recovery without sending a build to the portal.
 
-## V1.7 · 2026-12-20 · Recovery contracts
+## V1.8 partial · 2026-12-20 · CrazyGames save adapter
 
-Replaced the instant grant with a free playable invoice check. Its live fee accounts for remaining investments, blocks repeat payments for a covered shortfall, and allows an office with zero cash and no shares to trade again.
+Added a typed adapter for the CrazyGames v3 Data, Game and User APIs. It waits for initialization, blocks stale writes on account transitions and tracks platform mute. Runtime still uses browser storage.
 
-22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.
+25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.
 
-Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/contracts.mjs. No files removed.
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/platform.ts, src/storage.ts, tests/platform.mjs. No files removed.
 
 ## Outstanding checks
 

@@ -2,7 +2,7 @@ import { restore, start, type Game } from './market.ts'
 
 export const key='empire-exchange:office'
 export const backupKey=key+':previous'
-type StoragePort = Pick<Storage,'getItem'|'setItem'>
+export type StoragePort = Pick<Storage,'getItem'|'setItem'>
 export type Status='ready'|'saved'|'conflict'|'future'|'damaged'|'unavailable'|'session'
 type Snapshot={game:Game, revision:number}
 function read(raw:string): Snapshot {
