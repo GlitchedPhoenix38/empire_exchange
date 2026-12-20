@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.1 · 2026-12-20 · First playable office
+
+- Added the TypeScript, Three.js and Vite project, dependency lock, Windows launcher and Three.js notice.
+- Added an original WebGL office, animated player, keyboard and touch controls, walk-to-desk action, pause and responsive trading terminal.
+- Added three simulated stocks, live chart, cost basis, order sizes, four objectives, automatic browser saves and a visible income-producing upgrade. Added recovery funds for a depleted account before the upgrade.
+- Adjusted camera framing after checking the desktop and phone layouts. No references or earlier history removed.
+- Passed three Node tests and production build. Browser playthroughs passed in Chromium with desktop and two emulated phone sizes. Real hardware, Windows launcher, cloud saves and portal QA remain open.
+
 ## V0.0 · 2026-12-20 · Planning baseline
 
 - Added the public overview, contributor rules, AI handoff, version plan, game design, economy, architecture, art, licensing, QA, known issues and CrazyGames notes.

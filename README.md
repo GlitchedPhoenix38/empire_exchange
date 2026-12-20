@@ -2,7 +2,26 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**Project status** · V0.0 planning baseline. Development takes place on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) once initialized. See the [latest development handoff](https://github.com/GlitchedPhoenix38/empire_exchange/blob/develop/AI_HANDOFF.md) before continuing work.
+**V0.1 · Playable starter office** — Walk to your desk, trade three fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
+
+## Play locally
+
+Use Node.js 22.14+ or 24 with npm, and a WebGL 2 browser. Download or clone the source and extract it first. On Windows double-click `play-game.bat` for the local development server. Alternatively run the following from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the printed local URL. For a release build run `npm run build` then `npm run preview`. Run `npm test` for economy and save checks. The first install needs internet access.
+
+- Move with WASD, arrows, touch joystick or a tap on the floor. Press E or choose Walk to desk to approach. Use E or Trade again when nearby.
+- Select a company, choose a quantity, buy and sell. Max uses available cash for purchases or your full holding for sales. Market prices continue to tick during trading. After your first sale, buy the $350 monitor upgrade from the terminal.
+- Escape closes a panel or opens pause. The pause button stops market activity. No offline income.
+
+## Continue development
+
+Development takes place on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop). See the [latest development handoff](https://github.com/GlitchedPhoenix38/empire_exchange/blob/develop/AI_HANDOFF.md) before continuing work.
 
 ## Project guide
 

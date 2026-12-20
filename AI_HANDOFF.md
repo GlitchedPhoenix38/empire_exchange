@@ -1,13 +1,22 @@
-# Start here · Empire Exchange
+# Start here · Empire Exchange V0.1
 
-**Always check [the latest develop handoff](https://github.com/GlitchedPhoenix38/empire_exchange/blob/develop/AI_HANDOFF.md)** once that branch exists. Check GitHub's branch head and recent log for the current SHA. This file describes its own version and cannot contain its enclosing commit hash.
+**Current working branch** · [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) in GlitchedPhoenix38/empire_exchange. Check [latest handoff](https://github.com/GlitchedPhoenix38/empire_exchange/blob/develop/AI_HANDOFF.md) and recent commits. Read [AGENTS.md](AGENTS.md) before editing. V0.0 baseline is b7b007f. Resolve the current SHA from GitHub or git log. Continue existing code, maintaining the handoff and changelog in every version commit.
 
-## V0.0 · 20 December 2026
+## Next task · V0.2
 
-The repository starts with documentation and 24 ordered Google Flow reference images. The separate 2D experiment was never a repository release. No runtime or portal submission is part of this checkpoint.
+Harden state and saving. Extract a typed storage adapter from src/main.ts, preserve valid schema 1 saves under `empire-exchange:office`, add a version migration fixture and previous-good backup, test failed writes, corrupted primary, unknown future version and multiple tabs. Avoid overwriting a newer save. Add visible recovery choices. Keep the portal Data provider separate for V1.8. Test loading an existing upgraded office before and after changes.
 
-**Next task** · Branch develop from this baseline. Establish TypeScript, Vite and Three.js, then build a walkable starter office with a usable computer and responsive controls. Use the three images 03, 17 and 18 as primary scene and HUD references and 09 for the protagonist. Test a desktop and landscape phone viewport. Implement a small playable loop before building the wider city.
+Then improve the character to match [09](references/characters-and-assets/09-character-turnaround.webp) with idle movement, turn blending and better head/hair detail. Improve routing around furniture and the camera. The early V0.1 interactions preview future phases. Do not skip the unimplemented V0.2–0.9 work.
 
-Read [AGENTS.md](AGENTS.md), [the roadmap](ROADMAP.md), [the changelog](CHANGELOG.md) and [known issues](KNOWN_ISSUES.md). Follow the version checklist even if a session is short. Record any partial work and the exact next step before switching developers.
+## What runs today
 
-**Continuity** · GitHub is the source of truth. Report changes and commit links in chat. No unrelated repository, paid service, production deployment or real-money trading is required. Preserve saves across upgrades.
+- `src/office.ts` renders a cutaway office, simple walk animation, furniture collisions and a visible second monitor. See references 03, 09, 17 and 18.
+- `src/main.ts` handles movement, actions, dialogs, automatic local saves and chart drawing. `index.html` and `src/style.css` define the HUD and phone layout.
+- `src/market.ts` contains three fictional stocks, weighted basis, four rewards, $350 equipment and $12 income per active three-second tick after purchase. The chart shows changes between successive quotes with decorative wicks. There is no real exchange feed.
+- `tests/market.mjs` covers order rejection, partial sale, reload, bonus protection and invalid payloads. See README for commands.
+
+## Verification and limits
+
+V0.1 passed npm test (3), TypeScript and Vite build. Chromium WebGL 2 exercised 1200×700 keyboard, 844×390 emulated joystick and 667×375 emulated touch shortcut, trading, upgrade, reload and pause. Physical devices, Windows launcher, Safari and CrazyGames remain unverified. See KNOWN_ISSUES.md. No submission or deployment. No 3D assets are generated from the reference pixels.
+
+Preserve all 24 references and the version history. Report GitHub links and verified changes in chat. Do not restart from the earlier 2D experiment. Keep main for tested checkpoints and develop for ongoing work.

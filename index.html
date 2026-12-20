@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c1930" />
+    <title>Empire Exchange · Aurelia City</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas
+      id="world"
+      aria-label="Starter office. Walk with WASD, arrow keys or tap the floor."
+    ></canvas>
+    <header>
+      <div class="brand card">
+        <svg viewBox="0 0 40 40" width="38" fill="currentColor">
+          <path
+            d="M2 32V22h7v10zm10 0V16h7v16zm10 0V10h7v22zM2 19 23 3l-1-2 14 1-3 13-3-6L2 21Z"
+          />
+        </svg>
+        <div>EMPIRE<br />EXCHANGE</div>
+      </div>
+      <div class="stats card">
+        <div><small>Cash</small><strong id="cash"></strong></div>
+        <div><small>Net worth</small><strong id="worth"></strong></div>
+      </div>
+      <button class="card pause" id="pause" aria-label="Pause game">
+        <svg width="20" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M4 3h4v14H4zm8 0h4v14h-4z" />
+        </svg>
+      </button>
+    </header>
+    <div class="card mission">
+      <small id="chapter"></small><b id="objective"></b
+      ><span id="reward"></span>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div id="stick" aria-label="Move"><div></div></div>
+    <div id="action">
+      <button id="interact"></button>
+      <div id="tip"></div>
+    </div>
+    <div class="news card">
+      <small>Market wire</small><span id="wire"></span>
+    </div>
+    <span id="saving" role="status"></span>
+    <dialog id="terminal">
+      <div class="title">
+        <div>
+          <small>Aurelia Exchange</small>
+          <h1>Trading desk</h1>
+        </div>
+        <strong id="funds"></strong
+        ><button class="close" aria-label="Close trading desk">×</button>
+      </div>
+      <div class="layout">
+        <section id="list"></section>
+        <section class="graph">
+          <small id="ticker"></small>
+          <div><b id="price"></b> <span id="change"></span></div>
+          <canvas id="chart" width="680" height="240"></canvas
+          ><span id="headline"></span>
+        </section>
+        <section class="orders">
+          <div id="owned"></div>
+          <div class="qty">
+            <button>1</button><button>10</button><button>100</button
+            ><button>Max</button>
+          </div>
+          <div id="estimate"></div>
+          <div class="row">
+            <button id="buy" class="green">Buy</button
+            ><button id="sell">Sell</button>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <div id="receipt" role="status"></div>
+        <button id="upgrade"></button>
+      </footer>
+    </dialog>
+    <dialog id="menu">
+      <div class="title">
+        <h1>Paused</h1>
+        <button aria-label="Close pause menu" class="close">×</button>
+      </div>
+      <p>
+        Move with WASD, arrow keys or the joystick. Tap the floor to walk. At
+        the desk press E or tap Trade. Escape closes a panel.
+      </p>
+      <p>
+        Buy a share, sell when ready and install a second screen for a steady
+        income. All companies and money are fictional.
+      </p>
+      <p id="storage"></p>
+      <button class="green close">Resume</button>
+    </dialog>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

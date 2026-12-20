@@ -5,3 +5,7 @@
 | references/world, references/characters-and-assets, references/interface | 24 Google Flow concept images supplied by the project owner, 20 December 2026 | Visual references only. Original WebP bytes retained. See gallery for source filenames. |
 
 No third-party redistribution license is inferred from inclusion here. Keep references out of the shipping bundle. Record source URL or author, license, changes and attribution obligations for new runtime art, fonts, models and sounds. Check production dependency licenses and retain required notices before submission.
+
+## V0.1 runtime
+
+The room, character, charts, icon shapes and materials are authored in source for Empire Exchange. Three.js 0.180.0 is distributed under the MIT license. [Three.js license](public/three-license.txt) ships with the production build. No external art, sound or fonts are fetched during gameplay.

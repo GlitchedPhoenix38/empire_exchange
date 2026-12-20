@@ -1,0 +1,40 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  start,
+  restore,
+  trade,
+  worth,
+  advance,
+  install,
+} from "../src/market.ts";
+
+test("bad orders leave the balance and inventory intact", () => {
+  const g = start();
+  for (const q of [-1, 0, 1.3, Infinity, 1000])
+    assert.equal(trade(g, 0, q, true), null);
+  assert.equal(trade(g, 0, 1, false), null);
+  assert.deepEqual(g, start());
+});
+test("partial sale, reload, remaining basis, and one-time desk reward", () => {
+  const g = start();
+  trade(g, 0, 3, true);
+  g.positions[0].history[24] = 4301;
+  trade(g, 0, 1, true);
+  assert.equal(trade(g, 0, 1, false).profit, 76);
+  const h = restore(JSON.stringify(g));
+  trade(h, 0, 3, false);
+  assert.equal(h.positions[0].basis, 0);
+  assert.equal(h.cash, 125303);
+  assert.ok(install(h));
+  assert.equal(install(h), false);
+  assert.equal(worth(h), 145303);
+  advance(h);
+  assert.equal(worth(h), 146503);
+});
+test("unsupported or damaged saves are rejected", () => {
+  assert.throws(() => restore('{"version":2}'));
+  const g = start();
+  g.positions[0].qty = -1;
+  assert.throws(() => restore(JSON.stringify(g)));
+});

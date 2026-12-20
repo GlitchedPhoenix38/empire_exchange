@@ -8,3 +8,7 @@ Log actual tests per version in CHANGELOG.md. Separate automated checks, emulati
 4. Reload after changes. Exercise malformed, newer and previous saves, storage failure, account switches and device handoff.
 5. Check visual scale against 03, 09, 17–20. Measure frame rate during motion, memory growth and first playable download. Target 60 FPS desktop and 30 FPS mobile. Verify Chrome, Edge, iOS Safari, Android and a 4 GB Chromebook when available.
 6. Follow CRAZYGAMES.md before release. Never report emulation as physical device testing.
+
+## V0.1 recorded smoke run
+
+On Node 24 run npm test and npm run build. Serve dist with npm run preview. In Chromium, start a clean profile per viewport. Reach Trade using W+A at 1200×700, dragging the stick up and left at 844×390, and Walk to desk at 667×375. Open Trade, buy one SOL, sell it, install the second monitor, reload and verify the $2,000 goal remains active. Pause and resume. These paths passed with no uncaught page errors in headless Chromium using software WebGL 2. Touch inputs were emulated. The terminal fit all three sizes without horizontal or vertical scrolling.

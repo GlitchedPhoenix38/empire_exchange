@@ -1,6 +1,6 @@
 # Development roadmap
 
-V0.0 is the design baseline. Later entries are targets. See CHANGELOG.md for work already delivered out of sequence. A range is complete only after its exit check.
+V0.0 is the design baseline. V0.1 delivers the build foundation and a playable preview of movement, controls, local saving, trading and a single upgrade. V0.2 is next. Other entries are targets. See CHANGELOG.md for work already delivered out of sequence. A range is complete only after its exit check.
 
 ## A · Playable office
 

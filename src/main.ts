@@ -1,0 +1,368 @@
+import { office } from "./office";
+import {
+  advance,
+  equipment,
+  firms,
+  install,
+  quote,
+  restore,
+  rewards,
+  start,
+  targets,
+  trade,
+  worth,
+} from "./market";
+
+const el = (id: string) => document.getElementById(id)!;
+const button = (id: string) => el(id) as HTMLButtonElement;
+const terminal = el("terminal") as HTMLDialogElement,
+  menu = el("menu") as HTMLDialogElement;
+const canvas = el("world") as HTMLCanvasElement;
+const money = (n: number) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: n % 100 ? 2 : 0,
+  }).format(n / 100);
+const key = "empire-exchange:office";
+let game = start(),
+  writable = true;
+try {
+  game = restore(localStorage.getItem(key));
+} catch {
+  writable = false;
+}
+function save() {
+  if (writable)
+    try {
+      localStorage.setItem(key, JSON.stringify(game));
+    } catch {
+      writable = false;
+    }
+  el("saving").textContent = writable
+    ? "✓ Saved on device"
+    : "Session only · Save unavailable";
+  el("storage").textContent = writable
+    ? "Progress saves in this browser on this device."
+    : "Storage is unavailable or incompatible. Existing data is preserved. This session will not save.";
+}
+function hud() {
+  el("cash").textContent = money(game.cash);
+  el("worth").textContent = money(worth(game));
+  el("wire").textContent = game.news;
+  el("chapter").textContent =
+    game.step < 4
+      ? "First steps  ·  " + (game.step + 1) + " / 4"
+      : "First steps  ✓";
+  el("objective").textContent = targets[game.step] ?? "Office established";
+  el("reward").textContent =
+    game.step < 4
+      ? "Reward  +" + money(rewards[game.step])
+      : "Desk income  +$12 / 3s";
+}
+let selected = 0,
+  amount = 1;
+let timer = 0;
+function notice(message: string) {
+  el("notice").textContent = message;
+  el("notice").hidden = false;
+  clearTimeout(timer);
+  timer = window.setTimeout(() => (el("notice").hidden = true), 3100);
+}
+function chart() {
+  const points = game.positions[selected].history;
+  const ctx = (el("chart") as HTMLCanvasElement).getContext("2d")!;
+  const low = Math.min(...points),
+    high = Math.max(...points);
+  const y = (v: number) => 214 - ((v - low) / Math.max(1, high - low)) * 184;
+  ctx.clearRect(0, 0, 680, 240);
+  ctx.fillStyle = "#254056";
+  for (let i = 0; i < 6; i++) ctx.fillRect(0, 19 + i * 40, 680, 2);
+  for (let i = 1; i < points.length; i++) {
+    const a = y(points[i - 1]),
+      b = y(points[i]),
+      x = 28 * i - 12;
+    ctx.fillStyle = a >= b ? "#61e7b0" : "#ff8986";
+    ctx.fillRect(x - 1, Math.min(a, b) - 9, 2, Math.abs(a - b) + 18);
+    ctx.fillRect(x - 9, Math.min(a, b), 18, Math.max(3, Math.abs(a - b)));
+  }
+}
+const orderSize = (buy: boolean) =>
+  amount ||
+  (buy
+    ? Math.floor(game.cash / quote(game, selected))
+    : game.positions[selected].qty);
+const rows = firms.map((f, i) => {
+  const b = document.createElement("button");
+  b.append(f.name, document.createElement("span"));
+  b.onclick = () => {
+    selected = i;
+    amount = 1;
+    el("receipt").textContent = "";
+    market();
+  };
+  el("list").append(b);
+  return b;
+});
+const sizes = Array.from(
+  document.querySelectorAll<HTMLButtonElement>(".qty button"),
+);
+sizes.forEach(
+  (b, i) =>
+    (b.onclick = () => {
+      amount = [1, 10, 100, 0][i];
+      market();
+    }),
+);
+function market() {
+  const p = game.positions[selected],
+    price = quote(game, selected);
+  const change = price - p.history[0];
+  el("funds").textContent = money(game.cash);
+  rows.forEach((b, i) => {
+    b.classList.toggle("chosen", i === selected);
+    b.lastElementChild!.textContent =
+      firms[i].code + "  ·  " + money(quote(game, i));
+  });
+  sizes.forEach((b, i) =>
+    b.classList.toggle("chosen", [1, 10, 100, 0][i] === amount),
+  );
+  el("price").textContent = money(price);
+  el("ticker").textContent = firms[selected].name + " / 24 ticks";
+  el("change").className = change < 0 ? "down" : "up";
+  el("change").textContent =
+    (change < 0 ? "▼ " : "▲ ") +
+    ((100 * Math.abs(change)) / p.history[0]).toFixed(2) +
+    "%";
+  el("headline").textContent = game.news;
+  el("owned").textContent =
+    p.qty + " shares held  ·  P/L " + money(p.qty * price - p.basis);
+  el("estimate").textContent = amount
+    ? "Order value  " + money(amount * price)
+    : "Buy " + orderSize(true) + "  /  Sell " + orderSize(false);
+  button("buy").disabled =
+    orderSize(true) * price > game.cash || !orderSize(true);
+  button("sell").disabled = orderSize(false) > p.qty || !orderSize(false);
+  const upgrade = button("upgrade");
+  upgrade.hidden = game.step !== 2;
+  const recovery = game.step === 2 && worth(game) < equipment;
+  upgrade.disabled = !recovery && game.cash < equipment;
+  upgrade.textContent = recovery
+    ? "Claim recovery grant"
+    : game.cash < equipment
+      ? "Sell holdings for $350"
+      : "Second monitor · " + money(equipment);
+  chart();
+}
+function complete(message: string) {
+  save();
+  hud();
+  market();
+  el("receipt").textContent = message;
+}
+for (const buy of [true, false]) {
+  button(buy ? "buy" : "sell").onclick = () => {
+    const n = orderSize(buy),
+      result = trade(game, selected, n, buy);
+    if (!result) return;
+    complete(
+      (buy ? "Bought " : "Sold ") +
+        n +
+        " " +
+        firms[selected].code +
+        " for " +
+        money(result.cost) +
+        (buy ? "" : " · P/L " + money(result.profit)) +
+        (result.bonus ? " · Bonus +" + money(result.bonus) : ""),
+    );
+  };
+}
+button("upgrade").onclick = () => {
+  if (game.step === 2 && worth(game) < equipment) {
+    game.cash += equipment - worth(game);
+    complete(
+      "Emergency funds added. Sell remaining shares to install the monitor.",
+    );
+    return;
+  }
+  if (!install(game)) return;
+  complete("Monitor installed");
+  terminal.close();
+  notice("Second monitor installed · +$12 every 3s");
+};
+
+function launch() {
+  const view = office(canvas);
+  const keys = new Set<string>();
+  let near = false,
+    auto = false,
+    destination: { x: number; z: number } | null = null;
+  let joyX = 0,
+    joyY = 0,
+    active: number | null = null;
+  const stick = el("stick");
+  function reset() {
+    keys.clear();
+    destination = null;
+    auto = false;
+    joyX = joyY = 0;
+    active = null;
+    (stick.firstElementChild as HTMLElement).style.transform = "";
+  }
+  function interact() {
+    if (terminal.open || menu.open) return;
+    reset();
+    if (near) {
+      el("receipt").textContent = targets[game.step] ?? "Office established";
+      market();
+      terminal.showModal();
+    } else {
+      destination = { x: -1.16, z: -0.67 };
+      auto = true;
+    }
+  }
+  function pause() {
+    if (!terminal.open && !menu.open) {
+      reset();
+      menu.showModal();
+    }
+  }
+  document
+    .querySelectorAll("dialog .close")
+    .forEach((b) =>
+      b.addEventListener("click", () => b.closest("dialog")!.close()),
+    );
+  button("pause").onclick = pause;
+  button("interact").onclick = interact;
+  addEventListener("keydown", (e) => {
+    if (terminal.open || menu.open || e.ctrlKey || e.metaKey || e.altKey)
+      return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      pause();
+      return;
+    }
+    if (e.code === "KeyE" && !e.repeat) interact();
+    if (
+      [
+        "KeyW",
+        "KeyA",
+        "KeyS",
+        "KeyD",
+        "ArrowUp",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowDown",
+      ].includes(e.code)
+    ) {
+      e.preventDefault();
+      keys.add(e.code);
+    }
+  });
+  addEventListener("keyup", (e) => keys.delete(e.code));
+  addEventListener("blur", reset);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      reset();
+      save();
+    }
+  });
+  canvas.onpointerdown = (e) => {
+    const p = view.ground(e.clientX, e.clientY);
+    if (p) {
+      destination = p;
+      auto = false;
+    }
+  };
+  stick.onpointerdown = (e) => {
+    active = e.pointerId;
+    stick.setPointerCapture(active);
+    steer(e);
+  };
+  function steer(e: PointerEvent) {
+    if (active !== e.pointerId) return;
+    const r = stick.getBoundingClientRect();
+    const x = e.clientX - r.x - r.width / 2,
+      y = e.clientY - r.y - r.height / 2;
+    const d = Math.max(32, Math.hypot(x, y));
+    joyX = x / d;
+    joyY = y / d;
+    (stick.firstElementChild as HTMLElement).style.transform =
+      "translate(" + joyX * 30 + "px," + joyY * 30 + "px)";
+  }
+  stick.onpointermove = steer;
+  stick.onlostpointercapture = (e) => {
+    if (active === e.pointerId) reset();
+  };
+  const down = (a: string, b: string) => Number(keys.has(a) || keys.has(b));
+  let last = performance.now(),
+    elapsed = 0;
+  function draw(time: number) {
+    const dt = Math.min(0.1, (time - last) / 1000);
+    last = time;
+    if (!menu.open && !document.hidden) {
+      elapsed += dt;
+      if (elapsed >= 3) {
+        elapsed -= 3;
+        const bonus = advance(game);
+        save();
+        hud();
+        if (terminal.open) {
+          market();
+          if (bonus)
+            el("receipt").textContent = "Office established! +" + money(bonus);
+        } else if (bonus) notice("Office established! +" + money(bonus));
+      }
+      const sx = down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft") + joyX;
+      const sy = down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp") + joyY;
+      let dx = (2 * sx + sy) / Math.sqrt(5),
+        dz = (2 * sy - sx) / Math.sqrt(5);
+      if (dx || dz) {
+        destination = null;
+        auto = false;
+      }
+      if (destination) {
+        dx = destination.x - view.pos.x;
+        dz = destination.z - view.pos.z;
+        if (auto && view.pos.x < -2.1 && view.pos.z > 0.02) {
+          dx = -1.16 - view.pos.x;
+          dz = 0.15 - view.pos.z;
+        }
+        const length = Math.hypot(dx, dz);
+        if (length < 0.095) {
+          destination = null;
+          dx = dz = 0;
+        } else {
+          const divisor = Math.max(length, 3.4 * dt);
+          dx /= divisor;
+          dz /= divisor;
+        }
+      }
+      if (!terminal.open) {
+        const prev = near;
+        near = view.frame(dt, dx, dz, game.upgraded);
+        if (prev !== near || !button("interact").textContent) {
+          button("interact").textContent = near ? "Trade" : "Walk to desk";
+          el("tip").textContent = near
+            ? "E  ·  Use computer"
+            : "WASD  ·  Move      /      E  ·  Approach";
+        }
+        if (near && auto) {
+          reset();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  save();
+  hud();
+  requestAnimationFrame(draw);
+}
+try {
+  launch();
+} catch (error) {
+  el("notice").hidden = false;
+  el("notice").textContent =
+    "Could not load the 3D office. Enable WebGL 2 and reload.";
+  console.error(error);
+}
