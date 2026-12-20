@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V2.0 partial. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
+Current checkpoint V2.0. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 
@@ -34,7 +34,7 @@ Exit when the first trade, loss recovery and save/resume pass in private preview
 
 ## C · Company building
 
-- 2.0 Elevated management view
+- 2.0 Elevated management view · implemented and browser tested
 - 2.1 Grid placement, rotate and cancel
 - 2.2 Workstations, equipment and furnishings
 - 2.3 Recruitment and desk assignment

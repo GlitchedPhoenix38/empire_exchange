@@ -1,16 +1,16 @@
 # Working checkpoint on develop
 
-## V2.0 partial · 2026-12-20 · 3D office plan and tile picking
+## V2.0 · 2026-12-20 · Elevated office management view
 
-Added an overhead planning camera, Office control, 48 selectable tiles and a live floor inspector. The market continues while the player is stationary. Reframed the camera after spotting a toolbar overlap.
+Verified the revised planning camera clears the controls and shows the whole floor on desktop and phone. The previous partial checkpoint contains the camera, ray-picked inspection grid, input handling, tests and design notes. No purchases in this version.
 
-28 tests and standalone production build passed. Initial Chromium runs at 1100×675 and touch-emulated 667×375 entered the plan, selected a cell, exited and reached trading. The front row touched the bottom controls. Adjusted camera pitch and zoom to reserve space. Repeat visual check running.
+28 tests and the production build passed. Reviewed headless Chromium 1100×675 and emulated 667×375 frames at half device scale. Both selected a tile, exited and reached trading. The toolbar fit 360×740, 1024×768 and 640×320 after resize.
 
-Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, index.html, qa/office.mjs, src/main.ts, src/navigation.ts, src/office.ts, src/style.css, tests/navigation.mjs. No files removed.
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md. No files removed.
 
 ## Resume here
 
-Verify revised framing on desktop and mobile, then finish V2.0. Placement, rotation and cancellation belong to V2.1. Keep V1.9 private preview deferred.
+V2.1 · Implement a rotatable placement preview with valid and blocked states, cancel, explicit confirmation, collision-aware paths and save migration. Keep external checks from V1.9 deferred.
 
 ## Risks and outstanding checks
 
