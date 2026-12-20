@@ -1,16 +1,16 @@
 # Working checkpoint on develop
 
-## V2.1 partial · 2026-12-20 · Placement validation and routing
+## V2.1 partial · 2026-12-20 · Planter model and input
 
-Added two-cell footprints, orientation and aisle checks, optional placement collision in navigation and market format 6 with an empty default layout. No placement buttons yet.
+Added a movable two-tile wooden planter with a live 3D preview. Rotation, cancellation, collision and route validation share the same footprint. A confirmed placement persists in the office. Rejected or cancelled positions leave the save untouched.
 
-31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
+31 tests and production build passed. Chromium desktop at 1100×675 verified rotation, cancel, blocked and accepted placement, saved coordinates, move cancellation and trading access. Software WebGL on the touch run is still in progress.
 
-Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, src/navigation.ts, tests/placement.mjs. No files removed.
+Files · AI_HANDOFF.md, ARCHITECTURE.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, TESTING.md, index.html, qa/office.mjs, src/main.ts, src/office.ts, src/style.css. No files removed.
 
 ## Resume here
 
-Finish V2.1 by rendering the starter planter, wiring preview, rotate, cancel, confirm and movement collisions, then test mouse, touch and restored placement.
+Finish V2.1 by checking the emulated phone workflow in qa/office.mjs. Verify the placement preview, cancel, saved move and return to trading. Keep deferred portal checks open.
 
 ## Risks and outstanding checks
 

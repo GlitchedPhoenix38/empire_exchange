@@ -1,6 +1,6 @@
 import {platform} from "./platform"
 import { preferences } from "./preferences";
-import {desk,route,type Point,inspectTile} from "./navigation";
+import {desk,route,type Point,inspectTile,type Placement,validPlan,clear} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
@@ -416,14 +416,40 @@ function launch() {
     joyY = 0,
     active: number | null = null;
   let managing=false
+  let preview:Placement|undefined
+  let shown=game.layout
+  function renderPlan(item?:Placement){
+    preview=item
+    const valid=!!item&&validPlan([item],view.pos)
+    for(const id of ["turn","cancelPlan","place"])button(id).hidden=!item
+    button("place").disabled=!valid
+    button("done").hidden=button("planter").hidden=!!item
+    button("planter").textContent=game.layout.length?"Move planter":"Planter · Free"
+    el("planBar").classList.toggle("placing",!!item)
+    view.inspect(null,false)
+    view.furnish(item??game.layout[0],!!item,valid)
+    el("cell").textContent=item?"Planter · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
+    el("cellInfo").textContent=!item?"Select a tile to check the space":valid?"Tap a tile · Free":"Blocked · select another tile"
+  }
+  renderPlan()
+  button("planter").onclick=()=>renderPlan(game.layout[0]??{x:1.5,z:1.5,turn:0,kind:"planter"})
+  button("cancelPlan").onclick=()=>renderPlan()
+  button("turn").onclick=()=>{if(preview)renderPlan({...preview,turn:(preview.turn+1)%4})}
+  button("place").onclick=()=>{
+    if(!preview||!validPlan([preview],view.pos))return
+    game.layout=[preview]
+    shown=game.layout
+    renderPlan()
+    el("cellInfo").textContent="Planter placed"
+    save()
+  }
   function manage(on:boolean){
     reset()
     managing=on
     document.body.classList.toggle("planning",on)
     button("manage").setAttribute("aria-pressed",String(on))
     el("plan").hidden=!on
-    el("cell").textContent="Inspect floor"
-    el("cellInfo").textContent="Select a tile to check the space"
+    renderPlan()
     view.manage(on)
     if(on)button("done").focus()
   }
@@ -459,7 +485,7 @@ function launch() {
       market();
       terminal.showModal();
     } else {
-      path=route(view.pos,desk);
+      path=route(view.pos,desk,game.layout);
       auto = true;
     }
   }
@@ -506,7 +532,11 @@ function launch() {
       return;
     if(e.code==="KeyB"&&!e.repeat){manage(!managing);return}
     if(managing){
-      if(e.key==="Escape")manage(false)
+      if(e.key==="Escape"){
+        if(preview)renderPlan()
+        else manage(false)
+      }
+      if(e.code==="KeyR"&&preview&&!e.repeat)button("turn").click()
       return
     }
     if (e.key === "Escape") {
@@ -561,6 +591,11 @@ function launch() {
       drag=undefined
       const p=view.ground(e.clientX,e.clientY)
       const selected=p&&inspectTile(p)
+      if(preview){
+        if(selected)renderPlan({...preview,x:selected.x,z:selected.z})
+        return
+      }
+      if(selected)selected.free=selected.free&&clear(selected.x,selected.z,game.layout)
       view.inspect(selected,!!selected?.free)
       el("cell").textContent=selected?"Tile "+selected.name:"Inspect floor"
       el("cellInfo").textContent=selected?(selected.free?"Open floor · 1 m²":"Reserved · keep clear"):"Select inside the suite"
@@ -571,7 +606,7 @@ function launch() {
         drag=undefined;interact();pendingOpen=auto;return
       }
       const p=view.ground(e.clientX,e.clientY)
-      if(p){path=route(view.pos,p);auto=false}
+      if(p){path=route(view.pos,p,game.layout);auto=false}
     }
     drag=undefined
   }
@@ -652,7 +687,12 @@ function launch() {
           view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick
         }
         const prev = near;
-        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed);
+        if(shown!==game.layout){
+          shown=game.layout
+          renderPlan()
+          if(!clear(view.pos.x,view.pos.z,game.layout))view.pos.set(.7,0,.5)
+        }
+        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed,game.layout);
         platform.play(true)
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";

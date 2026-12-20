@@ -660,3 +660,14 @@ header .pause{min-width:44px}
  #planBar{padding:5px 11px;bottom:calc(6px + env(safe-area-inset-bottom))}
 }
 @media(max-height:360px){#tools button{min-height:38px}#tools{gap:4px}}
+
+#planBar{width:min(94vw,495px)}
+#planBar>div{margin-right:auto}
+#planBar button{padding:8px 11px}
+#planter,#turn{color:var(--gold)}
+#cancelPlan{color:#ffada2}
+@media(max-width:600px){
+ #planBar{gap:5px;flex-wrap:wrap}
+ #planBar>div{flex:1 1 100%}
+ #planBar button{flex:1}
+}

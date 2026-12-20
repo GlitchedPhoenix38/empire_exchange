@@ -1,4 +1,4 @@
-import { clear,visible,type Point } from "./navigation";
+import { clear,visible,type Point,footprint,type Placement } from "./navigation";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -488,6 +488,31 @@ export function office(canvas: HTMLCanvasElement) {
     if(point)tile.position.set(point.x,.076,point.z)
     tile.material.color.setHex(free?0x43ffc1:0xff645e)
   }
+  // Batch the decorative pieces once, then move the whole object with its footprint.
+  const planter=group(scene)
+  box(planter,navy,0,.16,0,1.76,.26,.68,.065)
+  box(planter,gold,0,.29,0,1.78,.04,.7,.016)
+  box(planter,oak,0,.35,0,1.8,.1,.72,.04)
+  for(const x of [-.57,0,.57])plant(planter,x,.39,0,x===0?.72:.58)
+  batch(planter)
+  planter.visible=false
+  const outline=new T.Mesh(new T.PlaneGeometry(1,1),
+    new T.MeshBasicMaterial({transparent:true,opacity:.52,depthWrite:false}))
+  outline.rotation.x=-Math.PI/2
+  outline.visible=false
+  plan.add(outline)
+  function furnish(item:Placement|undefined,preview:boolean,valid=true){
+    outline.visible=!!item&&preview
+    planter.visible=!!item
+    if(!item)return
+    const b=footprint(item)
+    planter.position.set(b.x,preview?.2:.06,b.z)
+    planter.rotation.y=-Math.PI/2*item.turn
+    outline.position.set(b.x,.083,b.z)
+    outline.scale.set(b.w-.04,b.d-.04,1)
+    outline.material.color.setHex(valid?0x36f6a7:0xff5759)
+    if(preview)tile.visible=false
+  }
   const target = new T.Vector3(0, 1.84, 0);
   let low=false
   function quality(lite:boolean){
@@ -550,15 +575,15 @@ export function office(canvas: HTMLCanvasElement) {
     );
     return ray.ray.intersectPlane(plane, new T.Vector3());
   }
-  function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number) {
+  function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number,items:Placement[]) {
     const speed = (pace * dt) / Math.max(1, Math.hypot(dx, dz));
     const x = pos.x + speed * dx,
       z = pos.z + speed * dz;
     const ox = pos.x,
       oz = pos.z;
-    if(visible(pos,{x,z})){pos.x=x;pos.z=z}
-    else if(clear(x,pos.z))pos.x=x
-    else if(clear(pos.x,z))pos.z=z
+    if(visible(pos,{x,z},items)){pos.x=x;pos.z=z}
+    else if(clear(x,pos.z,items))pos.x=x
+    else if(clear(pos.x,z,items))pos.z=z
     const now=new Date()
     hands[0].rotation.z=-(now.getHours()+now.getMinutes()/60)*Math.PI/6
     hands[1].rotation.z=-now.getMinutes()*Math.PI/30
@@ -573,5 +598,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

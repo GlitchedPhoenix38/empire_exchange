@@ -31,3 +31,7 @@ The guided flag belongs to the saved office. Migration enables hints for unstart
 ## V1.8 · Save provider selection
 
 Boot resolves a provider before importing the game. Portal mode waits up to 12 seconds for the SDK and initialization. A failed load, disabled Data or a write failure offers reload or session play. It never redirects a portal office to standalone storage. On an account transition the old adapter refuses queued writes and the page reloads to read the active profile. Guest transfer and logout are handled by the SDK. SaveSlot still owns migration, validation, conflict checks and recovery.
+
+## V2.1 · Layout and paths
+
+Market format 6 adds a layout array to existing offices. A placement stores an item kind, the world coordinates of its first tile center and a clockwise quarter turn. Coordinates are derived from a ground-plane ray. A preview never enters game state. Validation checks the grid, fixed furnishings, reserved approach, founder, spawn and a traversable route to the desk. The same footprint expands into navigation obstacles and path corners. The planter is a single movable item made of batched source geometry.

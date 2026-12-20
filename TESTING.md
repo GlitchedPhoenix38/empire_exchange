@@ -120,3 +120,7 @@ Run `node qa/office.mjs` after the standalone build on port 4294 to test switchi
 ## V2.1 partial
 
 31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
+
+## V2.1 partial
+
+31 tests and production build passed. Chromium desktop at 1100×675 verified rotation, cancel, blocked and accepted placement, saved coordinates, move cancellation and trading access. Software WebGL on the touch run is still in progress.
