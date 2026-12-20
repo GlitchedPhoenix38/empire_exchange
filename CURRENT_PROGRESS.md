@@ -1,16 +1,16 @@
 # Working checkpoint on develop
 
-## V1.6 · 2026-12-20 · Skippable first trade guide
+## V1.7 · 2026-12-20 · Recovery contracts
 
-The highlighted approach button opens the computer automatically for new players. The guide follows actual trades and offers a one-share selection if an order cannot execute. Players can skip from either view, resume from Pause and finish at the monitor without repeating a reward. Migrated existing traders with guidance off.
+Replaced the instant grant with a free playable invoice check. Its live fee accounts for remaining investments, blocks repeat payments for a covered shortfall, and allows an office with zero cash and no shares to trade again.
 
-19 tests and production build passed. Chromium low graphics at 0.45 scale checked office skip, saved flag, pause and resume, desk routing, buy, sell, skip at the desk, history and upgrade with desktop and emulated touch. Width checked at 360×740, 1024×768 and 800×450. The separate fixed V1.5 build passed the earlier tablet reload, balance and pause checks.
+22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.
 
-Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/market.mjs. No files removed.
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/contracts.mjs. No files removed.
 
 ## Resume here
 
-V1.7 · Replace the emergency grant with a free recovery contract. Verify zero liquidity, losses, repeated input, save/resume and opening progression under different market conditions.
+V1.8 · Add a separate CrazyGames production build. Await SDK initialization before reading progress, isolate guests and accounts from standalone storage, preserve migrations, and test disabled Data and interrupted saves.
 
 ## Risks and outstanding checks
 

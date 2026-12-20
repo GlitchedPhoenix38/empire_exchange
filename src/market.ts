@@ -244,6 +244,29 @@ export function trade(g: Game, i: number, qty: number, buy: boolean) {
   record(g,{tick:g.tick,kind:buy?"buy":"sell",firm:i,qty,unit:quote(g,i),profit})
   return {cost,profit,bonus}
 }
+// A small invoice-matching job restores buying power without resetting positions.
+export function contract(g:Game){
+  if(g.upgraded)return null
+  const lowest=Math.min(...firms.map((_,i)=>quote(g,i)))
+  const floor=g.step===2 ? equipment : Math.max(equipment,lowest)
+  if(g.step<2 && (g.cash>=lowest || g.positions.some(p=>p.qty)))return null
+  const due=floor-worth(g)
+  if(due<=0)return null
+  return {due}
+}
+export function settle(g:Game, answer:number, row:number) {
+  const job=contract(g)
+  const invoice=invoices[row]
+  if(!job || !invoice || invoice.qty*invoice.rate!==answer)return 0
+  g.cash+=job.due
+  return job.due
+}
+export const invoices=[
+  {label:"Shipping crates",qty:4,rate:1250},
+  {label:"Solar cells",qty:3,rate:1800},
+  {label:"Network cables",qty:5,rate:750},
+  {label:"Tool kits",qty:2,rate:2400}
+]
 export function install(g: Game) {
   if (g.step !== 2 || g.upgraded || g.cash < equipment) return false;
   g.cash -= equipment;

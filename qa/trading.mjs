@@ -19,6 +19,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message))
     const game=start()
     Object.assign(game,{tick:7,event:0})
+    if(process.env.QA_RECOVERY)game.cash=0
     await page.addInitScript(({key,game})=>{
       if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(game))
       localStorage.setItem('empire-exchange:options',JSON.stringify({lite:true,sound:false}))
@@ -33,11 +34,26 @@ try {
     }
     await page.goto('http://127.0.0.1:4289/')
     await page.waitForFunction(()=>document.querySelector('#interact').textContent)
-    await click('#skipOffice')
-    await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.guided===false,key)
-    await click('#pause')
-    await click('#resumeGuide')
+    if(!process.env.QA_RECOVERY){
+      await click('#skipOffice')
+      await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.guided===false,key)
+      await click('#pause')
+      await click('#resumeGuide')
+    }
     await click('#interact')
+    if(process.env.QA_RECOVERY){
+      await click('#upgrade')
+      await check('#job')
+      const [qty,rate]=(await read('#invoice')).match(/[0-9.]+/g).map(Number)
+      const options=await page.locator('#answers button').allTextContents()
+      const correct=options.findIndex(v=>Number(v.slice(1))===qty*rate)
+      assert.ok(correct>=0)
+      await click('#answers button >> nth='+((correct+1)%3))
+      assert.match(await read('#jobStatus'),/Try again/)
+      await click('#answers button >> nth='+correct)
+      assert.match(await read('#receipt'),/Invoice checked/)
+      assert.equal(await page.locator('#upgrade').isVisible(),false)
+    }
     await page.locator('#buy.highlight').waitFor()
     await click('#bulletin')
     assert.match(await read('#story'),/Chip deliveries stall/)

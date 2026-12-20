@@ -80,3 +80,9 @@ Run `node qa/trading.mjs` after the production build with Node 24 and the same o
 ## V1.6
 
 19 tests and production build passed. Chromium low graphics at 0.45 scale checked office skip, saved flag, pause and resume, desk routing, buy, sell, skip at the desk, history and upgrade with desktop and emulated touch. Width checked at 360×740, 1024×768 and 800×450. The separate fixed V1.5 build passed the earlier tablet reload, balance and pause checks.
+
+For a loss-recovery playthrough run `QA_RECOVERY=1 node qa/trading.mjs` in a POSIX shell. This starts both offices at zero cash, checks a wrong invoice total, earns recovery funds and trades through installation. Keep the production output unchanged for the duration of a browser run.
+
+## V1.7
+
+22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.

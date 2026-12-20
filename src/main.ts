@@ -3,7 +3,7 @@ import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
-  candles,quantity,advance,outlook,
+  candles,quantity,advance,outlook,contract,settle,invoices,
   equipment,
   firms,
   install,
@@ -18,6 +18,7 @@ const el = (id: string) => document.getElementById(id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const terminal = el("terminal") as HTMLDialogElement,
   menu = el("menu") as HTMLDialogElement;
+const job=el("job") as HTMLDialogElement
 const report=el("report") as HTMLDialogElement
 const holdings=el("holdings") as HTMLDialogElement
 const canvas = el("world") as HTMLCanvasElement;
@@ -55,7 +56,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -265,6 +266,13 @@ function teach(){
   if(!enabled)return
   const action=button("hintAction")
   const owned=game.positions.findIndex(p=>p.qty>0)
+  if(contract(game)){
+    action.hidden=true
+    button("upgrade").classList.add("highlight")
+    el("guideStep").textContent="Recovery"
+    el("lesson").textContent="Check an invoice for free to cover the shortfall."
+    return
+  }
   const needsCash=game.step===2 && button("upgrade").disabled
   const sell=game.step===1 || needsCash
   const focus=sell ? (game.positions[selected].qty ? selected : owned) :
@@ -322,11 +330,15 @@ function market() {
     orderSize(true) * price > game.cash || !orderSize(true);
   button("sell").disabled = orderSize(false) > p.qty || !orderSize(false);
   const upgrade = button("upgrade");
-  upgrade.hidden = game.step !== 2;
-  const recovery = game.step === 2 && worth(game) < equipment;
+  const recovery=contract(game)
+  upgrade.hidden = game.step !== 2 && !recovery
+  if(job.open){
+    el("payment").textContent=recovery?"Current fee · "+money(recovery.due):"Shortfall covered"
+    if(!recovery)job.close()
+  }
   upgrade.disabled = !recovery && game.cash < equipment;
   upgrade.textContent = recovery
-    ? "Claim recovery grant"
+    ? "Recovery contract"
     : game.cash < equipment
       ? "Sell holdings for $350"
       : "Second monitor · " + money(equipment);
@@ -357,11 +369,29 @@ for (const buy of [true, false]) {
   };
 }
 button("upgrade").onclick = () => {
-  if (game.step === 2 && worth(game) < equipment) {
-    game.cash += equipment - worth(game);
-    complete(
-      "Emergency funds added. Sell remaining shares to install the monitor.",
-    );
+  const offer=contract(game)
+  if (offer) {
+    const row=game.tick%invoices.length
+    const {label,qty,rate}=invoices[row]
+    el("invoice").textContent=label+" · "+qty+" × "+money(rate)
+    el("jobStatus").textContent="Mistakes cost nothing. The fee tracks your current shortfall."
+    el("payment").textContent="Current fee · "+money(offer.due)
+    const correct=qty*rate
+    const options=[correct-rate,correct+rate]
+    options.splice(row%3,0,correct)
+    el("answers").replaceChildren(...options.map(value=>{
+      const b=document.createElement("button")
+      b.textContent=money(value)
+      b.onclick=()=>{
+        if(!job.open)return
+        const fee=settle(game,value,row)
+        if(!fee){el("jobStatus").textContent="Try again. Multiply the number of items by the unit price.";return}
+        job.close()
+        complete("Invoice checked · +"+money(fee)+(game.step===2 && game.cash<equipment?" · Sell remaining shares for the monitor.":""))
+      }
+      return b
+    }))
+    job.showModal()
     return;
   }
   if (!install(game)) return;

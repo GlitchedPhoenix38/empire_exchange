@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V1.6 · Skippable first trade guide** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
+**V1.7 · Recovery contracts** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -33,6 +33,8 @@ Select the news under the candles to see the current market phase, sector exposu
 Choose Trading activity from the terminal or Portfolio to see the last 40 trades and dividends. Realized gains and dividend totals begin with V1.5. Daily dividends reduce the share price by the same amount.
 
 Follow the gold outline to make a first trade, or choose Skip guide. Resume guide is in Pause until you install the monitor.
+
+If you run out of trading capital, open Recovery contract at the desk. Match an invoice total for free to cover the current shortfall. You can retry without a penalty.
 
 ## Play locally
 

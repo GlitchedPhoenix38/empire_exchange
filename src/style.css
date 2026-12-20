@@ -638,3 +638,9 @@ header .pause{min-width:44px}
  .coach:not([hidden]){flex-wrap:wrap}
  .coach div{flex:1 1 145px}
 }
+
+#job{width:min(94vw,445px);line-height:1.4}
+#invoice{color:var(--gold);font-size:1.15rem}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#answers button{padding:6px}
+#jobStatus{color:#c2d2e6}

@@ -21,3 +21,7 @@ A quote updates every three active seconds. The market spends 20 updates in each
 ## V1.5 · Trading activity
 
 On a partial sale, allocate total remaining basis proportionally, rounding half cents up with integer arithmetic. The final sale consumes all remaining basis. Average cost is rounded for display only. Realized profit sums sale proceeds less allocated cost. Mission bonuses, desk income and dividends are separate. At each 40th move all shares pay 0.5% of the closing quote rounded down to cents, limited by the $5 price floor. Subtract the same amount from each quote even if nobody holds shares. Buying immediately before the dividend creates no extra net worth.
+
+## V1.7 · Recovery contract
+
+Until the monitor is installed, Aurelia Freight offers a free invoice check when the office has no shares and cannot afford even the cheapest issuer. After the first sale, it also appears when total marked wealth falls below $350. The fee fills only the current gap to $350, or the cheapest share if that costs more before the first sale. The fee changes with prices. A wrong answer or closing the job costs nothing. The contract never liquidates a position or consumes a goal reward.
