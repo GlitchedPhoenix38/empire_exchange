@@ -27,3 +27,7 @@ Persist signed realized profit and nonnegative dividends in cents. Keep the late
 ## V1.6 · Market format 5
 
 The guided flag belongs to the saved office. Migration enables hints for unstarted offices and leaves players who already traded in control. Tutorial progress uses the existing objective counter, so hiding or resuming instructions never changes cash, inventory or rewards.
+
+## V1.8 · Save provider selection
+
+Boot resolves a provider before importing the game. Portal mode waits up to 12 seconds for the SDK and initialization. A failed load, disabled Data or a write failure offers reload or session play. It never redirects a portal office to standalone storage. On an account transition the old adapter refuses queued writes and the page reloads to read the active profile. Guest transfer and logout are handled by the SDK. SaveSlot still owns migration, validation, conflict checks and recovery.

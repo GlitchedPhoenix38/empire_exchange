@@ -1,3 +1,4 @@
+import {platform} from "./platform"
 import { preferences } from "./preferences";
 import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
@@ -37,26 +38,28 @@ function balance(id:string,n:number){
 function storage(){
   try {return window.localStorage} catch {return null}
 }
-const slot=new SaveSlot(storage())
+const slot=new SaveSlot(platform.progress)
 const recovery=el("recovery") as HTMLDialogElement
 let game=slot.game
 function saveStatus(){
   const status=slot.status
   const message={
-    ready:"Opening progress…", saved:"✓ Saved on device",
+    ready:"Opening progress…", saved:platform.portal?"✓ Saved to CrazyGames":"✓ Saved on device",
     session:"Session only", conflict:"Another tab changed this office. Reload to use its latest progress.",
     future:"This office belongs to a newer game version. Open that version to continue saving.",
     damaged:"The current save could not be read. Your original data stays untouched unless you choose recovery.",
-    unavailable:"Device storage failed. Check free space and browser settings. Reloading discards unsaved changes."
+    unavailable:platform.portal?"CrazyGames progress is unavailable. Reload to retry or play without saving.":"Device storage failed. Check free space and browser settings. Reloading discards unsaved changes."
   }[status]
   el("saving").textContent=status==="saved"||status==="ready"?message:"Session only"
-  el("storage").textContent=status==="saved"?"Progress saves in this browser on this device.":message
+  const where=platform.portal?"CrazyGames manages progress. Sign in on the platform for cross-device saves.":"Progress saves in this browser on this device."
+  el("storage").textContent=status==="saved"?where:message
+  if(platform.portal)button("reload").textContent="Retry CrazyGames progress"
   if(status==="saved"||status==="session"||status==="ready")return
   el("problem").textContent=message
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){platform.play(false);job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -470,6 +473,7 @@ function launch() {
   function pause() {
     if (!terminal.open && !menu.open) {
       reset();
+      platform.play(false)
       menu.showModal();
     }
   }
@@ -620,6 +624,7 @@ function launch() {
         }
         const prev = near;
         near = view.frame(dt, dx, dz, game.upgraded,speed);
+        platform.play(true)
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";
           el("tip").textContent = near

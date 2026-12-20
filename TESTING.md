@@ -90,3 +90,9 @@ For a loss-recovery playthrough run `QA_RECOVERY=1 node qa/trading.mjs` in a POS
 ## V1.8 partial
 
 25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.
+
+After `npm run build:crazygames` run `QA_PORTAL=1 node qa/trading.mjs` with Node 24 and optional Playwright. It intercepts the SDK request with a local test double and asserts init order, play events, Data writes and isolation. Run `node qa/sdk.mjs` with network access for the official script in localhost mode. Alternatively SDK_PATH can point at a temporary local copy of the official v3 script. Keep port 4291 free. Local mode does not test cloud replication.
+
+## V1.8
+
+25 automated tests and both production builds passed. Five portal files total 549,027 bytes excluding the SDK. Chromium at 1100×675 and touch-emulated 667×375 passed simulated portal trading, pause, resume, recovery from zero funds and upgrade checks at 0.45 scale. The official v3 SDK in local mode at 800×450 reported mute, saved a share and restored it on reload. A blocked SDK script offered session play. No portal upload or real account sync test.

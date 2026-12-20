@@ -644,3 +644,4 @@ header .pause{min-width:44px}
 #answers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #answers button{padding:6px}
 #jobStatus{color:#c2d2e6}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#0c1930;color:var(--gold);font-weight:700;z-index:10;text-align:center;padding:20px}

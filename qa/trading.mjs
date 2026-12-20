@@ -5,11 +5,12 @@ import {preview} from "vite"
 import {start} from "../src/market.ts"
 import {key} from "../src/storage.ts"
 const {chromium}=createRequire(import.meta.url)("playwright")
+const portal=Boolean(process.env.QA_PORTAL)
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,
   args:['--enable-unsafe-swiftshader','--disable-gpu','--use-angle=swiftshader-webgl']})
 let server
 try {
-  server=await preview({preview:{host:'127.0.0.1',port:4289,strictPort:true}})
+  server=await preview({build:{outDir:portal?'dist-crazygames':'dist'},preview:{host:'127.0.0.1',port:4289,strictPort:true}})
   for(const touch of [false,true]){
     const viewport=touch?{width:667,height:375}:{width:1100,height:675}
     const page=await browser.newPage({viewport,hasTouch:touch,isMobile:touch,
@@ -20,13 +21,26 @@ try {
     const game=start()
     Object.assign(game,{tick:7,event:0})
     if(process.env.QA_RECOVERY)game.cash=0
-    await page.addInitScript(({key,game})=>{
+    if(portal)await page.route('https://sdk.crazygames.com/crazygames-sdk-v3.js',route=>route.fulfill({
+      contentType:'application/javascript',
+      body:`const map=new Map([[${JSON.stringify(key)},${JSON.stringify(JSON.stringify(game))}]])
+        let ready=false
+        window.events=[]
+        window.CrazyGames={SDK:{
+          async init(){await new Promise(r=>setTimeout(r,50));ready=true},
+          data:{getItem(k){if(!ready)throw Error('Early read');return map.get(k)??null},setItem(k,v){map.set(k,v)}},
+          game:{settings:{muteAudio:true},addSettingsChangeListener(){},
+            gameplayStart(){events.push('start')},gameplayStop(){events.push('stop')}}
+        }}`
+    }))
+    await page.addInitScript(({key,game,portal})=>{
+      if(portal)localStorage.setItem(key,'standalone progress')
       if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(game))
       localStorage.setItem('empire-exchange:options',JSON.stringify({lite:true,sound:false}))
       const frame=requestAnimationFrame.bind(window)
       let clock=performance.now()
       window.requestAnimationFrame=cb=>frame(()=>cb(clock+=document.querySelector("#terminal[open]")?0:90))
-    },{key,game})
+    },{key,game,portal})
     const click=id=>console.log(Date.now(),id)||page.locator(id)[touch?'tap':'click']()
     const read=id=>page.locator(id).innerText()
     const check=async id=>{
@@ -34,7 +48,12 @@ try {
     }
     await page.goto('http://127.0.0.1:4289/')
     await page.waitForFunction(()=>document.querySelector('#interact').textContent)
-    if(!process.env.QA_RECOVERY){
+    if(portal){
+      await click('#pause')
+      await click('#menu .green')
+      await page.waitForFunction(()=>window.events.length>=3)
+      assert.deepEqual(await page.evaluate(()=>window.events),['start','stop','start'])
+    }else if(!process.env.QA_RECOVERY){
       await click('#skipOffice')
       await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.guided===false,key)
       await click('#pause')
@@ -85,7 +104,11 @@ try {
     await check('#holdings')
     await click('#holdings .close')
     await click('#upgrade')
-    await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.upgraded,key)
+    await page.waitForFunction(({key,portal})=>JSON.parse((portal?window.CrazyGames.SDK.data:localStorage).getItem(key)).game.upgraded,{key,portal})
+    if(portal){
+      assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),'standalone progress')
+      assert.match(await read('#saving'),/CrazyGames/)
+    }
     assert.deepEqual(errors,[])
     console.log('PASS trading',viewport)
     await page.close()

@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./",
     "preview": "vite preview",
+    "build:crazygames": "tsc --noEmit && vite build --mode crazygames --base=./ --outDir dist-crazygames",
     "test": "node --experimental-strip-types --test tests/*.mjs"
   },
   "dependencies": {
