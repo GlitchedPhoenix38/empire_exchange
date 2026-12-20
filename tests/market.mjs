@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  start,
+  quantity, start,
   restore,
   trade,
   worth,
@@ -46,4 +46,9 @@ test('sector news affects related firms, leaves unrelated firms flat at neutral 
   assert.deepEqual(rising,[0,8,10])
   g.positions.pop()
   assert.throws(()=>restore(JSON.stringify(g)))
+})
+
+test('custom order sizes cannot fall through to Max',()=>{
+  for(const text of ['','0','-2','1e2','0.7','abc','1234567890123'])assert.equal(quantity(text),null)
+  assert.equal(quantity('007'),7)
 })

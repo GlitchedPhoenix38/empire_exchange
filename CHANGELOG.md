@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.2 · 2026-12-20 · Custom share orders
+
+Added numeric share entry alongside presets, separate maximum buy and sell sizes and clear affordability feedback. Empty or invalid entries disable both buttons and cannot become a Max order.
+
+Passed 12 tests and production build. At 1050×640 and touch-emulated 844×390 verified zero, empty, fractional and oversized inputs, bought seven shares, sold Max, upgraded and reloaded.
+
+Files · `package-lock.json`, `index.html`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`. No files removed.
+
 ## V1.1 · 2026-12-20 · Twelve companies and sector moves
 
 Added nine issuers and four sectors. Stocks share a sector pulse and receive smaller moves when a peer makes news. Save envelope 3 adds nine empty positions to older three-company games, preserving holdings and equipment. Prior clients using envelope 2 recognize the newer envelope as future data.

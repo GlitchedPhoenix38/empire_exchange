@@ -3,7 +3,7 @@ import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
-  advance,
+  quantity,advance,
   equipment,
   firms,
   install,
@@ -120,7 +120,14 @@ function hud() {
       : "Desk income  +$12 / 3s";
 }
 let selected = 0,
-  amount = 1;
+  amount:number|null = 1;
+const custom=el('quantity') as HTMLInputElement
+custom.oninput=()=>{amount=quantity(custom.value);market()}
+function setAmount(n:number){
+  amount=n
+  custom.value=n?String(n):''
+  custom.placeholder=n?'':'Max'
+}
 let timer = 0;
 function notice(message: string) {
   el("notice").textContent = message;
@@ -147,7 +154,7 @@ function chart() {
   }
 }
 const orderSize = (buy: boolean) =>
-  amount ||
+  amount===null?0:amount ||
   (buy
     ? Math.floor(game.cash / quote(game, selected))
     : game.positions[selected].qty);
@@ -169,7 +176,7 @@ const rows = firms.map((f, i) => {
   b.append(f.name,spark,document.createElement("span"));
   b.onclick = () => {
     selected = i;
-    amount = 1;
+    setAmount(1);
     el("receipt").textContent = "";
     market();
   };
@@ -182,7 +189,7 @@ const sizes = Array.from(
 sizes.forEach(
   (b, i) =>
     (b.onclick = () => {
-      amount = [1, 10, 100, 0][i];
+      setAmount([1, 10, 100, 0][i]);
       market();
     }),
 );
@@ -215,9 +222,13 @@ function market() {
   el("headline").textContent = game.news;
   el("owned").textContent =
     p.qty + " shares held  ·  P/L " + money(p.qty * price - p.basis);
-  el("estimate").textContent = amount
-    ? "Order value  " + money(amount * price)
-    : "Buy " + orderSize(true) + "  /  Sell " + orderSize(false);
+  const limit=Math.floor(game.cash/price)
+  custom.setAttribute("aria-invalid",String(amount===null))
+  const estimate=el('estimate')
+  if(amount===null)estimate.textContent='Enter a positive whole number'
+  else if(!amount)estimate.textContent='Max buy '+limit+' · Max sell '+p.qty
+  else if(amount>limit&&amount>p.qty)estimate.textContent='Can buy '+limit+' · Can sell '+p.qty
+  else estimate.textContent='Total '+money(amount*price)+' · Can buy '+limit
   button("buy").disabled =
     orderSize(true) * price > game.cash || !orderSize(true);
   button("sell").disabled = orderSize(false) > p.qty || !orderSize(false);

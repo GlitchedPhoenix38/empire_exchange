@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V1.1. Read CHANGELOG.md for delivered and preview features. Remaining milestones are targets. A range is complete only after its exit check.
+Current checkpoint V1.2. Read CHANGELOG.md for delivered and preview features. Remaining milestones are targets. A range is complete only after its exit check.
 
 ## A · Playable office
 

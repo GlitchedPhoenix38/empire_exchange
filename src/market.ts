@@ -213,3 +213,8 @@ export function advance(g: Game, random=Math.random) {
   g.tick++;
   return g.step === 3 && worth(g) >= 200000 ? reward(g) : 0;
 }
+
+export function quantity(text:string){
+  if(!/^\d{1,12}$/.test(text))return null
+  return Number(text)||null
+}

@@ -54,3 +54,7 @@ Passed 9 tests, production build and Chromium desktop and emulated touch. Switch
 ## V1.1
 
 Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
+
+## V1.2
+
+Passed 12 tests and production build. At 1050×640 and touch-emulated 844×390 verified zero, empty, fractional and oversized inputs, bought seven shares, sold Max, upgraded and reloaded.

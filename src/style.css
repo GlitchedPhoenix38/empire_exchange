@@ -586,3 +586,8 @@ header .pause{min-width:44px}
  #list button canvas{top:auto;bottom:10px;width:36px;height:13px}
  #list button span{font-size:.8rem}
 }
+
+.custom{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#quantity{width:60%;min-width:0;padding:6px;border:1px solid #54728d;background:#11253e;color:white;text-align:right;border-radius:7px;font-size:16px;min-height:40px}
+#quantity[aria-invalid=true]{border-color:#ef837a}
+#estimate{overflow-wrap:anywhere}
