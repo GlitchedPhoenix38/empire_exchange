@@ -206,7 +206,7 @@ function market() {
   el("low").textContent='Low '+money(Math.min(...p.history))
   el("high").textContent='High '+money(Math.max(...p.history))
   el("price").textContent = money(price);
-  el("ticker").textContent = firms[selected].name + " / 24 ticks";
+  el("ticker").textContent = firms[selected].name + " · "+firms[selected].sector;
   el("change").className = change < 0 ? "down" : "up";
   el("change").textContent =
     (change < 0 ? "▼ " : "▲ ") +

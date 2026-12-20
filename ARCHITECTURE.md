@@ -11,3 +11,7 @@ Load the office first. Stream distant areas, reuse geometry and materials, cap p
 Use a versioned payload and validate before applying. Save after trades, purchases and milestones. Preserve unreadable or newer data during recovery. Test schema upgrades on old fixtures. Keep development browser storage separate from the CrazyGames SDK implementation. Initialize the platform provider before loading gameplay. Re-read active progress on account changes.
 
 No secret keys or external financial feeds. Keep reference images outside public assets. A multiplayer backend is outside the first milestone.
+
+## V1.1 save compatibility
+
+SaveSlot reads the original single game, envelope 2 and envelope 3. Writes use envelope 3. The inner game retains version 1. Market version 2 extends the original three issuers to twelve by appending positions. Never reorder them. Preserve the previous snapshot before writing. Test both upgraded and fresh saves.

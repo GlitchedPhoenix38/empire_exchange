@@ -1,25 +1,100 @@
 export const firms = [
   {
-    name: "Solaris Energy",
-    code: "SOL",
-    price: 4200,
-    good: "wins a rooftop solar contract",
-    bad: "reports a panel shortage",
+    "name": "Solaris Energy",
+    "code": "SOL",
+    "sector": "Infrastructure",
+    "price": 4200,
+    "good": "wins a rooftop solar contract",
+    "bad": "reports a panel shortage"
   },
   {
-    name: "Nova Robotics",
-    code: "NOVA",
-    price: 6800,
-    good: "ships its first warehouse robots",
-    bad: "delays a factory opening",
+    "name": "Nova Robotics",
+    "code": "NOVA",
+    "sector": "Technology",
+    "price": 6800,
+    "good": "ships its first warehouse robots",
+    "bad": "delays a factory opening"
   },
   {
-    name: "FreshCart",
-    code: "FRSH",
-    price: 2500,
-    good: "opens a waterfront store",
-    bad: "faces delivery delays",
+    "name": "FreshCart",
+    "code": "FRSH",
+    "sector": "Consumer",
+    "price": 2500,
+    "good": "opens a waterfront store",
+    "bad": "faces delivery delays"
   },
+  {
+    "name": "AeroLink",
+    "code": "AERO",
+    "sector": "Transport",
+    "price": 8800,
+    "good": "adds a direct route to Aurelia",
+    "bad": "grounds planes for inspections"
+  },
+  {
+    "name": "Titan Motors",
+    "code": "TTN",
+    "sector": "Transport",
+    "price": 19540,
+    "good": "sells out its electric coupe",
+    "bad": "recalls its latest van"
+  },
+  {
+    "name": "Oceanic Shipping",
+    "code": "OCN",
+    "sector": "Transport",
+    "price": 6730,
+    "good": "wins a freight tender",
+    "bad": "warns of port delays"
+  },
+  {
+    "name": "Vertex Systems",
+    "code": "VRTX",
+    "sector": "Technology",
+    "price": 11250,
+    "good": "opens a server campus",
+    "bad": "reports a service outage"
+  },
+  {
+    "name": "Evergreen Foods",
+    "code": "EVG",
+    "sector": "Consumer",
+    "price": 1690,
+    "good": "secures a supermarket deal",
+    "bad": "reports a poor harvest"
+  },
+  {
+    "name": "Apex Construction",
+    "code": "APX",
+    "sector": "Infrastructure",
+    "price": 5030,
+    "good": "wins the harbor project",
+    "bad": "loses a bridge contract"
+  },
+  {
+    "name": "Mediora Labs",
+    "code": "MED",
+    "sector": "Consumer",
+    "price": 7350,
+    "good": "launches a skin care line",
+    "bad": "faces packaging costs"
+  },
+  {
+    "name": "Horizon Telecom",
+    "code": "HZT",
+    "sector": "Infrastructure",
+    "price": 3870,
+    "good": "expands its fiber network",
+    "bad": "delays island service"
+  },
+  {
+    "name": "Quantum Works",
+    "code": "QWK",
+    "sector": "Technology",
+    "price": 12100,
+    "good": "unveils a new processor",
+    "bad": "misses a chip delivery"
+  }
 ];
 export const targets = [
   "Buy your first share",
@@ -32,12 +107,13 @@ export const equipment = 35000;
 export function start() {
   return {
     version: 1,
+    marketVersion: 2,
     cash: 100000,
     step: 0,
     upgraded: false,
     tick: 0,
     news: "Aurelia Exchange opens for trading",
-    positions: firms.map((f) => ({
+    positions: firms.map((f,j) => ({
       qty: 0,
       basis: 0,
       history: Array.from(
@@ -45,7 +121,7 @@ export function start() {
         (_, i) =>
           f.price +
           Math.round(
-            (Math.sin(i * 1.3) + Math.cos(i * 0.5)) * 85 + (i - 24) * 14,
+            (Math.sin(i * 1.3+j) + Math.cos(i * 0.5-j)) * 85 + (i - 24) * 14,
           ),
       ).concat(f.price),
     })),
@@ -61,8 +137,13 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
+  if(s?.marketVersion>2)throw new RangeError("Newer market")
+  if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
+    s.positions.push(...start().positions.slice(3))
+    s.marketVersion=2
+  }
   if (
-    s?.version === 1 &&
+    s?.version === 1 && s.marketVersion===2 &&
     natural(s.cash) &&
     natural(s.tick) &&
     natural(s.step) &&
@@ -110,15 +191,20 @@ export function install(g: Game) {
   reward(g);
   return true;
 }
-export function advance(g: Game) {
+export function advance(g: Game, random=Math.random) {
   const i = Math.floor(g.tick / 4) % firms.length;
   const positive = Math.floor(g.tick / 4) % 5 < 3;
   if (g.tick % 4 === 0)
     g.news = firms[i].name + " " + (positive ? firms[i].good : firms[i].bad);
+  const sectors=new Map<string,number>()
+  for(const firm of firms){
+    if(!sectors.has(firm.sector))sectors.set(firm.sector,(random()-.5)*.021)
+  }
   g.positions.forEach((p, j) => {
-    const drift = i === j ? (positive ? 0.012 : -0.012) : 0;
+    const spill=firms[i].sector===firms[j].sector ? .003:0
+    const drift=(sectors.get(firms[j].sector)??0)+(positive?1:-1)*(i===j ? .012:spill)
     const next = Math.round(
-      quote(g, j) * (1 + drift + (Math.random() - 0.5) * 0.048),
+      quote(g, j) * (1 + drift + (random() - 0.5) * 0.034),
     );
     p.history.push(Math.max(500, Math.min(250000, next)));
     p.history.shift();

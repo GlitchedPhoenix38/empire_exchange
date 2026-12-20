@@ -38,3 +38,12 @@ test("unsupported or damaged saves are rejected", () => {
   g.positions[0].qty = -1;
   assert.throws(() => restore(JSON.stringify(g)));
 });
+
+test('sector news affects related firms, leaves unrelated firms flat at neutral noise',()=>{
+  const g=start()
+  advance(g,()=>.5)
+  const rising=g.positions.map((p,i)=>p.history.at(-1)>start().positions[i].history.at(-1)?i:-1).filter(i=>i>=0)
+  assert.deepEqual(rising,[0,8,10])
+  g.positions.pop()
+  assert.throws(()=>restore(JSON.stringify(g)))
+})

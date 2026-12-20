@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.1 · 2026-12-20 · Twelve companies and sector moves
+
+Added nine issuers and four sectors. Stocks share a sector pulse and receive smaller moves when a peer makes news. Save envelope 3 adds nine empty positions to older three-company games, preserving holdings and equipment. Prior clients using envelope 2 recognize the newer envelope as future data.
+
+Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
+
+Files · `package-lock.json`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`, `src/storage.ts`, `tests/storage.mjs`. No files removed.
+
 ## V1.0 · 2026-12-20 · Interactive trading terminal
 
 Added a scrollable watchlist, desktop trend lines, simulated day counter, recent high and low, selected order symbol, and receipts with unit price and total. Mobile hides the miniature charts to keep order controls readable.

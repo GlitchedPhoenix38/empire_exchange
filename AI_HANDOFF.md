@@ -1,16 +1,16 @@
-# Start here · Empire Exchange V1.0
+# Start here · Empire Exchange V1.1
 
 **Current working branch** · [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) in GlitchedPhoenix38/empire_exchange. Check [latest handoff](https://github.com/GlitchedPhoenix38/empire_exchange/blob/develop/AI_HANDOFF.md) and recent commits. Read [AGENTS.md](AGENTS.md) before editing. V0.0 baseline is b7b007f. Resolve the current SHA from GitHub or git log. Continue existing code, maintaining the handoff and changelog in every version commit.
 
-## Next task · V1.1 · Expand to 12 issuers, introduce shared sector moves and migrate saved positions.
+## Next task · V1.2 · Custom whole-share quantities, order limits and affordability feedback.
 
-## V1.0 · 2026-12-20 · Interactive trading terminal
+## V1.1 · 2026-12-20 · Twelve companies and sector moves
 
-Added a scrollable watchlist, desktop trend lines, simulated day counter, recent high and low, selected order symbol, and receipts with unit price and total. Mobile hides the miniature charts to keep order controls readable.
+Added nine issuers and four sectors. Stocks share a sector pulse and receive smaller moves when a peer makes news. Save envelope 3 adds nine empty positions to older three-company games, preserving holdings and equipment. Prior clients using envelope 2 recognize the newer envelope as future data.
 
-Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.
+Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
 
-Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/style.css`. No files removed.
+Files · `package-lock.json`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`, `src/storage.ts`, `tests/storage.mjs`. No files removed.
 
 ## Pending and unverified
 

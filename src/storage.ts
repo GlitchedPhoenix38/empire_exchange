@@ -8,8 +8,8 @@ type Snapshot={game:Game, revision:number}
 function read(raw:string): Snapshot {
   const data=JSON.parse(raw)
   if(data?.version===1)return {game:restore(raw),revision:0}
-  if(data?.version>2)throw new RangeError('Newer save')
-  if(data?.version!==2||!Number.isSafeInteger(data.revision)||data.revision<1||!data.game)
+  if(data?.version>3)throw new RangeError('Newer save')
+  if(![2,3].includes(data?.version)||!Number.isSafeInteger(data.revision)||data.revision<1||!data.game)
     throw Error('Bad snapshot')
   return {game:restore(JSON.stringify(data.game)),revision:data.revision}
 }
@@ -54,7 +54,7 @@ export class SaveSlot {
       if(backup&&this.store.getItem(backupKey)!==this.previous){this.status='conflict';return}
       const game=backup?.game??this.game
       const revision=(backup?.revision??this.revision)+1
-      const raw=JSON.stringify({version:2,revision,game})
+      const raw=JSON.stringify({version:3,revision,game})
       read(raw)
       if(this.original&&!backup)this.store.setItem(backupKey,this.original)
       this.store.setItem(key,raw)

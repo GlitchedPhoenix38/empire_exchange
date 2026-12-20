@@ -580,3 +580,9 @@ header .pause{min-width:44px}
  .title #funds{font-size:1.025rem;overflow-wrap:anywhere}
  .graph #chart{max-height:15dvh}
 }
+
+@media(min-width:961px) and (min-height:541px){
+ #list button{padding:9px 6px;font-size:.9rem}
+ #list button canvas{top:auto;bottom:10px;width:36px;height:13px}
+ #list button span{font-size:.8rem}
+}

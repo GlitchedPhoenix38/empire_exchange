@@ -50,3 +50,7 @@ In an isolated checkout, run `npm ci`, `npm run build`, `npm install --no-save -
 ## V1.0
 
 Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.
+
+## V1.1
+
+Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
