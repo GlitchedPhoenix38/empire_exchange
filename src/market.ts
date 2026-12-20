@@ -1,6 +1,7 @@
 import {validEmployee,type Employee} from './staff.ts'
 import {newPayroll,validPayroll,payrollTick,forecast} from './payroll.ts'
 import {newResearch,validResearch,researchTick} from './research.ts'
+import {rooms,roomLayout,layouts,validRooms} from './rooms.ts'
 import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
@@ -150,7 +151,9 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 10,
+    marketVersion: 11,
+    room:0,
+    extensions:[] as Placement[][],
     research:newResearch(),
     payroll: newPayroll(),
     employee: null as Employee|null,
@@ -189,20 +192,21 @@ export const furnishings = {
 } satisfies Record<Kind,{name:string,cost:number,detail:string}>
 
 export function income(g:Game){
-  return (g.upgraded?1200:0)+(g.layout.some(i=>i.kind==="server")?300:0)
+  return (g.upgraded?1200:0)+layouts(g).filter(layout=>layout.some(i=>i.kind==="server")).length*300
 }
 // Only cash and shares can actually fund recovery or a monitor.
 export const liquidValue = (g: Game) =>
   g.cash +
   g.positions.reduce((n, p, i) => n + p.qty * quote(g, i), 0)
 export const worth = (g:Game) =>
-  liquidValue(g) + g.layout.reduce((n,item)=>n+furnishings[item.kind].cost,0) +
+  liquidValue(g) + layouts(g).reduce((sum,layout,i)=>sum+rooms[i].cost+
+    layout.reduce((n,item)=>n+furnishings[item.kind].cost,0),0) +
   (g.upgraded ? equipment : 0);
 const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>10)throw new RangeError("Newer market")
+  if(s?.marketVersion>11)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -225,9 +229,10 @@ export function restore(raw: string | null): Game {
   if(s?.marketVersion===7)Object.assign(s,{marketVersion:8,employee:null})
   if(s?.marketVersion===8)Object.assign(s,{marketVersion:9,payroll:newPayroll()})
   if(s?.marketVersion===9)Object.assign(s,{marketVersion:10,research:newResearch()})
+  if(s?.marketVersion===10)Object.assign(s,{marketVersion:11,room:0,extensions:[]})
   if (
-    s?.version === 1 && s.marketVersion===10 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
-    validPayroll(s.payroll,s.employee,s.research?.breaks===true) && validResearch(s) && typeof s.guided==="boolean" &&
+    s?.version === 1 && s.marketVersion===11 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
+    validPayroll(s.payroll,s.employee,s.research?.breaks===true) && validResearch(s) && validRooms(s) && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
@@ -367,8 +372,10 @@ export function candles(points:number[],stride:number){
 // Quoting and confirming share the same validation. The preview never mutates the office.
 type PlacementQuote={error:string}|{layout:Placement[],cost:number,owned:boolean}
 export function quotePlacement(g:Game,item:Placement,player?:Point):PlacementQuote{
-  const owned=g.layout.some(existing=>existing.kind===item.kind)
-  const layout=[...g.layout.filter(existing=>existing.kind!==item.kind),{...item}]
+  if(g.room&&item.kind==='workstation')return {error:"Staff work in the starter suite"}
+  const current=roomLayout(g)
+  const owned=current.some(existing=>existing.kind===item.kind)
+  const layout=[...current.filter(existing=>existing.kind!==item.kind),{...item}]
   if(!validPlan(layout,player))return {error:"Blocked · keep aisles clear"}
   const cost=owned?0:furnishings[item.kind].cost
   if(cost>g.cash)return {error:"Not enough cash"}
@@ -380,7 +387,8 @@ export function placeItem(g:Game,item:Placement,player?:Point){
   const quote=quotePlacement(g,item,player)
   if("error" in quote)return false
   g.cash-=quote.cost
-  g.layout=quote.layout
+  if(g.room)g.extensions[g.room-1]=quote.layout
+  else g.layout=quote.layout
   return true
 }
 

@@ -1,6 +1,14 @@
-# Empire Exchange · V2.6
+# Empire Exchange · V2.7 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.7 partial · 2026-12-20 · Room ownership and floor plans
+
+Added two expansion purchases, active room tracking, layout validation and accounting for equipment and property across floors. Starter staff remain unique. Format 11 adds empty extensions and opens old offices in the starter suite. Do not enable room switching before routing the renderer, previews and movement through roomLayout.
+
+59 tests and both builds passed. Browser checks pending. Next add the Rooms dialog, distinct interiors, context-sensitive navigation and the expansion lesson. Test migration, cancel, purchase, travel, storage, trading and return to staff.
+
+Files · src/market.ts, src/rooms.ts, tests/rooms.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals. Existing external checks remain open.
 
 ## V2.6 · 2026-12-20 · Research and automation
 

@@ -1,5 +1,13 @@
 # Working checkpoint on develop
 
+## V2.7 partial · 2026-12-20 · Room ownership and floor plans
+
+Added two expansion purchases, active room tracking, layout validation and accounting for equipment and property across floors. Starter staff remain unique. Format 11 adds empty extensions and opens old offices in the starter suite. Do not enable room switching before routing the renderer, previews and movement through roomLayout.
+
+59 tests and both builds passed. Browser checks pending. Next add the Rooms dialog, distinct interiors, context-sensitive navigation and the expansion lesson. Test migration, cancel, purchase, travel, storage, trading and return to staff.
+
+Files · src/market.ts, src/rooms.ts, tests/rooms.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals. Existing external checks remain open.
+
 ## V2.6 · 2026-12-20 · Research and automation
 
 Added Team research, sequential project payments and timers, a market scanner with a direct link to the order screen, optional scheduled breaks and lesson ten. Inspecting never places an order. See a5ef955 for rules, migration and tests.
