@@ -215,9 +215,10 @@ button("upgrade").onclick = () => {
 
 function launch() {
   const view = office(canvas);
+  let feedHistory:number[]|undefined,feedTick=-1
   const keys = new Set<string>();
   let near = false,
-    auto = false,
+    pendingOpen=false,auto = false,
     path:Point[]=[];
   button('camera').onclick=()=>{button('camera').textContent=view.toggle()?'Overview':'Follow'}
   let joyX = 0,
@@ -225,6 +226,7 @@ function launch() {
     active: number | null = null;
   const stick = el("stick");
   function reset() {
+    pendingOpen=false;
     keys.clear();
     path = [];
     auto = false;
@@ -296,7 +298,8 @@ function launch() {
     drag={id:e.pointerId,start:e.clientX,x:e.clientX,y:e.clientY,moved:false}
   }
   canvas.onpointermove=e=>{
-    if(!drag||drag.id!==e.pointerId)return
+    if(!drag){canvas.style.cursor=view.computer(e.clientX,e.clientY)?"pointer":"";return}
+    if(drag.id!==e.pointerId)return
     if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>7)drag.moved=true
     if(drag.moved)view.orbit((drag.x-e.clientX)*.005)
     drag.x=e.clientX
@@ -304,6 +307,9 @@ function launch() {
   canvas.onpointerup=e=>{
     if(!drag||drag.id!==e.pointerId)return
     if(!drag.moved){
+      if(view.computer(e.clientX,e.clientY)){
+        drag=undefined;interact();pendingOpen=auto;return
+      }
       const p=view.ground(e.clientX,e.clientY)
       if(p){path=route(view.pos,p);auto=false}
     }
@@ -372,6 +378,10 @@ function launch() {
         }
       }
       if (!terminal.open) {
+        const series=game.positions[selected].history
+        if(feedHistory!==series||game.tick!==feedTick){
+          view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick
+        }
         const prev = near;
         near = view.frame(dt, dx, dz, game.upgraded);
         if (prev !== near || !button("interact").textContent) {
@@ -381,7 +391,7 @@ function launch() {
             : "WASD  ·  Move      /      E  ·  Approach";
         }
         if (near && auto) {
-          reset();
+          if(pendingOpen)interact();else reset();
         }
       }
     }

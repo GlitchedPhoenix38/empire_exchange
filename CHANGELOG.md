@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.5 · 2026-12-20 · Live starter office
+
+Both screens show the selected stock’s live price and recent moves. Picking a monitor routes the founder to the computer and opens trading automatically. Added a brass reading lamp, desk notes and a wall clock synchronized to local time.
+
+Initial build caught a malformed chart label. A browser run against stale output timed out. After correcting and rebuilding, 9 tests and production build passed. Repeated direct monitor selection, buy, sale, upgrade and reload on Chromium at 1050×640 and touch-emulated 844×390.
+
+Files · `package.json`, `package-lock.json`, `src/main.ts`, `src/office.ts`. No files removed.
+
 ## V0.4 · 2026-12-20 · Office navigation and camera
 
 Added obstacle-aware tap routes, a desk approach point, follow and overview modes, drag rotation, wheel zoom and camera-relative movement. Corrected overlapping shirt surfaces and added navigation tests.

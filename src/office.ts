@@ -310,17 +310,27 @@ export function office(canvas: HTMLCanvasElement) {
       0.052,
       0.02,
     ).rotation.z = (-i * Math.PI) / 6;
-  for (const a of [-1, 0.72])
-    box(
-      room,
-      ink,
-      -1.76 + 0.117 * Math.sin(a),
-      2.965 + 0.117 * Math.cos(a),
-      -2.73,
-      0.028,
-      0.245,
-      0.028,
-    ).rotation.z = -a;
+  const hands = [.18,.27,.3].map((length,i)=>{
+    const pivot=group(scene,-1.76,2.965,-2.73+i*.02)
+    box(pivot,i===2?0xdc593a:ink,0,length/2,0,i===2?.015:.034,length,.015)
+    return pivot
+  })
+  // Brass reading lamp and notes tucked beside the mouse.
+  cyl(room,ink,-.15,1.074,-2.51,.164,.05)
+  cyl(room,gold,-.15,1.347,-2.51,.025,.54)
+  box(room,gold,-.29,1.702,-2.51,.36,.045,.045).rotation.z=-.55
+  cyl(room,0x27605d,-.45,1.707,-2.57,.09,.208,.207)
+  const bulb=oval(scene,0xffedbc,-.45,1.596,-2.57,.12,.066,.12)
+  bulb.material=bulb.material.clone()
+  bulb.material.emissive.setHex(0xffd990)
+  const bulbLight=new T.PointLight(0xffce77,1.1,2)
+  bulbLight.position.set(-.45,1.524,-2.46)
+  scene.add(bulbLight)
+  const paper=group(room,-.47,1.06,-1.65)
+  paper.rotation.y=.26
+  box(paper,cream,0,0,0,.39,.024,.41)
+  for(let i=0;i<4;i++)box(paper,0x728691,-.027,.016,i*.056-.12,.22,.007,.012)
+  box(paper,0xbb5532,.128,.028,0,.024,.022,.32).rotation.y=-.12;
   box(room, oak, -1.72, 0.97, -2.03, 3.75, 0.148, 1.33, 0.043);
   for (const x of [-3.25, -0.25]) {
     box(room, wood, x, 0.44, -2.04, 0.56, 0.93, 1.14, 0.034);
@@ -347,17 +357,32 @@ export function office(canvas: HTMLCanvasElement) {
     box(m, ink, 0, 0.17, 0, 0.081, 0.34, 0.094);
     box(m, ink, 0, 0.63, 0, 1.46, 0.872, 0.115, 0.034);
     box(m, 0x102c44, 0, 0.625, 0.06, 1.36, 0.769, 0.014);
-    for (let i = 0; i < 5; i++)
-      box(m, 0x335269, 0, 0.35 + i * 0.136, 0.071, 1.31, 0.008, 0.006);
-    for (let i = 0; i < 18; i++) {
-      const c = i % 4 === 2 ? 0xf96b65 : 0x39e6a2,
-        y = 0.37 + i * 0.028 + Math.sin(i * 1.3) * 0.07;
-      box(m, c, -0.602 + i * 0.07, y, 0.08, 0.044, 0.085, 0.007);
-      box(m, c, -0.602 + i * 0.07, y, 0.08, 0.009, 0.19, 0.007);
-    }
+    const panel=new T.Mesh(new T.PlaneGeometry(1.35,.75),new T.MeshBasicMaterial({map:live}))
+    panel.position.set(0,.626,.071)
+    m.add(panel)
     return m;
   }
-  screen(room, -1.83, -2.3, 1);
+  const feed=document.createElement('canvas')
+  feed.width=256;feed.height=144
+  const ctx=feed.getContext('2d')!
+  const live=new T.CanvasTexture(feed)
+  live.colorSpace=T.SRGBColorSpace
+  function updateFeed(values:number[],code:string){
+    ctx.fillStyle='#092036';ctx.fillRect(0,0,256,144)
+    ctx.font='bold 23px sans-serif';ctx.fillStyle='#b7fbe9'
+    ctx.fillText(code+'   $'+(values.at(-1)!/100).toFixed(2),9,26)
+    for(let y=37;y<=140;y+=24){ctx.fillStyle='#22455b';ctx.fillRect(0,y,256,2)}
+    const min=Math.min(...values),range=Math.max(1,Math.max(...values)-min)
+    const y=(n:number)=>126-(n-min)*79/range
+    values.slice(1).forEach((v,i)=>{
+      const a=y(values[i]),b=y(v)
+      ctx.fillStyle=a>=b?'#42edb5':'#ff7578'
+      ctx.fillRect(i*10+11,Math.min(a,b)-6,2,Math.abs(a-b)+12)
+      ctx.fillRect(i*10+9,Math.min(a,b),6,Math.max(2,Math.abs(a-b)))
+    })
+    live.needsUpdate=true
+  }
+  const primary=screen(scene, -1.83, -2.3, 1);
   screen(extra, -0.62, -2.18, 0.682).rotation.y = -0.39;
   box(room, ink, -1.77, 1.072, -1.63, 0.91, 0.054, 0.3, 0.02);
   for (let i = 0; i < 11; i++)
@@ -497,11 +522,19 @@ export function office(canvas: HTMLCanvasElement) {
     if(visible(pos,{x,z})){pos.x=x;pos.z=z}
     else if(clear(x,pos.z))pos.x=x
     else if(clear(pos.x,z))pos.z=z
+    const now=new Date()
+    hands[0].rotation.z=-(now.getHours()+now.getMinutes()/60)*Math.PI/6
+    hands[1].rotation.z=-now.getMinutes()*Math.PI/30
+    hands[2].rotation.z=-now.getSeconds()*Math.PI/30
     cameraStep(dt)
     animate(dt,pos.x-ox,pos.z-oz)
     extra.visible = upgraded;
     renderer.render(scene, camera);
     return Math.hypot(pos.x + 1.45, pos.z + 1.4) < 1.66;
   }
-  return { pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  function computer(x:number,y:number){
+    ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
+    return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
+  }
+  return { updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }
