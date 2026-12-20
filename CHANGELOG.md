@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.4 partial · 2026-12-20 · Supply shock simulation
+
+Added four market phases, eight sector stories and six-move event windows. Market format 3 imports previous positions with no active shock. Added the original continuation prompt and working checkpoint.
+
+15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CONTINUE_PROMPT.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, tests/market.mjs. No files removed.
+
 ## V1.3 · 2026-12-20 · Rolling candlesticks
 
 Replaced terminal chart decorations with open, high, low and close values derived from actual simulated quotes. Select 3, 9 or 18 seconds per candle over the latest 24 moves. Added marked position value to the order section.

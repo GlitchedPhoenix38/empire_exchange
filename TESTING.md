@@ -62,3 +62,7 @@ Passed 12 tests and production build. At 1050×640 and touch-emulated 844×390 v
 ## V1.3
 
 Passed 13 tests and production build. Checked extrema, shared boundaries and interval validation. Chromium 1050×640 and emulated 844×390 switched through all three periods, verified 8, 4 and 24 bars, traded, upgraded and reloaded. Inspected short landscape layout.
+
+## V1.4 partial
+
+15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.

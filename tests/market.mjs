@@ -60,3 +60,37 @@ test('rolling candles derive actual extrema and reuse the previous closing quote
   assert.equal(candles(start().positions[0].history,6).length,4)
   assert.throws(()=>candles([1,2],0))
 })
+
+import {outlook} from "../src/market.ts"
+test('announced supply pressure survives save and changes only six sector moves',()=>{
+  const g=start()
+  for(let n=0;n<7;n++) advance(g,()=>0)
+  assert.equal(outlook(g).shock.sector,'Technology')
+  const saved=restore(JSON.stringify(g))
+  const control=structuredClone(g)
+  control.event=null
+  for(let left=6;left;left--){
+    assert.equal(outlook(saved).remaining,left)
+    advance(saved,()=>.5)
+    advance(control,()=>.5)
+    for(const [i,p] of saved.positions.entries())
+      assert.equal(p.history[24]<control.positions[i].history[24],[1,6,11].includes(i))
+  }
+  assert.equal(outlook(saved).shock,null)
+  assert.throws(()=>restore(JSON.stringify({...saved,event:0})))
+  assert.throws(()=>restore(JSON.stringify({...g,event:8})))
+  const old={...g,marketVersion:2}
+  delete old.event
+  assert.deepEqual(restore(JSON.stringify(old)),{...g,event:null})
+})
+test('cycle phases repeat and sell-offs move unrelated quotes under neutral noise',()=>{
+  const g=start()
+  const names=[]
+  for(let i=0;i<=80;i++){
+    if(i%20===0)names.push(outlook(g).cycle.name)
+    const before=g.positions[0].history.at(-1)
+    advance(g,()=>.5)
+    if(i===40)assert.ok(g.positions[0].history.at(-1)<before)
+  }
+  assert.deepEqual(names,['Steady','Expansion','Sell-off','Recovery','Steady'])
+})

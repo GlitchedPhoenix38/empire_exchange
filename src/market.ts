@@ -104,10 +104,33 @@ export const targets = [
 ];
 export const rewards = [10000, 15000, 20000, 30000];
 export const equipment = 35000;
+const cycles = [
+  {name: "Steady", drift: 0, noise: .034},
+  {name: "Expansion", drift: .004, noise: .038},
+  {name: "Sell-off", drift: -.008, noise: .054},
+  {name: "Recovery", drift: .004, noise: .044},
+]
+const shocks = [
+  {sector:"Technology", story:"Chip deliveries stall", pressure:-.011},
+  {sector:"Consumer", story:"Cold stores reopen", pressure:.009},
+  {sector:"Transport", story:"Fuel shortage at the port", pressure:-.011},
+  {sector:"Infrastructure", story:"Copper imports resume", pressure:.009},
+  {sector:"Consumer", story:"Crop losses hit suppliers", pressure:-.011},
+  {sector:"Technology", story:"New chip foundry opens", pressure:.009},
+  {sector:"Infrastructure", story:"Steel mills halt production", pressure:-.011},
+  {sector:"Transport", story:"Harbor clears cargo backlog", pressure:.009},
+]
+export function outlook(g: Game) {
+  const phase = g.tick % 20
+  const cycle = cycles[Math.floor(g.tick / 20) % cycles.length]
+  const shock = g.event === null ? null : shocks[g.event]
+  return {cycle, moves:20-phase, shock, remaining:shock ? 13-phase : 0}
+}
 export function start() {
   return {
     version: 1,
-    marketVersion: 2,
+    marketVersion: 3,
+    event: null as number|null,
     cash: 100000,
     step: 0,
     upgraded: false,
@@ -137,13 +160,18 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>2)throw new RangeError("Newer market")
+  if(s?.marketVersion>3)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
   }
+  if (s?.marketVersion===2) {
+    s.event=null
+    s.marketVersion=3
+  }
   if (
-    s?.version === 1 && s.marketVersion===2 &&
+    s?.version === 1 && s.marketVersion===3 &&
+    (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
     natural(s.cash) &&
     natural(s.tick) &&
     natural(s.step) &&
@@ -196,21 +224,26 @@ export function advance(g: Game, random=Math.random) {
   const positive = Math.floor(g.tick / 4) % 5 < 3;
   if (g.tick % 4 === 0)
     g.news = firms[i].name + " " + (positive ? firms[i].good : firms[i].bad);
+  const {cycle,shock}=outlook(g)
   const sectors=new Map<string,number>()
   for(const firm of firms){
     if(!sectors.has(firm.sector))sectors.set(firm.sector,(random()-.5)*.021)
   }
   g.positions.forEach((p, j) => {
     const spill=firms[i].sector===firms[j].sector ? .003:0
-    const drift=(sectors.get(firms[j].sector)??0)+(positive?1:-1)*(i===j ? .012:spill)
+    const pressure=shock?.sector===firms[j].sector ? shock.pressure : 0
+    const drift=pressure+cycle.drift+(sectors.get(firms[j].sector)??0)+(positive?1:-1)*(i===j ? .012:spill)
     const next = Math.round(
-      quote(g, j) * (1 + drift + (random() - 0.5) * 0.034),
+      quote(g, j) * (1 + drift + (random() - 0.5) * cycle.noise),
     );
     p.history.push(Math.max(500, Math.min(250000, next)));
     p.history.shift();
   });
   g.cash += g.upgraded ? 1200 : 0;
   g.tick++;
+  // Announce before the first affected quote. A reload keeps the original draw.
+  if (g.tick%20===7) g.event=Math.floor(random()*shocks.length)
+  if (g.tick%20===13) g.event=null
   return g.step === 3 && worth(g) >= 200000 ? reward(g) : 0;
 }
 
