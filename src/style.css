@@ -559,3 +559,24 @@ header .pause{min-width:44px}
  #tools{top:calc(85px + env(safe-area-inset-top))}
  .mission{top:calc(85px + env(safe-area-inset-top))}
 }
+
+.watch,.graph,.orders{min-width:0}
+#list{max-height:min(42vh,330px);overflow:auto;overscroll-behavior:contain;margin-top:7px;scrollbar-width:thin}
+#list button{position:relative;padding:10px;min-height:57px}
+#list button canvas{position:absolute;right:7px;top:9px;width:45px;height:17px}
+#list button span{font-size:.86rem;color:#d4e9fc}
+.bounds{display:flex;justify-content:space-between;border-top:1px solid var(--line);color:#b3c6dc;font-size:.84rem;padding:6px 0 10px}
+#orderLabel{color:var(--mint)}
+#receipt{overflow-wrap:anywhere}
+@media(max-width:960px),(max-height:540px){
+ #list button canvas{display:none}
+ #list button{min-height:45px;padding:4px}
+ #list{max-height:43dvh}
+ .bounds{padding:3px 0}
+}
+@media(max-width:600px){
+ #list{max-height:108px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #list button{min-height:52px}
+ .title #funds{font-size:1.025rem;overflow-wrap:anywhere}
+ .graph #chart{max-height:15dvh}
+}

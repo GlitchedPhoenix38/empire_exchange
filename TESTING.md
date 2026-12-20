@@ -46,3 +46,7 @@ Passed 9 tests and production build. Chromium at 1050×640 and emulated touch 84
 Passed 9 tests, production build and five Chromium layouts (1280×720, 800×450, touch emulation at 667×375, 360×740 with resize and 1024×768). Checked trading, upgrade, reload, billion-dollar balances, overflow and pause. Fixed the QA script’s optional dependency lookup after an initial import failure. Real device sign-off pending.
 
 In an isolated checkout, run `npm ci`, `npm run build`, `npm install --no-save --package-lock=false playwright@1.62.1`, `npx playwright install chromium` and `node qa/browser.mjs`. Optional CHROME_PATH selects a local Chromium executable. Keep port 4288 free. Tests use fresh browser contexts and sample balances.
+
+## V1.0
+
+Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.

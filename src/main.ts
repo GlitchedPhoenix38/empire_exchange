@@ -151,9 +151,22 @@ const orderSize = (buy: boolean) =>
   (buy
     ? Math.floor(game.cash / quote(game, selected))
     : game.positions[selected].qty);
+function trend(node:HTMLCanvasElement,values:number[]){
+  const c=node.getContext('2d')!
+  const low=Math.min(...values),range=Math.max(1,Math.max(...values)-low)
+  c.clearRect(0,0,node.width,node.height)
+  c.beginPath()
+  c.strokeStyle=values.at(-1)!>=values[0]?'#6ee8ba':'#ff968f'
+  c.lineWidth=3.5
+  c.lineJoin='round'
+  values.forEach((value,i)=>c.lineTo(2+i*116/(values.length-1),36-(value-low)*31/range))
+  c.stroke()
+}
 const rows = firms.map((f, i) => {
   const b = document.createElement("button");
-  b.append(f.name, document.createElement("span"));
+  const spark=document.createElement('canvas')
+  spark.width=120;spark.height=40
+  b.append(f.name,spark,document.createElement("span"));
   b.onclick = () => {
     selected = i;
     amount = 1;
@@ -180,12 +193,18 @@ function market() {
   el("funds").textContent = money(game.cash);
   rows.forEach((b, i) => {
     b.classList.toggle("chosen", i === selected);
+    b.setAttribute('aria-pressed',String(i===selected))
+    trend(b.querySelector('canvas')!,game.positions[i].history)
     b.lastElementChild!.textContent =
       firms[i].code + "  ·  " + money(quote(game, i));
   });
   sizes.forEach((b, i) =>
     b.classList.toggle("chosen", [1, 10, 100, 0][i] === amount),
   );
+  el("sessionClock").textContent='Aurelia · Day '+(1+Math.floor(game.tick/40))
+  el("orderLabel").textContent='Order · '+firms[selected].code
+  el("low").textContent='Low '+money(Math.min(...p.history))
+  el("high").textContent='High '+money(Math.max(...p.history))
   el("price").textContent = money(price);
   el("ticker").textContent = firms[selected].name + " / 24 ticks";
   el("change").className = change < 0 ? "down" : "up";
@@ -229,7 +248,7 @@ for (const buy of [true, false]) {
         n +
         " " +
         firms[selected].code +
-        " for " +
+        " @ " + money(result.cost/n) + " · " +
         money(result.cost) +
         (buy ? "" : " · P/L " + money(result.profit)) +
         (result.bonus ? " · Bonus +" + money(result.bonus) : ""),

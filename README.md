@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V0.9 · Office browser regression checks** — Walk to your desk, trade three fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
+**V1.0 · Interactive trading terminal** — Walk to your desk, trade three fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -19,6 +19,8 @@ Use Sprint on touch or hold Shift to move faster. Tap the mission heading to col
 Pause to toggle sound effects or switch to low graphics. Both settings stay on this browser.
 
 For large balances, open Portfolio to see the exact amount.
+
+The terminal shows the most recent 24 moves. A simulated trading day lasts 40 market updates.
 
 ## Play locally
 

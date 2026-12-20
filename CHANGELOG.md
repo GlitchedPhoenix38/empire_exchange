@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.0 · 2026-12-20 · Interactive trading terminal
+
+Added a scrollable watchlist, desktop trend lines, simulated day counter, recent high and low, selected order symbol, and receipts with unit price and total. Mobile hides the miniature charts to keep order controls readable.
+
+Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/style.css`. No files removed.
+
 ## V0.9 · 2026-12-20 · Office browser regression checks
 
 Added a repeatable desktop and touch smoke test. Compact balances preserve space on phones and Portfolio shows the full amount. Market timing now handles low frame rates separately from movement and discards time away from the tab. Reset interrupted camera drags.
