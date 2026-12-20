@@ -9,3 +9,7 @@ No third-party redistribution license is inferred from inclusion here. Keep refe
 ## V0.1 runtime
 
 The room, character, charts, icon shapes and materials are authored in source for Empire Exchange. Three.js 0.180.0 is distributed under the MIT license. [Three.js license](public/three-license.txt) ships with the production build. No external art, sound or fonts are fetched during gameplay.
+
+## V0.8 effects
+
+The button sound is an original, short, filtered noise burst generated in src/preferences.ts. No samples or music are bundled.

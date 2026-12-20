@@ -542,3 +542,8 @@ header .pause{min-width:44px}
   #action{bottom:25px}
   #reward{display:none}
 }
+
+.options label{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer}
+.options input{width:23px;height:23px;accent-color:var(--mint)}
+#optionStatus{font-size:.86rem;color:var(--mint)}
+#menu .title{justify-content:space-between}

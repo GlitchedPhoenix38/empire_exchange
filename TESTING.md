@@ -36,3 +36,7 @@ Passed 9 tests and production build. Chromium 1050×640 and touch-emulated 844×
 ## V0.7
 
 Passed 9 tests and production build. Chromium touch emulation at 640×320 and 360×740 checked mission folding, sprint toggle, portfolio, movement to desk, purchase and restored holdings. Inspected both layouts. Portrait balance labels need extra room for larger values.
+
+## V0.8
+
+Passed 9 tests and production build. Chromium at 1050×640 and emulated touch 844×390 checked pause across a market interval, settings persistence through reload and a purchase with low graphics and effects muted. Audio playback was not assessed by ear.

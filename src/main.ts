@@ -1,3 +1,4 @@
+import { preferences } from "./preferences";
 import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
@@ -245,6 +246,7 @@ button("upgrade").onclick = () => {
 
 function launch() {
   const view = office(canvas);
+  preferences(storage(),view.quality)
   let feedHistory:number[]|undefined,feedTick=-1
   const keys = new Set<string>();
   let near = false,

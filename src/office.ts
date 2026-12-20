@@ -468,11 +468,19 @@ export function office(canvas: HTMLCanvasElement) {
   batch(room);
   const { hero, animate } = character(scene);
   const target = new T.Vector3(0, 1.84, 0);
+  let low=false
+  function quality(lite:boolean){
+    low=lite
+    renderer.shadowMap.enabled=!lite
+    sun.castShadow=!lite
+    bulbLight.visible=!lite
+    resize()
+  }
   function resize() {
     const w = innerWidth,
       h = innerHeight,
       aspect = w / h;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, low?1:1.65));
     renderer.setSize(w, h, false);
     const v = Math.max(h < 540 ? 9.72 : 9.37, 12.8 / aspect);
     Object.assign(camera, {
@@ -536,5 +544,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

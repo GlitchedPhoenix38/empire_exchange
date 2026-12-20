@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.8 · 2026-12-20 · Sound and graphics settings
+
+Added on-device preferences, optional synthesized button clicks and a lower graphics mode with capped resolution, shadows off and simplified lighting. Progress and preferences use separate keys.
+
+Passed 9 tests and production build. Chromium at 1050×640 and emulated touch 844×390 checked pause across a market interval, settings persistence through reload and a purchase with low graphics and effects muted. Audio playback was not assessed by ear.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/office.ts`, `src/style.css`, `src/preferences.ts`. No files removed.
+
 ## V0.7 · 2026-12-20 · Compact touch controls
 
 Added a touch sprint toggle, Shift to sprint on keyboards, a collapsible mission panel, larger pause target and space for touch controls on short and narrow screens. Movement and route braking share the same speed.
