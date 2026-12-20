@@ -96,3 +96,13 @@ After `npm run build:crazygames` run `QA_PORTAL=1 node qa/trading.mjs` with Node
 ## V1.8
 
 25 automated tests and both production builds passed. Five portal files total 549,027 bytes excluding the SDK. Chromium at 1100×675 and touch-emulated 667×375 passed simulated portal trading, pause, resume, recovery from zero funds and upgrade checks at 0.45 scale. The official v3 SDK in local mode at 800×450 reported mute, saved a share and restored it on reload. A blocked SDK script offered session play. No portal upload or real account sync test.
+
+## Simulated device handoff
+
+After building the portal target run `node qa/handoff.mjs` with Node 24, Playwright and port 4293 available. Two separate Chromium profiles run an embedded game from /play/ with a controlled clock and simulated SDK data. A legacy office with a losing holding sells three shares, transfers the resulting records, then sells the remainder in a touch context. Verify realized loss, cost basis, remaining backup, contract and upgrade. No credentials or cloud traffic are used.
+
+Private preview remains separate. When explicitly authorized, check a fresh guest, a guest becoming a new member, a returning account with existing progress, switching users and loading a saved trade on a second physical device. Retest recovery, the first trade and resume in that environment before signing off the trading phase.
+
+## V1.9 partial
+
+27 automated tests and both production builds passed. A local simulated Data transfer between Chromium profiles at 800×450 desktop and 844×390 emulated touch, both at 0.45 scale, migrated three issuers, preserved a partial sale and basis, recorded a $680 loss across two sales, earned the shortfall and installed the monitor in a nested iframe. Actual cross-device cloud sync and private preview remain unverified.

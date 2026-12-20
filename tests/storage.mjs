@@ -66,3 +66,31 @@ test('V1.0 snapshot gains nine empty positions and preserves the upgraded office
   assert.equal(JSON.parse(db.getItem(key)).revision,18)
   assert.deepEqual(new SaveSlot(db).game,s.game)
 })
+
+test('reloading without a change keeps the last distinct revision and avoids new writes',()=>{
+  const db=fixture(),first=new SaveSlot(db)
+  first.write()
+  const older=db.getItem(key)
+  first.game.cash-=100
+  first.write()
+  const newest=db.getItem(key)
+  assert.notEqual(older,newest)
+  const reloaded=new SaveSlot(db)
+  db.setItem=()=>{throw Error('should not write')}
+  reloaded.write()
+  assert.equal(reloaded.status,'saved')
+  assert.equal(db.getItem(backupKey),older)
+  assert.equal(db.getItem(key),newest)
+})
+test('a future or independently replaced backup is never rotated away',()=>{
+  const db=fixture(),first=new SaveSlot(db)
+  const future=JSON.stringify({version:8})
+  db.setItem(backupKey,future)
+  first.write()
+  assert.equal(first.status,'conflict')
+  const next=new SaveSlot(db)
+  next.write()
+  assert.equal(next.status,'future')
+  assert.equal(db.getItem(backupKey),future)
+  assert.equal(db.getItem(key),db.original)
+})

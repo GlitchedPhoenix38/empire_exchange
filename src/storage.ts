@@ -28,6 +28,13 @@ export class SaveSlot {
       this.previous=this.store.getItem(backupKey)
     }catch{this.status='unavailable';return}
     if(this.original===null&&!this.previous)return
+    if(this.previous){
+      try {read(this.previous)}
+      catch(e){
+        if(e instanceof RangeError){this.status='future';return}
+        // An invalid backup alone should not hide a working primary.
+      }
+    }
     try{
       if(!this.original)throw Error('Missing primary')
       const state=read(this.original)
@@ -51,12 +58,20 @@ export class SaveSlot {
     const backup=recover?this.fallback:null
     if(!this.store||(!backup&&this.status!=='ready'&&this.status!=='saved'))return
     try{
-      if(backup&&this.store.getItem(backupKey)!==this.previous){this.status='conflict';return}
+      if(this.store.getItem(backupKey)!==this.previous){this.status='conflict';return}
       const game=backup?.game??this.game
+      // A page reload or visibility change must not rotate away the last distinct save.
+      if(!backup && this.original===JSON.stringify({version:3,revision:this.revision,game})){
+        this.status='saved'
+        return
+      }
       const revision=(backup?.revision??this.revision)+1
       const raw=JSON.stringify({version:3,revision,game})
       read(raw)
-      if(this.original&&!backup)this.store.setItem(backupKey,this.original)
+      if(this.original&&!backup){
+        this.store.setItem(backupKey,this.original)
+        this.previous=this.original
+      }
       this.store.setItem(key,raw)
       this.original=raw
       this.revision=revision

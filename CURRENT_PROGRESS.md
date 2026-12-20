@@ -1,16 +1,16 @@
 # Working checkpoint on develop
 
-## V1.8 · 2026-12-20 · CrazyGames Data integration
+## V1.9 partial · 2026-12-20 · Local trading and device handoff QA
 
-Connected SDK v3 before game startup, protected device and portal saves from cross-writes, added platform mute and gameplay events, and isolated the two builds. Login changes invalidate old writes. Failed loads offer retry or unsaved play.
+Added an embedded two-profile regression for a loss, legacy save migration and recovery. Fixed unchanged saves rotating out the previous distinct backup. Protected newer or independently replaced backups. Owner requested GitHub and local testing only. The private preview exit is still open.
 
-25 automated tests and both production builds passed. Five portal files total 549,027 bytes excluding the SDK. Chromium at 1100×675 and touch-emulated 667×375 passed simulated portal trading, pause, resume, recovery from zero funds and upgrade checks at 0.45 scale. The official v3 SDK in local mode at 800×450 reported mute, saved a share and restored it on reload. A blocked SDK script offered session play. No portal upload or real account sync test.
+27 automated tests and both production builds passed. A local simulated Data transfer between Chromium profiles at 800×450 desktop and 844×390 emulated touch, both at 0.45 scale, migrated three issuers, preserved a partial sale and basis, recorded a $680 loss across two sales, earned the shortfall and installed the monitor in a nested iframe. Actual cross-device cloud sync and private preview remain unverified.
 
-Files · .gitignore, AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CRAZYGAMES.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, package.json, qa/sdk.mjs, qa/trading.mjs, src/boot.ts, src/main.ts, src/preferences.ts, src/style.css. No files removed.
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, qa/handoff.mjs, src/main.ts, src/storage.ts, tests/storage.mjs. No files removed.
 
 ## Resume here
 
-V1.9 · Test trading, liquidation and reload across browser contexts and nested layouts. Record real portal and device exit checks separately. Do not deploy or submit.
+V1.9 local checks are complete. Keep the private preview check outstanding under the owner's local-only instruction. Proceed with independent V2.0 elevated management view on develop. Do not mark phase B signed off or upload to CrazyGames.
 
 ## Risks and outstanding checks
 

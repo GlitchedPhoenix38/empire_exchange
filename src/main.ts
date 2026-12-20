@@ -46,7 +46,7 @@ function saveStatus(){
   const message={
     ready:"Opening progress…", saved:platform.portal?"✓ Saved to CrazyGames":"✓ Saved on device",
     session:"Session only", conflict:"Another tab changed this office. Reload to use its latest progress.",
-    future:"This office belongs to a newer game version. Open that version to continue saving.",
+    future:"This office or its backup belongs to a newer game version. Open that version to continue saving.",
     damaged:"The current save could not be read. Your original data stays untouched unless you choose recovery.",
     unavailable:platform.portal?"CrazyGames progress is unavailable. Reload to retry or play without saving.":"Device storage failed. Check free space and browser settings. Reloading discards unsaved changes."
   }[status]
