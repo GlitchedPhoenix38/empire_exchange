@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.4 · 2026-12-20 · Office navigation and camera
+
+Added obstacle-aware tap routes, a desk approach point, follow and overview modes, drag rotation, wheel zoom and camera-relative movement. Corrected overlapping shirt surfaces and added navigation tests.
+
+Passed 9 tests, production build and Chromium at 1050×640 and touch-emulated 844×390. Switched camera, dragged, approached desk, traded, upgraded and reloaded. Checked sampled walkable points for routes to the desk.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/office.ts`, `src/style.css`, `src/navigation.ts`, `tests/navigation.mjs`. No files removed.
+
 ## V0.3 · 2026-12-20 · Bring the founder to life
 
 Reworked the procedural founder around reference 09 with a swept fringe, detailed eyes, jacket, cuffs and sneakers. Added articulated knees and elbows, blinking, breathing, head turns and distance-driven strides blended into idle. Facing follows actual displacement.

@@ -1,3 +1,4 @@
+import { clear,visible } from "./navigation";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -151,7 +152,7 @@ function character(scene: T.Scene) {
     box(torso,0x435677,side*.102,.575,.165,.093,.24,.04,.02).rotation.z=-.43*side
     box(torso,0x617898,side*.209,.12,.185,.105,.018,.012).rotation.z=.32*side
   }
-  box(torso,white,0,.298,0,.347,.696,.37,.07)
+  box(torso,white,0,.298,0,.347,.696,.383,.07)
   cyl(torso,skin,0,.697,0,.132,.19)
   const head=group(torso,0,.734),face=group(head)
   box(face,skin,0,.287,0,.692,.694,.642,.234)
@@ -464,17 +465,20 @@ export function office(canvas: HTMLCanvasElement) {
   resize();
   addEventListener("resize", resize);
   const pos = hero.position;
-  function clear(x: number, z: number) {
-    return (
-      Math.abs(x) < 3.63 &&
-      Math.abs(z) < 2.69 &&
-      !(x < 0.41 && z < -1.08) &&
-      !(x < -2.9 && z > 0.34) &&
-      !(x < -2.7 && z < 0.03) &&
-      !(x > 1.96 && z < -0.65) &&
-      Math.hypot(x + 2.45, z + 0.6) > 0.79
-    );
+  let follow=false, yaw=Math.atan(.5),zoom=1
+  const aim=target.clone()
+  function cameraStep(dt:number){
+    const center=follow?new T.Vector3(pos.x,1.15,pos.z):target
+    aim.lerp(center,1-Math.exp(-7*dt))
+    camera.zoom=T.MathUtils.damp(camera.zoom,follow?1.72:zoom,8,dt)
+    camera.position.set(Math.sin(yaw)*15.65,follow?7.1:10.25,Math.cos(yaw)*15.65).add(aim)
+    camera.lookAt(aim)
+    camera.updateProjectionMatrix()
+    camera.updateMatrixWorld()
   }
+  function toggle(){follow=!follow;yaw=Math.atan(.5);zoom=1;return follow}
+  function orbit(delta:number){yaw=T.MathUtils.clamp(yaw+delta,.13,1.32)}
+  canvas.onwheel=e=>{e.preventDefault();if(!follow)zoom=T.MathUtils.clamp(zoom-e.deltaY*.001,.85,1.35)}
   const ray = new T.Raycaster(),
     plane = new T.Plane(new T.Vector3(0, 1, 0), 0);
   function ground(x: number, y: number) {
@@ -490,12 +494,14 @@ export function office(canvas: HTMLCanvasElement) {
       z = pos.z + speed * dz;
     const ox = pos.x,
       oz = pos.z;
-    if (clear(x, pos.z)) pos.x = x;
-    if (clear(pos.x, z)) pos.z = z;
+    if(visible(pos,{x,z})){pos.x=x;pos.z=z}
+    else if(clear(x,pos.z))pos.x=x
+    else if(clear(pos.x,z))pos.z=z
+    cameraStep(dt)
     animate(dt,pos.x-ox,pos.z-oz)
     extra.visible = upgraded;
     renderer.render(scene, camera);
     return Math.hypot(pos.x + 1.45, pos.z + 1.4) < 1.66;
   }
-  return { pos, frame, ground };
+  return { pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

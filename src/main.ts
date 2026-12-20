@@ -1,3 +1,4 @@
+import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
@@ -217,14 +218,15 @@ function launch() {
   const keys = new Set<string>();
   let near = false,
     auto = false,
-    destination: { x: number; z: number } | null = null;
+    path:Point[]=[];
+  button('camera').onclick=()=>{button('camera').textContent=view.toggle()?'Overview':'Follow'}
   let joyX = 0,
     joyY = 0,
     active: number | null = null;
   const stick = el("stick");
   function reset() {
     keys.clear();
-    destination = null;
+    path = [];
     auto = false;
     joyX = joyY = 0;
     active = null;
@@ -238,7 +240,7 @@ function launch() {
       market();
       terminal.showModal();
     } else {
-      destination = { x: -1.16, z: -0.67 };
+      path=route(view.pos,desk);
       auto = true;
     }
   }
@@ -288,13 +290,26 @@ function launch() {
       save();
     }
   });
-  canvas.onpointerdown = (e) => {
-    const p = view.ground(e.clientX, e.clientY);
-    if (p) {
-      destination = p;
-      auto = false;
+  let drag:{id:number,x:number,start:number,y:number,moved:boolean}|undefined
+  canvas.onpointerdown=e=>{
+    canvas.setPointerCapture(e.pointerId)
+    drag={id:e.pointerId,start:e.clientX,x:e.clientX,y:e.clientY,moved:false}
+  }
+  canvas.onpointermove=e=>{
+    if(!drag||drag.id!==e.pointerId)return
+    if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>7)drag.moved=true
+    if(drag.moved)view.orbit((drag.x-e.clientX)*.005)
+    drag.x=e.clientX
+  }
+  canvas.onpointerup=e=>{
+    if(!drag||drag.id!==e.pointerId)return
+    if(!drag.moved){
+      const p=view.ground(e.clientX,e.clientY)
+      if(p){path=route(view.pos,p);auto=false}
     }
-  };
+    drag=undefined
+  }
+  canvas.onpointercancel=()=>drag=undefined
   stick.onpointerdown = (e) => {
     active = e.pointerId;
     stick.setPointerCapture(active);
@@ -336,22 +351,19 @@ function launch() {
       }
       const sx = down("KeyD", "ArrowRight") - down("KeyA", "ArrowLeft") + joyX;
       const sy = down("KeyS", "ArrowDown") - down("KeyW", "ArrowUp") + joyY;
-      let dx = (2 * sx + sy) / Math.sqrt(5),
-        dz = (2 * sy - sx) / Math.sqrt(5);
+      const a=view.angle()
+      let dx=Math.cos(a)*sx+Math.sin(a)*sy,dz=Math.cos(a)*sy-Math.sin(a)*sx
       if (dx || dz) {
-        destination = null;
+        path = [];
         auto = false;
       }
+      const destination=path[0]
       if (destination) {
         dx = destination.x - view.pos.x;
         dz = destination.z - view.pos.z;
-        if (auto && view.pos.x < -2.1 && view.pos.z > 0.02) {
-          dx = -1.16 - view.pos.x;
-          dz = 0.15 - view.pos.z;
-        }
         const length = Math.hypot(dx, dz);
-        if (length < 0.095) {
-          destination = null;
+        if (length < 0.01) {
+          path.shift();
           dx = dz = 0;
         } else {
           const divisor = Math.max(length, 3.4 * dt);

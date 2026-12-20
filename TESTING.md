@@ -20,3 +20,7 @@ Passed npm test (7) and npm run build. Chromium at 1050×640 and emulated touch 
 ## V0.3
 
 Production build and seven tests passed. Chromium reached and opened the terminal using keys at 1200×700 and emulated joystick input at 844×390.
+
+## V0.4
+
+Passed 9 tests, production build and Chromium at 1050×640 and touch-emulated 844×390. Switched camera, dragged, approached desk, traded, upgraded and reloaded. Checked sampled walkable points for routes to the desk.

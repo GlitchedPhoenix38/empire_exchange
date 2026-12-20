@@ -488,3 +488,5 @@ footer {
 
 #recovery{width:min(440px,94vw);line-height:1.5}
 #recovery button{margin:5px 0;width:100%}
+
+@media(max-width:600px){#camera{position:absolute;right:0;top:55px}}
