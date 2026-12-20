@@ -28,3 +28,11 @@ Reputation tracks innovation, trust, employee welfare, aggression and prestige. 
 Junior and senior traders execute strategies, analysts interpret news, receptionists find leads, technicians maintain equipment, managers automate portfolios, security reduces disruptions and assistants improve operations. Pay, skills, leadership and morale should influence hiring decisions. Simulate distant staff without drawing everyone.
 
 Grow from one rented room to a skyscraper. Link six clothing tiers, eight vehicles, garage slots and homes to earned wealth. Initially treat jets and yachts as owned travel options.
+
+## First trade guide
+
+The highlighted walk button routes to the terminal. Follow the gold outline through a buy, a sale and the monitor purchase. When a size is invalid or the selected firm is wrong, the guide can prepare a one-share order. Only the player's own Buy or Sell action places it. The guide ends at installation. Skip from the office or trading desk and resume in Pause before installation.
+
+## Starter suite · planning view
+
+Office or B lifts the camera over an eight-by-six floor. Columns run A–H from the shelf to the right edge and rows run 1–6 from the desk wall toward the entrance. The selection is a real ray intersection with the ground. The founder stays in place while market time continues. Exit using Done, Escape or B to return to the previous camera.

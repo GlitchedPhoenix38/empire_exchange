@@ -2,6 +2,134 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.1 partial · 2026-12-20 · Planter model and input
+
+Added a movable two-tile wooden planter with a live 3D preview. Rotation, cancellation, collision and route validation share the same footprint. A confirmed placement persists in the office. Rejected or cancelled positions leave the save untouched.
+
+31 tests and production build passed. Chromium desktop at 1100×675 verified rotation, cancel, blocked and accepted placement, saved coordinates, move cancellation and trading access. Software WebGL on the touch run is still in progress.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, TESTING.md, index.html, qa/office.mjs, src/main.ts, src/office.ts, src/style.css. No files removed.
+
+## V2.1 partial · 2026-12-20 · Placement validation and routing
+
+Added two-cell footprints, orientation and aisle checks, optional placement collision in navigation and market format 6 with an empty default layout. No placement buttons yet.
+
+31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, src/navigation.ts, tests/placement.mjs. No files removed.
+
+## V2.0 · 2026-12-20 · Elevated office management view
+
+Verified the revised planning camera clears the controls and shows the whole floor on desktop and phone. The previous partial checkpoint contains the camera, ray-picked inspection grid, input handling, tests and design notes. No purchases in this version.
+
+28 tests and the production build passed. Reviewed headless Chromium 1100×675 and emulated 667×375 frames at half device scale. Both selected a tile, exited and reached trading. The toolbar fit 360×740, 1024×768 and 640×320 after resize.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md. No files removed.
+
+## V2.0 partial · 2026-12-20 · 3D office plan and tile picking
+
+Added an overhead planning camera, Office control, 48 selectable tiles and a live floor inspector. The market continues while the player is stationary. Reframed the camera after spotting a toolbar overlap.
+
+28 tests and standalone production build passed. Initial Chromium runs at 1100×675 and touch-emulated 667×375 entered the plan, selected a cell, exited and reached trading. The front row touched the bottom controls. Adjusted camera pitch and zoom to reserve space. Repeat visual check running.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, index.html, qa/office.mjs, src/main.ts, src/navigation.ts, src/office.ts, src/style.css, tests/navigation.mjs. No files removed.
+
+## V1.9 partial · 2026-12-20 · Local trading and device handoff QA
+
+Added an embedded two-profile regression for a loss, legacy save migration and recovery. Fixed unchanged saves rotating out the previous distinct backup. Protected newer or independently replaced backups. Owner requested GitHub and local testing only. The private preview exit is still open.
+
+27 automated tests and both production builds passed. A local simulated Data transfer between Chromium profiles at 800×450 desktop and 844×390 emulated touch, both at 0.45 scale, migrated three issuers, preserved a partial sale and basis, recorded a $680 loss across two sales, earned the shortfall and installed the monitor in a nested iframe. Actual cross-device cloud sync and private preview remain unverified.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, qa/handoff.mjs, src/main.ts, src/storage.ts, tests/storage.mjs. No files removed.
+
+## V1.8 · 2026-12-20 · CrazyGames Data integration
+
+Connected SDK v3 before game startup, protected device and portal saves from cross-writes, added platform mute and gameplay events, and isolated the two builds. Login changes invalidate old writes. Failed loads offer retry or unsaved play.
+
+25 automated tests and both production builds passed. Five portal files total 549,027 bytes excluding the SDK. Chromium at 1100×675 and touch-emulated 667×375 passed simulated portal trading, pause, resume, recovery from zero funds and upgrade checks at 0.45 scale. The official v3 SDK in local mode at 800×450 reported mute, saved a share and restored it on reload. A blocked SDK script offered session play. No portal upload or real account sync test.
+
+Files · .gitignore, AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CRAZYGAMES.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, package.json, qa/sdk.mjs, qa/trading.mjs, src/boot.ts, src/main.ts, src/preferences.ts, src/style.css. No files removed.
+
+## V1.8 partial · 2026-12-20 · CrazyGames save adapter
+
+Added a typed adapter for the CrazyGames v3 Data, Game and User APIs. It waits for initialization, blocks stale writes on account transitions and tracks platform mute. Runtime still uses browser storage.
+
+25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/platform.ts, src/storage.ts, tests/platform.mjs. No files removed.
+
+## V1.7 · 2026-12-20 · Recovery contracts
+
+Replaced the instant grant with a free playable invoice check. Its live fee accounts for remaining investments, blocks repeat payments for a covered shortfall, and allows an office with zero cash and no shares to trade again.
+
+22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/contracts.mjs. No files removed.
+
+## V1.6 · 2026-12-20 · Skippable first trade guide
+
+The highlighted approach button opens the computer automatically for new players. The guide follows actual trades and offers a one-share selection if an order cannot execute. Players can skip from either view, resume from Pause and finish at the monitor without repeating a reward. Migrated existing traders with guidance off.
+
+19 tests and production build passed. Chromium low graphics at 0.45 scale checked office skip, saved flag, pause and resume, desk routing, buy, sell, skip at the desk, history and upgrade with desktop and emulated touch. Width checked at 360×740, 1024×768 and 800×450. The separate fixed V1.5 build passed the earlier tablet reload, balance and pause checks.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/market.mjs. No files removed.
+
+## V1.5 · 2026-12-20 · Dividends and trading activity
+
+Added persistent realized profit and dividends, a 40-entry trading history, average cost and remaining basis. Corrected the singular share label and switched partial sales to exact integer allocation. Dividend cash comes out of the closing quote. Older saves retain positions and start new totals at zero.
+
+18 automated tests and production build passed. Covered migration, losses, basis rounding, history limits, ex-dividend valuation and reload. Low graphics Chromium at 1100×675 and emulated 667×375 verified both trade rows, totals, upgrade and width checks, including phone and tablet resizes, at 0.45 device scale. An overlapping build invalidated an older tablet reload run. Repeat reload checks on a fixed build and keep dist unchanged during browser tests.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/market.mjs. No files removed.
+
+## V1.4 · 2026-12-20 · Market wire and risk reports
+
+Completed market cycles and supply events. The interactive report lists affected firms, live exposure and directional risk. Picking a symbol returns to its chart. Kept close controls visible while scrolling. Added browser coverage for saved events.
+
+15 tests and production build passed. Headless Chromium with low graphics and 0.45 device scale loaded a shock, selected Nova, checked exposure, sold and upgraded at 1100×675 and touch-emulated 667×375, with width checks after resizing to phone, tablet and iframe dimensions. Corrected a test that expected mixed case on an uppercase label. The full-size software renderer timed out, so this is layout and functional coverage only.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/style.css. No files removed.
+
+## V1.4 partial · 2026-12-20 · Supply shock simulation
+
+Added four market phases, eight sector stories and six-move event windows. Market format 3 imports previous positions with no active shock. Added the original continuation prompt and working checkpoint.
+
+15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CONTINUE_PROMPT.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, tests/market.mjs. No files removed.
+
+## V1.3 · 2026-12-20 · Rolling candlesticks
+
+Replaced terminal chart decorations with open, high, low and close values derived from actual simulated quotes. Select 3, 9 or 18 seconds per candle over the latest 24 moves. Added marked position value to the order section.
+
+Passed 13 tests and production build. Checked extrema, shared boundaries and interval validation. Chromium 1050×640 and emulated 844×390 switched through all three periods, verified 8, 4 and 24 bars, traded, upgraded and reloaded. Inspected short landscape layout.
+
+Files · `package-lock.json`, `index.html`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`. No files removed.
+
+## V1.2 · 2026-12-20 · Custom share orders
+
+Added numeric share entry alongside presets, separate maximum buy and sell sizes and clear affordability feedback. Empty or invalid entries disable both buttons and cannot become a Max order.
+
+Passed 12 tests and production build. At 1050×640 and touch-emulated 844×390 verified zero, empty, fractional and oversized inputs, bought seven shares, sold Max, upgraded and reloaded.
+
+Files · `package-lock.json`, `index.html`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`. No files removed.
+
+## V1.1 · 2026-12-20 · Twelve companies and sector moves
+
+Added nine issuers and four sectors. Stocks share a sector pulse and receive smaller moves when a peer makes news. Save envelope 3 adds nine empty positions to older three-company games, preserving holdings and equipment. Prior clients using envelope 2 recognize the newer envelope as future data.
+
+Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
+
+Files · `package-lock.json`, `src/main.ts`, `src/market.ts`, `src/style.css`, `tests/market.mjs`, `src/storage.ts`, `tests/storage.mjs`. No files removed.
+
+## V1.0 · 2026-12-20 · Interactive trading terminal
+
+Added a scrollable watchlist, desktop trend lines, simulated day counter, recent high and low, selected order symbol, and receipts with unit price and total. Mobile hides the miniature charts to keep order controls readable.
+
+Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `src/main.ts`, `src/style.css`. No files removed.
+
 ## V0.9 · 2026-12-20 · Office browser regression checks
 
 Added a repeatable desktop and touch smoke test. Compact balances preserve space on phones and Portfolio shows the full amount. Market timing now handles low frame rates separately from movement and discards time away from the tab. Reset interrupted camera drags.

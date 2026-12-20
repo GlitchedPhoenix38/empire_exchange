@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V0.9 · Office browser regression checks** — Walk to your desk, trade three fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Saves live in this browser on the current origin. The portal SDK and the wider city are still planned.
+**V2.0 · Elevated office management view** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -19,6 +19,26 @@ Use Sprint on touch or hold Shift to move faster. Tap the mission heading to col
 Pause to toggle sound effects or switch to low graphics. Both settings stay on this browser.
 
 For large balances, open Portfolio to see the exact amount.
+
+The terminal shows the most recent 24 moves. A simulated trading day lasts 40 market updates.
+
+News can move the other companies in the same sector. Existing portfolios gain the nine new companies with zero shares.
+
+Choose a preset or type a whole number of shares. Max uses cash for purchases and the current position for sales.
+
+In trading, select 3s, 9s or 18s to group tick prices into rolling candles.
+
+Select the news under the candles to see the current market phase, sector exposure and time remaining. Pick any affected symbol to review its price before trading.
+
+Choose Trading activity from the terminal or Portfolio to see the last 40 trades and dividends. Realized gains and dividend totals begin with V1.5. Daily dividends reduce the share price by the same amount.
+
+Follow the gold outline to make a first trade, or choose Skip guide. Resume guide is in Pause until you install the monitor.
+
+If you run out of trading capital, open Recovery contract at the desk. Match an invoice total for free to cover the current shortfall. You can retry without a penalty.
+
+The standard build saves in this browser. For portal testing, npm run build:crazygames creates dist-crazygames with the CrazyGames Data provider. See CRAZYGAMES.md for the remaining private preview checks.
+
+Choose Office or press B to inspect the floor grid. Tap a square, then choose Done or press Escape to return. Market time continues while planning.
 
 ## Play locally
 

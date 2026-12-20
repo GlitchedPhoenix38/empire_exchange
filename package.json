@@ -1,12 +1,13 @@
 {
   "name": "empire-exchange",
   "private": true,
-  "version": "0.9.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build --base=./",
     "preview": "vite preview",
+    "build:crazygames": "tsc --noEmit && vite build --mode crazygames --base=./ --outDir dist-crazygames",
     "test": "node --experimental-strip-types --test tests/*.mjs"
   },
   "dependencies": {

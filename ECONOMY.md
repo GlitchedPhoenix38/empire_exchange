@@ -13,3 +13,15 @@ Target issuers include Nova Robotics, Solaris Energy, FreshCart, AeroLink, Titan
 - Company control requires a defined share supply and majority ownership. Model that before takeover missions. Validate progression in both quiet and crash scenarios.
 
 Values are proposals until implemented. Use the current game configuration for playtest numbers.
+
+## V1.4 · Market wire
+
+A quote updates every three active seconds. The market spends 20 updates in each of four phases. Steady has no broad drift, Expansion and Recovery add 0.4% per update, and Sell-off subtracts 0.8% with wider swings. Each phase announces one of eight supply events after move seven. It adds 0.9% or subtracts 1.1% for the next six updates in one sector. Company news, sector noise and individual volatility still apply. A report shows the current market value exposed to the event, without predicting a guaranteed gain or loss.
+
+## V1.5 · Trading activity
+
+On a partial sale, allocate total remaining basis proportionally, rounding half cents up with integer arithmetic. The final sale consumes all remaining basis. Average cost is rounded for display only. Realized profit sums sale proceeds less allocated cost. Mission bonuses, desk income and dividends are separate. At each 40th move all shares pay 0.5% of the closing quote rounded down to cents, limited by the $5 price floor. Subtract the same amount from each quote even if nobody holds shares. Buying immediately before the dividend creates no extra net worth.
+
+## V1.7 · Recovery contract
+
+Until the monitor is installed, Aurelia Freight offers a free invoice check when the office has no shares and cannot afford even the cheapest issuer. After the first sale, it also appears when total marked wealth falls below $350. The fee fills only the current gap to $350, or the cheapest share if that costs more before the first sale. The fee changes with prices. A wrong answer or closing the job costs nothing. The contract never liquidates a position or consumes a goal reward.

@@ -1,3 +1,5 @@
+import {platform} from "./platform"
+
 export function preferences(store:Storage|null, quality:(lite:boolean)=>void){
   const key="empire-exchange:options"
   const audio=document.querySelector<HTMLInputElement>("#effects")!
@@ -11,7 +13,7 @@ export function preferences(store:Storage|null, quality:(lite:boolean)=>void){
   let context:AudioContext|undefined
   // A short filtered noise burst, generated on user input.
   function click(){
-    if(!audio.checked||document.hidden||!window.AudioContext)return
+    if(platform.muted||!audio.checked||document.hidden||!window.AudioContext)return
     try{
       context??=new AudioContext()
       const a=context

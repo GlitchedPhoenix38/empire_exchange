@@ -559,3 +559,115 @@ header .pause{min-width:44px}
  #tools{top:calc(85px + env(safe-area-inset-top))}
  .mission{top:calc(85px + env(safe-area-inset-top))}
 }
+
+.watch,.graph,.orders{min-width:0}
+#list{max-height:min(42vh,330px);overflow:auto;overscroll-behavior:contain;margin-top:7px;scrollbar-width:thin}
+#list button{position:relative;padding:10px;min-height:57px}
+#list button canvas{position:absolute;right:7px;top:9px;width:45px;height:17px}
+#list button span{font-size:.86rem;color:#d4e9fc}
+.bounds{display:flex;justify-content:space-between;border-top:1px solid var(--line);color:#b3c6dc;font-size:.84rem;padding:6px 0 10px}
+#orderLabel{color:var(--mint)}
+#receipt{overflow-wrap:anywhere}
+@media(max-width:960px),(max-height:540px){
+ #list button canvas{display:none}
+ #list button{min-height:45px;padding:4px}
+ #list{max-height:43dvh}
+ .bounds{padding:3px 0}
+}
+@media(max-width:600px){
+ #list{max-height:108px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #list button{min-height:52px}
+ .title #funds{font-size:1.025rem;overflow-wrap:anywhere}
+ .graph #chart{max-height:15dvh}
+}
+
+@media(min-width:961px) and (min-height:541px){
+ #list button{padding:9px 6px;font-size:.9rem}
+ #list button canvas{top:auto;bottom:10px;width:36px;height:13px}
+ #list button span{font-size:.8rem}
+}
+
+.custom{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#quantity{width:60%;min-width:0;padding:6px;border:1px solid #54728d;background:#11253e;color:white;text-align:right;border-radius:7px;font-size:16px;min-height:40px}
+#quantity[aria-invalid=true]{border-color:#ef837a}
+#estimate{overflow-wrap:anywhere}
+
+.period{display:flex;gap:5px;margin-top:5px}
+.period button{padding:4px 10px;font-size:.85rem;min-width:46px;min-height:38px}
+.period [aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#194943}
+#positionValue{font-size:.86rem;color:#c2d2e6}
+@media(max-height:450px){.graph #chart{max-height:17dvh}}
+
+#bulletin{display:grid;gap:3px;width:100%;text-align:left;background:#1a304a;border-left:3px solid currentColor;padding:8px 10px;font-size:.85rem;color:var(--gold)}
+#bulletin[data-tone=loss]{color:#ffaca4;background:linear-gradient(110deg,#522538,#221f32)}
+#bulletin[data-tone=gain]{color:var(--mint);background:linear-gradient(110deg,#174441,#13283c)}
+#headline{font-weight:500}
+#report{width:min(94vw,470px);line-height:1.4}
+#report #exposure{color:var(--gold);font-weight:700}
+#report #window{width:100%;accent-color:var(--gold);margin-bottom:8px}
+#affected{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#affected button{padding:6px;font-size:.87rem}
+#terminal .title,#report .title,#holdings .title{position:sticky;top:0;background:#102239;z-index:2;box-shadow:0 -20px #102239}
+@media(max-height:450px){#bulletin{padding:4px 7px}.graph #chart{max-height:14dvh}}
+
+#history{color:var(--gold);min-height:34px;background:transparent;border:0;padding:4px 0;font-size:.87rem;text-decoration:underline;text-underline-offset:3px}
+#ledger{margin:12px 0;background:#09182b;border-radius:10px;border:1px solid var(--line)}
+#ledger summary{padding:13px;cursor:pointer;color:var(--gold);font-weight:700}
+#entries{max-height:34dvh;overflow:auto;padding:0 12px 8px;scrollbar-width:thin}
+#entries div{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:4px;font-variant-numeric:tabular-nums;font-size:.9rem}
+#positionValue,#entries,#returns,.asset{overflow-wrap:anywhere}
+#balance{margin-bottom:5px}
+#returns{color:#cfdef1;font-size:.92rem}
+@media(min-width:601px) and (max-height:480px){footer>div{display:flex;align-items:center;gap:10px}}
+
+#intro{position:fixed;bottom:calc(7% + 90px);left:50%;transform:translateX(-50%)}
+#intro button,#skipDesk{background:#0a1a30de;color:#f3dcad;font-size:.85rem;padding:6px 10px}
+.coach:not([hidden]){display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:6px 10px;border:1px solid #fddc9059;border-radius:10px;background:linear-gradient(110deg,#473926,#1a293d 75%);font-size:.89rem}
+.coach div{margin-right:auto}
+.coach button{flex-shrink:0;padding:6px 9px}
+.highlight{outline:2px solid #ffda81;outline-offset:2px}
+@media(pointer:coarse),(max-width:760px){
+ #intro{bottom:calc(14px + env(safe-area-inset-bottom))}
+}
+@media(max-height:450px){
+ .coach:not([hidden]){padding:2px 7px;margin-bottom:4px}
+ .coach button{min-height:36px}
+ #terminal:has(.coach:not([hidden])) #chart{max-height:11dvh}
+}
+@media(max-width:600px){
+ .coach:not([hidden]){flex-wrap:wrap}
+ .coach div{flex:1 1 145px}
+}
+
+#job{width:min(94vw,445px);line-height:1.4}
+#invoice{color:var(--gold);font-size:1.15rem}
+#answers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#answers button{padding:6px}
+#jobStatus{color:#c2d2e6}
+#boot{position:fixed;inset:0;display:grid;place-items:center;background:#0c1930;color:var(--gold);font-weight:700;z-index:10;text-align:center;padding:20px}
+
+#tools{display:grid;justify-items:end;gap:7px}
+#tools button{width:100%}
+#tools kbd{margin-left:auto}
+.planning :is(.mission,#action,#stick,#tools,#intro,.news,#camera,#saving){display:none}
+#suite,#planBar{position:fixed;padding:12px 16px}
+#suite{left:max(var(--pad),env(safe-area-inset-left));top:calc(82px + var(--pad) + env(safe-area-inset-top));pointer-events:none}
+#planBar{left:50%;transform:translateX(-50%);bottom:max(var(--pad),env(safe-area-inset-bottom));width:min(92vw,425px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#plan small{margin-bottom:3px}
+#cellInfo{font-size:.91rem}
+@media(max-height:540px),(max-width:760px){
+ #suite{top:calc(60px + env(safe-area-inset-top));padding:6px 9px;font-size:.84rem}
+ #planBar{padding:5px 11px;bottom:calc(6px + env(safe-area-inset-bottom))}
+}
+@media(max-height:360px){#tools button{min-height:38px}#tools{gap:4px}}
+
+#planBar{width:min(94vw,495px)}
+#planBar>div{margin-right:auto}
+#planBar button{padding:8px 11px}
+#planter,#turn{color:var(--gold)}
+#cancelPlan{color:#ffada2}
+@media(max-width:600px){
+ #planBar{gap:5px;flex-wrap:wrap}
+ #planBar>div{flex:1 1 100%}
+ #planBar button{flex:1}
+}

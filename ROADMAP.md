@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V0.9. Read CHANGELOG.md for delivered and preview features. Remaining milestones are targets. A range is complete only after its exit check.
+Current checkpoint V2.1 partial. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 
@@ -28,13 +28,13 @@ Exit when a player can walk to a computer and use it on desktop and phone. Confi
 - 1.6 Interactive, skippable onboarding
 - 1.7 Recovery contracts and economy balancing
 - 1.8 CrazyGames Data SDK and migrations
-- 1.9 Trading and cross-device testing
+- 1.9 Trading and cross-device testing · local checks passed, private preview and hardware pending
 
 Exit when the first trade, loss recovery and save/resume pass in private preview.
 
 ## C · Company building
 
-- 2.0 Elevated management view
+- 2.0 Elevated management view · implemented and browser tested
 - 2.1 Grid placement, rotate and cancel
 - 2.2 Workstations, equipment and furnishings
 - 2.3 Recruitment and desk assignment

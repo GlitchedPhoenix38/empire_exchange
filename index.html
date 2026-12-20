@@ -42,11 +42,29 @@
     </div>
     <aside id="tools">
       <button id="assets" class="card" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0M12 13v4"/></svg>Portfolio <kbd>P</kbd></button>
+      <button id="manage" class="card" aria-keyshortcuts="B" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h8v10H3zM15 3h6v6h-6zM3 17h8v4H3zM15 13h6v8h-6z"/></svg>Office <kbd>B</kbd>
+      </button>
     </aside>
+    <div id="plan" hidden>
+      <div class="card" id="suite"><small>Office plan</small><b>Starter suite · 8 × 6 m</b></div>
+      <div class="card" id="planBar">
+        <div><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
+        <button id="planter">Planter · Free</button>
+        <button id="turn" hidden aria-label="Rotate planter">Rotate</button>
+        <button id="cancelPlan" hidden>Cancel</button>
+        <button id="place" hidden class="green">Place</button>
+        <button id="done" class="green">Done</button>
+      </div>
+    </div>
     <dialog id="holdings" aria-labelledby="portfolioTitle">
       <div class="title"><div><small>Aurelia Exchange</small><h1 id="portfolioTitle">Portfolio</h1></div><button class="close" aria-label="Close portfolio">×</button></div>
       <div id="breakdown"></div>
-      <p id="balance"></p><button id="goDesk" class="green">Open trading desk</button>
+      <p id="balance"></p>
+      <div id="returns"></div>
+      <details id="ledger"><summary>Trading activity</summary>
+        <div id="entries"></div>
+      </details><button id="goDesk" class="green">Open trading desk</button>
     </dialog>
     <div id="notice" role="status" hidden></div>
     <div id="stick" aria-label="Move"><div></div></div>
@@ -55,6 +73,9 @@
       <button id="interact"></button>
       <div id="tip"></div>
     </div>
+    <div id="intro" hidden>
+      <button id="skipOffice">Skip guide</button>
+    </div>
     <div class="news card">
       <small>Market wire</small><span id="wire"></span>
     </div>
@@ -62,26 +83,38 @@
     <dialog id="terminal">
       <div class="title">
         <div>
-          <small>Aurelia Exchange</small>
+          <small id="sessionClock">Aurelia Exchange</small>
           <h1>Trading desk</h1>
         </div>
         <strong id="funds"></strong
         ><button class="close" aria-label="Close trading desk">×</button>
       </div>
+      <div class="coach" id="coach" hidden>
+        <div><small id="guideStep"></small><span id="lesson"></span></div>
+        <button id="hintAction"></button><button id="skipDesk">Skip guide</button>
+      </div>
       <div class="layout">
-        <section id="list"></section>
+        <section class="watch"><small>Market watch</small><div id="list"></div></section>
         <section class="graph">
           <small id="ticker"></small>
           <div><b id="price"></b> <span id="change"></span></div>
+          <div class="period" aria-label="Candle length">
+            <button data-stride="1" aria-pressed="true">3s</button>
+            <button data-stride="3" aria-pressed="false">9s</button>
+            <button data-stride="6" aria-pressed="false">18s</button>
+          </div>
           <canvas id="chart" width="680" height="240"></canvas
-          ><span id="headline"></span>
+          ><div class="bounds"><span id="low"></span><span id="high"></span></div><button id="bulletin" aria-haspopup="dialog">
+            <b id="signal"></b><span id="headline"></span>
+          </button>
         </section>
         <section class="orders">
-          <div id="owned"></div>
+          <small id="orderLabel"></small><div id="owned"></div><div id="positionValue"></div>
           <div class="qty">
             <button>1</button><button>10</button><button>100</button
             ><button>Max</button>
           </div>
+          <label class="custom">Shares<input id="quantity" inputmode="numeric" autocomplete="off" maxlength="12" value="1"></label>
           <div id="estimate"></div>
           <div class="row">
             <button id="buy" class="green">Buy</button
@@ -90,9 +123,25 @@
         </section>
       </div>
       <footer>
-        <div id="receipt" role="status"></div>
+        <div><div id="receipt" role="status"></div><button id="history">Trading activity</button></div>
         <button id="upgrade"></button>
       </footer>
+    </dialog>
+    <dialog id="job" aria-labelledby="jobTitle">
+      <div class="title"><div><small>Aurelia freight · Free contract</small><h1 id="jobTitle">Check an invoice</h1></div>
+      <button class="close" aria-label="Close contract">×</button></div>
+      <section><b id="invoice"></b><p>Which total matches the order?</p>
+      <div id="answers"></div></section>
+      <p id="jobStatus" role="status"></p><b class="up" id="payment"></b>
+    </dialog>
+    <dialog id="report" aria-labelledby="reportTitle">
+      <div class="title"><div><small>Market wire</small><h1 id="reportTitle"></h1></div>
+        <button class="close" aria-label="Close market wire">×</button>
+      </div>
+      <section><b id="story"></b><p id="analysis"></p><progress id="window" max="6" aria-label="Supply shock moves left"></progress>
+        <div id="exposure"></div></section>
+      <p id="companyNews"></p>
+      <small id="scope"></small><div id="affected"></div>
     </dialog>
     <dialog id="recovery" aria-labelledby="saveTitle">
       <h1 id="saveTitle">Progress paused</h1>
@@ -119,9 +168,11 @@
         Buy a share, sell when ready and install a second screen for a steady
         income. All companies and money are fictional.
       </p>
+      <button id="resumeGuide">Resume guide</button>
       <p id="storage"></p>
       <button class="green close">Resume</button>
     </dialog>
-    <script type="module" src="./src/main.ts"></script>
+    <div id="boot" role="status">Opening your office…</div>
+    <script type="module" src="./src/boot.ts"></script>
   </body>
 </html>

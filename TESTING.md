@@ -46,3 +46,81 @@ Passed 9 tests and production build. Chromium at 1050×640 and emulated touch 84
 Passed 9 tests, production build and five Chromium layouts (1280×720, 800×450, touch emulation at 667×375, 360×740 with resize and 1024×768). Checked trading, upgrade, reload, billion-dollar balances, overflow and pause. Fixed the QA script’s optional dependency lookup after an initial import failure. Real device sign-off pending.
 
 In an isolated checkout, run `npm ci`, `npm run build`, `npm install --no-save --package-lock=false playwright@1.62.1`, `npx playwright install chromium` and `node qa/browser.mjs`. Optional CHROME_PATH selects a local Chromium executable. Keep port 4288 free. Tests use fresh browser contexts and sample balances.
+
+## V1.0
+
+Passed 9 tests, production build and Chromium desktop and emulated touch. Switched to Nova, bought ten, checked the unit price receipt, sold, upgraded and reloaded. Inspected terminal layout.
+
+## V1.1
+
+Passed 11 tests and production build. Migration and neutral-noise sector tests passed. Selected the twelfth company, traded, upgraded and restored the office in Chromium at 1050×640 and touch-emulated 360×740.
+
+## V1.2
+
+Passed 12 tests and production build. At 1050×640 and touch-emulated 844×390 verified zero, empty, fractional and oversized inputs, bought seven shares, sold Max, upgraded and reloaded.
+
+## V1.3
+
+Passed 13 tests and production build. Checked extrema, shared boundaries and interval validation. Chromium 1050×640 and emulated 844×390 switched through all three periods, verified 8, 4 and 24 bars, traded, upgraded and reloaded. Inspected short landscape layout.
+
+## V1.4 partial
+
+15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.
+
+Run `node qa/trading.mjs` after the production build with Node 24 and the same optional Playwright setup. This loads a known Technology shock in low graphics, advances a controlled animation clock, and exercises market wire selection, exposure, trades, monitor installation and responsive sizing. Use QA_CAPTURE=1 to capture the terminal in /tmp on Linux. QA_SCALE defaults to 1. Lower device scale for software rendering only.
+
+## V1.4
+
+15 tests and production build passed. Headless Chromium with low graphics and 0.45 device scale loaded a shock, selected Nova, checked exposure, sold and upgraded at 1100×675 and touch-emulated 667×375, with width checks after resizing to phone, tablet and iframe dimensions. Corrected a test that expected mixed case on an uppercase label. The full-size software renderer timed out, so this is layout and functional coverage only.
+
+## V1.5
+
+18 automated tests and production build passed. Covered migration, losses, basis rounding, history limits, ex-dividend valuation and reload. Low graphics Chromium at 1100×675 and emulated 667×375 verified both trade rows, totals, upgrade and width checks, including phone and tablet resizes, at 0.45 device scale. An overlapping build invalidated an older tablet reload run. Repeat reload checks on a fixed build and keep dist unchanged during browser tests.
+
+## V1.6
+
+19 tests and production build passed. Chromium low graphics at 0.45 scale checked office skip, saved flag, pause and resume, desk routing, buy, sell, skip at the desk, history and upgrade with desktop and emulated touch. Width checked at 360×740, 1024×768 and 800×450. The separate fixed V1.5 build passed the earlier tablet reload, balance and pause checks.
+
+For a loss-recovery playthrough run `QA_RECOVERY=1 node qa/trading.mjs` in a POSIX shell. This starts both offices at zero cash, checks a wrong invoice total, earns recovery funds and trades through installation. Keep the production output unchanged for the duration of a browser run.
+
+## V1.7
+
+22 automated tests and production build passed. Tested quiet and adverse markets, fee changes, duplicate input, restored progress and all opening rewards. In low graphics Chromium at 0.45 scale, desktop and emulated touch started at zero, rejected a wrong total, earned funds, traded, viewed activity and installed the monitor. Resized through phone, tablet and iframe widths.
+
+## V1.8 partial
+
+25 tests and standalone build passed. A local SDK double covered two clients, legacy migration, account change, gameplay signals, muted audio setting, disabled Data, quota failure, initialization timeout and network loss. No live SDK or layout changes at this checkpoint.
+
+After `npm run build:crazygames` run `QA_PORTAL=1 node qa/trading.mjs` with Node 24 and optional Playwright. It intercepts the SDK request with a local test double and asserts init order, play events, Data writes and isolation. Run `node qa/sdk.mjs` with network access for the official script in localhost mode. Alternatively SDK_PATH can point at a temporary local copy of the official v3 script. Keep port 4291 free. Local mode does not test cloud replication.
+
+## V1.8
+
+25 automated tests and both production builds passed. Five portal files total 549,027 bytes excluding the SDK. Chromium at 1100×675 and touch-emulated 667×375 passed simulated portal trading, pause, resume, recovery from zero funds and upgrade checks at 0.45 scale. The official v3 SDK in local mode at 800×450 reported mute, saved a share and restored it on reload. A blocked SDK script offered session play. No portal upload or real account sync test.
+
+## Simulated device handoff
+
+After building the portal target run `node qa/handoff.mjs` with Node 24, Playwright and port 4293 available. Two separate Chromium profiles run an embedded game from /play/ with a controlled clock and simulated SDK data. A legacy office with a losing holding sells three shares, transfers the resulting records, then sells the remainder in a touch context. Verify realized loss, cost basis, remaining backup, contract and upgrade. No credentials or cloud traffic are used.
+
+Private preview remains separate. When explicitly authorized, check a fresh guest, a guest becoming a new member, a returning account with existing progress, switching users and loading a saved trade on a second physical device. Retest recovery, the first trade and resume in that environment before signing off the trading phase.
+
+## V1.9 partial
+
+27 automated tests and both production builds passed. A local simulated Data transfer between Chromium profiles at 800×450 desktop and 844×390 emulated touch, both at 0.45 scale, migrated three issuers, preserved a partial sale and basis, recorded a $680 loss across two sales, earned the shortfall and installed the monitor in a nested iframe. Actual cross-device cloud sync and private preview remain unverified.
+
+Run `node qa/office.mjs` after the standalone build on port 4294 to test switching the camera, ray picking, returning to the desk and touch resizing. QA_CAPTURE=1 saves local review frames. QA_SCALE sets the optional test device scale.
+
+## V2.0 partial
+
+28 tests and standalone production build passed. Initial Chromium runs at 1100×675 and touch-emulated 667×375 entered the plan, selected a cell, exited and reached trading. The front row touched the bottom controls. Adjusted camera pitch and zoom to reserve space. Repeat visual check running.
+
+## V2.0
+
+28 tests and the production build passed. Reviewed headless Chromium 1100×675 and emulated 667×375 frames at half device scale. Both selected a tile, exited and reached trading. The toolbar fit 360×740, 1024×768 and 640×320 after resize.
+
+## V2.1 partial
+
+31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
+
+## V2.1 partial
+
+31 tests and production build passed. Chromium desktop at 1100×675 verified rotation, cancel, blocked and accepted placement, saved coordinates, move cancellation and trading access. Software WebGL on the touch run is still in progress.

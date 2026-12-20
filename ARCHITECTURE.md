@@ -11,3 +11,27 @@ Load the office first. Stream distant areas, reuse geometry and materials, cap p
 Use a versioned payload and validate before applying. Save after trades, purchases and milestones. Preserve unreadable or newer data during recovery. Test schema upgrades on old fixtures. Keep development browser storage separate from the CrazyGames SDK implementation. Initialize the platform provider before loading gameplay. Re-read active progress on account changes.
 
 No secret keys or external financial feeds. Keep reference images outside public assets. A multiplayer backend is outside the first milestone.
+
+## V1.1 save compatibility
+
+SaveSlot reads the original single game, envelope 2 and envelope 3. Writes use envelope 3. The inner game retains version 1. Market version 2 extends the original three issuers to twelve by appending positions. Never reorder them. Preserve the previous snapshot before writing. Test both upgraded and fresh saves.
+
+## V1.4 · Market format 3
+
+The market clock determines phase and shock duration. Store the selected event index so reload cannot draw another story. Keep the eight event definitions in their existing order. Old games resume on their saved tick with no shock until the next scheduled draw. Reject out-of-window events and unknown market versions.
+
+## V1.5 · Market format 4
+
+Persist signed realized profit and nonnegative dividends in cents. Keep the latest 40 buys, sells and dividend payments in chronological order. A record stores tick, issuer index, kind, share count, per-share cents and sale profit. Existing saves lack historical trades, so new counters start at zero on migration. Current holdings, cost basis and cash remain unchanged.
+
+## V1.6 · Market format 5
+
+The guided flag belongs to the saved office. Migration enables hints for unstarted offices and leaves players who already traded in control. Tutorial progress uses the existing objective counter, so hiding or resuming instructions never changes cash, inventory or rewards.
+
+## V1.8 · Save provider selection
+
+Boot resolves a provider before importing the game. Portal mode waits up to 12 seconds for the SDK and initialization. A failed load, disabled Data or a write failure offers reload or session play. It never redirects a portal office to standalone storage. On an account transition the old adapter refuses queued writes and the page reloads to read the active profile. Guest transfer and logout are handled by the SDK. SaveSlot still owns migration, validation, conflict checks and recovery.
+
+## V2.1 · Layout and paths
+
+Market format 6 adds a layout array to existing offices. A placement stores an item kind, the world coordinates of its first tile center and a clockwise quarter turn. Coordinates are derived from a ground-plane ray. A preview never enters game state. Validation checks the grid, fixed furnishings, reserved approach, founder, spawn and a traversable route to the desk. The same footprint expands into navigation obstacles and path corners. The planter is a single movable item made of batched source geometry.

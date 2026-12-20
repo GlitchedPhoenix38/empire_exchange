@@ -12,7 +12,7 @@ test('legacy upgraded office migrates and survives a failed primary and explicit
   const db=fixture(),a=new SaveSlot(db)
   a.write()
   assert.equal(db.getItem(backupKey),db.original)
-  assert.equal(JSON.parse(db.getItem(key)).version,2)
+  assert.equal(JSON.parse(db.getItem(key)).version,3)
   assert.deepEqual(new SaveSlot(db).game,JSON.parse(db.original))
   db.setItem(key,'broken')
   const b=new SaveSlot(db)
@@ -48,4 +48,49 @@ test('quota error leaves last valid primary available',()=>{
   assert.equal(s.status,'unavailable')
   assert.equal(db.getItem(key),db.original)
   assert.equal(new SaveSlot(null).status,'unavailable')
+})
+
+test('V1.0 snapshot gains nine empty positions and preserves the upgraded office',()=>{
+  const db=fixture(),game=JSON.parse(db.original)
+  delete game.marketVersion
+  game.positions.length=3
+  Object.assign(game.positions[2],{qty:4,basis:8091})
+  db.setItem(key,JSON.stringify({version:2,revision:17,game}))
+  const s=new SaveSlot(db)
+  assert.equal(s.game.positions.length,12)
+  assert.deepEqual(s.game.positions.slice(0,3),game.positions)
+  assert.ok(s.game.positions.slice(3).every(p=>!p.qty&&!p.basis))
+  assert.equal(s.game.cash,game.cash)
+  assert.equal(s.game.upgraded,true)
+  s.write()
+  assert.equal(JSON.parse(db.getItem(key)).revision,18)
+  assert.deepEqual(new SaveSlot(db).game,s.game)
+})
+
+test('reloading without a change keeps the last distinct revision and avoids new writes',()=>{
+  const db=fixture(),first=new SaveSlot(db)
+  first.write()
+  const older=db.getItem(key)
+  first.game.cash-=100
+  first.write()
+  const newest=db.getItem(key)
+  assert.notEqual(older,newest)
+  const reloaded=new SaveSlot(db)
+  db.setItem=()=>{throw Error('should not write')}
+  reloaded.write()
+  assert.equal(reloaded.status,'saved')
+  assert.equal(db.getItem(backupKey),older)
+  assert.equal(db.getItem(key),newest)
+})
+test('a future or independently replaced backup is never rotated away',()=>{
+  const db=fixture(),first=new SaveSlot(db)
+  const future=JSON.stringify({version:8})
+  db.setItem(backupKey,future)
+  first.write()
+  assert.equal(first.status,'conflict')
+  const next=new SaveSlot(db)
+  next.write()
+  assert.equal(next.status,'future')
+  assert.equal(db.getItem(backupKey),future)
+  assert.equal(db.getItem(key),db.original)
 })

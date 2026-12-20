@@ -13,3 +13,7 @@ The room, character, charts, icon shapes and materials are authored in source fo
 ## V0.8 effects
 
 The button sound is an original, short, filtered noise burst generated in src/preferences.ts. No samples or music are bundled.
+
+## Office planning
+
+The V2.0 floor markings and V2.1 planter are original Three.js geometry built in src/office.ts using existing procedural materials and plant shapes. The rendered game uses no pixels from the concept gallery.
