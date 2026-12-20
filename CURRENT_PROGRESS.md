@@ -1,5 +1,15 @@
 # Working checkpoint on develop
 
+## V2.8 · 2026-12-20 · Headquarters tiers and decoration
+
+Added Headquarters to Rooms, nine optional license upgrades, cost review and confirmation, ten room finishes, physical pins, a company income breakdown and lesson twelve. No new staff slots or external assets. See f9cc335 for economics and migration.
+
+62 Node tests, both builds and all ten browser scripts passed. Chromium at 1280×720, 320×568 and 568×320 exercised cancellation, upgrading to tier ten, switching finishes twice, reloading, then returning to an independently decorated room. Reviewed desktop and compact portrait screens. Existing workflows including SDK local mode, simulated handoff, payroll, research and staff movement passed. Software WebGL at half scale. Four V2.7 migration and rollback cases passed. No live service or hardware checks.
+
+Files · index.html, src/directory.ts, src/guide.ts, src/main.ts, src/office.ts, src/style.css, tests/guide.mjs, qa/rooms.mjs, qa/team.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, GAME_DESIGN.md, ARCHITECTURE.md, ASSET_LICENSES.md, ECONOMY.md, KNOWN_ISSUES.md, TESTING.md. No removals.
+
+Next · V2.9 company balance and load checks. Exercise progression without gifted cash, long-running payroll, repeated restores, save sizes and render timing. Distinguish software measurements from device checks.
+
 ## V2.8 partial · 2026-12-20 · Headquarters rules
 
 Added ten tiers, individual room finishes, a single company-wide license rate and asset accounting. Format 12 gives format 11 offices the starter tier and keeps their rooms. No UI or 3D changes yet.
@@ -90,6 +100,6 @@ Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GA
 
 ## Risks and outstanding checks
 
-Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Headquarters tiers, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
+Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. City and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
 
 Use git log on develop to locate each completed version. Preserve newer saves when testing older code. See CONTINUE_PROMPT.md, AGENTS.md and TESTING.md.

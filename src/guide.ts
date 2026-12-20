@@ -3,8 +3,9 @@ import {candidates, seatName, workstation} from './staff.ts'
 import {shiftQuote} from './payroll.ts'
 import {projects} from './research.ts'
 import {rooms} from './rooms.ts'
+import {tiers,licenseIncome} from './headquarters.ts'
 
-export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift','Research','Expand the office']
+export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift','Research','Expand the office','Upgrade HQ']
 
 // Use the actual office as the checkpoint. Reading ahead cannot pay rewards or finish tasks.
 export function chapter(g:Game,atDesk=false){
@@ -16,7 +17,8 @@ export function chapter(g:Game,atDesk=false){
   if(g.step<4)return 7
   if(!g.payroll.shifts)return 8
   if(g.research.level<projects.length)return 9
-  return g.extensions.length<rooms.length-1?10:chapters.length
+  if(g.extensions.length<rooms.length-1)return 10
+  return g.hq.tier===1?11:chapters.length
 }
 
 export function lessons(g:Game,selected:number,money:(n:number)=>string){
@@ -27,6 +29,7 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
   const shift=shiftQuote(g)
   const project=projects[g.research.level]
   const room=rooms[g.extensions.length+1]
+  const next=tiers[g.hq.tier]
   const person=candidates.find(c=>c.id===g.employee?.id)
   const sale=g.activity.slice().reverse().find(e=>e.kind==='sell')
   return [
@@ -105,8 +108,16 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
       why:'Each room has a trading desk and its own furnishings. Add one $180 server per room for $3 more every tick. Your colleague stays in the starter suite.',
       example:room?room.name+' costs '+money(room.cost)+'. '+(g.cash>=room.cost?
         money(g.cash-room.cost)+' cash would remain.':'Earn or sell shares for '+money(room.cost-g.cash)+' more.'):
-        'You own all three rooms. Equipment earns '+money(earnings)+' per tick across both floors.',
+        'You own all three rooms. Base income is '+money(earnings)+' per tick across both floors.',
       tip:'Rooms retain their value, but you cannot resell them. Keep cash for payroll. Open Rooms again to return for free.'
+    },
+    {
+      action:'Open Office → Rooms or press F. Choose Headquarters, review the next tier, then choose Upgrade and Confirm.',
+      why:'Each license adds recurring company income and a finish for the current room. Keep the license value in Portfolio. Choose any unlocked finish for free.',
+      example:next?next.name+' costs '+money(next.cost)+' and adds '+money(next.rate-licenseIncome(g))+' per tick. '+
+        (g.cash>=next.cost?money(g.cash-next.cost)+' cash would remain.':'Earn '+money(next.cost-g.cash)+' more.'):
+        'Tier 10 complete. Your licenses pay '+money(licenseIncome(g))+' every three active seconds.',
+      tip:'Cancel leaves cash untouched. Licenses cannot be resold. Buy both expansion rooms first and leave enough for the next wage.'
     }
   ]
 }

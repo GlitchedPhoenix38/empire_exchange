@@ -1,4 +1,5 @@
 import {roomDirectory} from './directory'
+import {licenseValue} from './headquarters'
 import {roomLayout,layouts,rooms} from './rooms'
 import {chapter,chapters,lessons} from './guide'
 import {teamPanel} from './team'
@@ -121,6 +122,7 @@ function portfolio(){
     }
   })
   if(game.upgraded)line('Second monitor',equipment)
+  if(licenseValue(game))line('Headquarters licenses',licenseValue(game))
   layouts(game).forEach((layout,i)=>{
     if(i)line(rooms[i].name,rooms[i].cost)
     for(const {kind} of layout){
@@ -151,7 +153,8 @@ function hud() {
   button("resumeGuide").hidden=step===chapters.length
   button("resumeGuide").textContent=game.guided?"Hide guide":"Resume guide"
   const teamStep=[5,6,8,9].includes(step)
-  for(const [id,on] of Object.entries({interact:step<4,manage:step===4||teamStep||step===10,rooms:step===10,
+  for(const [id,on] of Object.entries({interact:step<4,manage:step===4||teamStep||step===10||step===11,
+    rooms:step===10||step===11,hqTab:step===11,hqUpgrade:step===11,
     assets:step===7,furnish:step===4,workstation:step===4,team:teamStep,assign:step===6,startShift:step===8,
     researchTab:step===9,fundResearch:step===9&&!game.research.remaining})){
     button(id).classList.toggle("highlight",guiding&&on)
@@ -171,7 +174,7 @@ function hud() {
   el("reward").textContent =
     game.step < 4
       ? "Reward  +" + money(rewards[game.step])
-      : game.payroll.remaining?"Shift · "+game.payroll.remaining+" ticks left":"Equipment +"+money(income(game))+" / 3s";
+      : game.payroll.remaining?"Shift · "+game.payroll.remaining+" ticks left":"Base income +"+money(income(game))+" / 3s";
 }
 let selected = 0,
   amount:number|null = 1;
@@ -487,6 +490,7 @@ function launch() {
     el('location').textContent=room.name+' · Floor '+room.floor
     el('catalogTitle').previousElementSibling!.textContent=room.name+' · One of each'
     view.roomStyle(game.room)
+    view.decorate(game.hq.finishes[game.room],game.hq.tier)
     button("rooms").hidden=button("team").hidden=button("done").hidden=button("furnish").hidden=!!item
     view.inspect(null,false)
     view.furnish(roomLayout(game),item,valid,game.room?null:game.employee)
@@ -495,7 +499,7 @@ function launch() {
     info.classList.toggle("down",!!item&&!valid)
     if(!quote){
       const step=chapter(game)
-      info.textContent=game.guided&&step===10?"Rooms → Expand":game.guided&&step===4?"Furnish → Workstation":
+      info.textContent=game.guided&&step===11?"Rooms → Headquarters":game.guided&&step===10?"Rooms → Expand":game.guided&&step===4?"Furnish → Workstation":
         game.guided&&[5,6,8,9].includes(step)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
       return
     }
@@ -568,7 +572,7 @@ function launch() {
       renderPlan()
       el('cellInfo').textContent=rooms[game.room].name+' · Floor '+rooms[game.room].floor
       button('done').focus()
-    }
+    }else renderPlan()
     hud()
     save()
   })

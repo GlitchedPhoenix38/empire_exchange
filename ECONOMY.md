@@ -51,3 +51,7 @@ Market scanner costs $140 and takes six ticks. Shift planner costs $225 and take
 ## V2.7 · Rooms
 
 After the monitor and both research projects, the annex costs $600 and the upstairs studio costs $1,200. Pay once in order. Both retain their full book value and cannot be sold. Each supports one independently purchased $180 server earning $3 per tick regardless of the founder's location. A cabinet and planter are available per room. Only the planter near the employee in the starter suite boosts morale recovery.
+
+## V2.8 · Headquarters licenses
+
+The starter office has no license income. Tiers two through ten cost $450, $750, $1,200, $1,800, $2,800, $4,200, $6,200, $9,000 and $13,500 respectively. They replace the previous company license rate with $6, $15, $27, $42, $63, $93, $135, $195 or $285 per three-second market tick. The company owns the cumulative book value of all purchased licenses. Changing room finishes never grants income. The higher staff capacities above remain proposals.

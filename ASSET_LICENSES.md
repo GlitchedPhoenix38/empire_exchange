@@ -33,3 +33,7 @@ The articulated colleague, chair, mouse, keys and procedural motion are original
 ## V2.7 · Room details
 
 The network bays, rugs and harbor window are original procedural geometry in src/office.ts. No new runtime dependencies, external assets or sound.
+
+## V2.8 · Headquarters finishes
+
+The tier palettes, procedural rugs, curtains, molding and brass pins are authored for this project in src/headquarters.ts and src/office.ts. No external textures, audio or models.

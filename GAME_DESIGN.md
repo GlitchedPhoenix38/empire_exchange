@@ -62,3 +62,7 @@ After the first paid shift starts, Team → Research offers two projects in sequ
 ## V2.7 · Office expansion
 
 Office → Rooms or F opens the directory. The annex adds a second room on floor one. The studio adds a room upstairs. Each purchase unlocks Enter. Travel returns the founder to the clear spawn and loads that room's saved furniture. Staff reports, payroll, research and holdings are company-wide. Return to the starter suite to see the employee. Lesson eleven checks both purchases.
+
+## V2.8 · Headquarters and room decoration
+
+After both expansions, open Rooms → Headquarters. Review the next license and confirm or cancel. The current room takes the new finish. Each room can switch among unlocked finishes at no cost. Pins above the desk count upgrades. Lesson twelve follows the first upgrade. Tiers currently develop the existing offices and license income. They do not add employees.

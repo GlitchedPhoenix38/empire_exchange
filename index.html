@@ -27,7 +27,7 @@
       <div class="stats card">
         <div><small>Cash</small><strong id="cash"></strong></div>
         <div><small>Net worth</small><strong id="worth"></strong></div>
-        <div class="passive"><small>Equipment</small><strong id="income"></strong></div>
+        <div class="passive"><small>Base income</small><strong id="income"></strong></div>
       </div>
       <div class="row"><button id="camera" class="card">Follow</button><button class="card pause" id="pause" aria-label="Pause game">
         <svg width="20" viewBox="0 0 20 20" fill="currentColor">
@@ -63,8 +63,28 @@
       <div class="title"><div><small id="address"></small><h1 id="roomTitle">Rooms &amp; floors</h1></div>
         <button class="close" aria-label="Close rooms">×</button>
       </div>
-      <div id="roomList"></div>
-      <p id="roomNote" role="status"></p>
+      <div id="floorTabs">
+        <button id="roomTab" aria-pressed="true">Rooms</button>
+        <button id="hqTab" aria-pressed="false">Headquarters</button>
+      </div>
+      <div id="floorPanel">
+        <div id="roomList"></div>
+        <p id="roomNote" role="status"></p>
+      </div>
+      <div id="hqPanel" hidden>
+        <section>
+          <small id="hqTier"></small>
+          <h2 id="hqName"></h2>
+          <p id="hqRate"></p>
+          <div class="shiftHeading">
+            <span id="hqCost" role="status"></span>
+            <button id="hqCancel" hidden>Cancel</button>
+            <button id="hqUpgrade" class="green"></button>
+          </div>
+        </section>
+        <p id="finishTitle"></p>
+        <div id="finishes"></div>
+      </div>
     </dialog>
     <dialog id="recruit" aria-labelledby="teamTitle">
       <div class="title">

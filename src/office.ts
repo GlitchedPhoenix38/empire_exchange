@@ -1,4 +1,5 @@
 import {StaffMotion,ease,type Reaction} from './staffMotion'
+import {tiers} from './headquarters'
 import {candidates,type Employee} from './staff'
 import { clear,visible,type Point,footprint,type Placement,chairApproach } from "./navigation";
 import * as T from "three";
@@ -547,6 +548,54 @@ export function office(canvas: HTMLCanvasElement) {
       -1.53 + i * 0.49,
     ).scale.x = 0.08;
   batch(room);
+  // One reusable set of furnishings per unlocked finish, shared across floors.
+  const textiles=new Map<number,T.Group>()
+  const honors=group(scene,-1.78,2.12,-2.77)
+  box(honors,ink,0,0,0,1.25,.28,.048,.024)
+  const pins=tiers.slice(1).map((_,i)=>box(honors,gold,(i-4)*.125,0,.038,.076,.15,.04,.012))
+  function decorate(index:number,tier:number){
+    if(canvas.dataset.finish===String(index)&&canvas.dataset.tier===String(tier))return
+    canvas.dataset.finish=String(index)
+    canvas.dataset.tier=String(tier)
+    honors.visible=tier>1
+    pins.forEach((pin,i)=>pin.visible=i+1<tier)
+    for(const pieces of textiles.values())pieces.visible=false
+    if(!index)return
+    const cached=textiles.get(index)
+    if(cached){cached.visible=true;return}
+    const {rug,trim}=tiers[index]
+    const pieces=group(scene)
+    box(pieces,rug,.02,.061,.34,4.39,.002,3.49)
+    for(const side of [-1,1]){
+      box(pieces,trim,.02,.063,.34+side*1.57,4.06,.001,.034)
+      box(pieces,trim,.02+side*2.01,.063,.34,.034,.001,3.16)
+      // Matching fabric valances and cuffed curtains clear the desk and window.
+      for(let j=0;j<3;j++){
+        const x=2+side*(1.42+.10*j)
+        box(pieces,rug,x,2.48,-2.45,.14,1.83-j*.09,.15,.045)
+        box(pieces,trim,x,1.94,-2.36,.11,.095,.035,.012)
+      }
+      for(const end of [-1,1]){
+        const motif=group(pieces,.02+side*1.77,.064,.34+end*1.36)
+        motif.rotation.y=Math.PI/4
+        box(motif,trim,0,0,0,.21,.001,.21)
+        box(motif,rug,0,.001,0,.105,.001,.105)
+      }
+    }
+    box(pieces,trim,2,3.43,-2.45,3.56,.08,.13,.035)
+    if(index>=4){
+      for(let i=-3;i<=3;i++)
+        box(pieces,trim,i*.36,.064,.34,.19,.001,.19).rotation.y=Math.PI/4
+    }
+    if(index>=7){
+      for(const y of [.2,3.54]){
+        box(pieces,trim,0,y,-2.932,8,.052,.045)
+        box(pieces,trim,-3.94,y,0,.045,.052,6)
+      }
+    }
+    batch(pieces)
+    textiles.set(index,pieces)
+  }
   // Keep one navigable shell. Build the selected room's trim only on first entry.
   const finishes=new Map<number,T.Group>()
   function roomStyle(index:number){
@@ -822,5 +871,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { roomStyle,react,furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { decorate,roomStyle,react,furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

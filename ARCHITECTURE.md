@@ -61,3 +61,7 @@ Market format 10 adds a completed project count, the remaining ticks in the next
 ## V2.7 · Room boundaries
 
 Market format 11 persists a room index and ordered annex and studio layouts. Keep layout as the starter suite for recruitment and the original desk. roomLayout selects the visited plan for placement, drawing and collision. Use layouts for asset totals and income. All rooms share the validated 8 × 6 shell, spawn and founder terminal. Only the starter suite renders the employee. The other rooms reuse the engine and lazily build batched trim.
+
+## V2.8 · Headquarters
+
+Format 12 adds hq.tier and a three-entry list of unlocked finish selections. Format 11 starts at tier one. All rooms share one license income stream and capital value. Tier is one-based. Finish indices are zero-based. A preview never mutates the game. Confirm checks the expected previous tier, eligibility and cash again. Rendering uses lazy shared batches for trim and toggles earned pins.

@@ -2,6 +2,16 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.8 · 2026-12-20 · Headquarters tiers and decoration
+
+Added Headquarters to Rooms, nine optional license upgrades, cost review and confirmation, ten room finishes, physical pins, a company income breakdown and lesson twelve. No new staff slots or external assets. See f9cc335 for economics and migration.
+
+62 Node tests, both builds and all ten browser scripts passed. Chromium at 1280×720, 320×568 and 568×320 exercised cancellation, upgrading to tier ten, switching finishes twice, reloading, then returning to an independently decorated room. Reviewed desktop and compact portrait screens. Existing workflows including SDK local mode, simulated handoff, payroll, research and staff movement passed. Software WebGL at half scale. Four V2.7 migration and rollback cases passed. No live service or hardware checks.
+
+Files · index.html, src/directory.ts, src/guide.ts, src/main.ts, src/office.ts, src/style.css, tests/guide.mjs, qa/rooms.mjs, qa/team.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, GAME_DESIGN.md, ARCHITECTURE.md, ASSET_LICENSES.md, ECONOMY.md, KNOWN_ISSUES.md, TESTING.md. No removals.
+
+Next · V2.9 company balance and load checks. Exercise progression without gifted cash, long-running payroll, repeated restores, save sizes and render timing. Distinguish software measurements from device checks.
+
 ## V2.8 partial · 2026-12-20 · Headquarters rules
 
 Added ten tiers, individual room finishes, a single company-wide license rate and asset accounting. Format 12 gives format 11 offices the starter tier and keeps their rooms. No UI or 3D changes yet.

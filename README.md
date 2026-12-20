@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.7 · Expand to a second floor** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.8 · Upgrade your headquarters** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -32,7 +32,7 @@ Select the news under the candles to see the current market phase, sector exposu
 
 Choose Trading activity from the terminal or Portfolio to see the last 40 trades and dividends. Realized gains and dividend totals begin with V1.5. Daily dividends reduce the share price by the same amount.
 
-Follow the gold outline or choose Guide to see your next step. The eleven lessons cover finding the desk, buying, selling, installing the monitor, furnishing the suite, hiring, assigning a desk, reaching $2,000, running payroll, funding research and expanding the office. Choose Explain during the trading guide for examples using your current position. The tutorial pauses the market while you read. Back and Next only browse. My step returns to the current task.
+Follow the gold outline or choose Guide to see your next step. The twelve lessons cover finding the desk, buying, selling, installing the monitor, furnishing the suite, hiring, assigning a desk, reaching $2,000, running payroll, funding research, expanding the office and upgrading headquarters. Choose Explain during the trading guide for examples using your current position. The tutorial pauses the market while you read. Back and Next only browse. My step returns to the current task.
 
 Skip guide turns off hints. Open Pause to resume them or choose Tutorial to review any lesson, even after completing the goals.
 
@@ -69,6 +69,10 @@ The $225 Shift planner takes another ten ticks. In Shifts, choose Repeat and Aut
 ### Expand the office
 
 After installing the monitor and completing both projects, open Office → Rooms or press F. Buy the $600 Operations annex before the $1,200 Sky studio upstairs. Choose Enter to travel for free. Each room has a trading desk and space for a separate server, file cabinet and planter. Your employee stays in the starter suite. Reloading opens the room you last visited.
+
+### Headquarters
+
+Choose Office → Rooms → Headquarters after buying both rooms. Upgrade previews the next company license and Confirm pays for it. Each of nine upgrades raises base income and adds a brass pin and a room finish. Choose any unlocked finish to redecorate the room you are visiting for free. All ten tiers share the original staff seat.
 
 ## Play locally
 

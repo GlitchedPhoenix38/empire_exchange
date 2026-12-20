@@ -174,3 +174,7 @@ Continue qa/payroll.mjs through lesson ten and both projects. Verify a mid-resea
 ## V2.7 · Expansion
 
 Use node qa/rooms.mjs with port 4301 free. Verify lesson eleven, locked upper floor, closing without spending, purchasing each room, entering, cancelling a preview, buying an independent server, reloading, opening trading and returning to the assigned staff desk. QA_CAPTURE=1 saves local review frames.
+
+## V2.8 · Headquarters
+
+Continue the room test in the studio. Check the cost, cancel once, confirm tiers two through ten, change finish twice and reload at the top tier. Return to the starter suite and confirm the original room, finish and assignment. Check that only earned finishes appear and test the list on touch.

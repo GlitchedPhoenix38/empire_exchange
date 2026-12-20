@@ -6,6 +6,7 @@ import {hire,assign} from '../src/staff.ts'
 import {startShift} from '../src/payroll.ts'
 import {beginResearch} from '../src/research.ts'
 import {buyRoom} from '../src/rooms.ts'
+import {upgradeHQ} from '../src/headquarters.ts'
 const money=n=>'$'+n/100
 test('guide tracks real actions, resumes after reload and cannot advance rewards by reading',()=>{
   const g=start(),before=structuredClone(g)
@@ -45,6 +46,10 @@ test('guide tracks real actions, resumes after reload and cannot advance rewards
   assert.match(lessons(g,0,money)[10].example,/annex/)
   assert.ok(buyRoom(g,1))
   assert.ok(buyRoom(g,2))
+  assert.equal(chapter(g),11)
+  assert.match(lessons(g,0,money)[11].example,/Harbor studio/)
+  g.cash+=45000
+  assert.ok(upgradeHQ(g,1))
   assert.equal(chapter(g),chapters.length)
 })
 test('recovery, skipped guidance and out-of-order office tasks use the actual save',()=>{
