@@ -3,6 +3,24 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+#directory{width:min(94vw,565px)}
+#directory .title{position:sticky;top:0;z-index:2;background:#102239;box-shadow:0 -20px #102239}
+#roomList{display:grid;gap:9px}
+#roomList section{display:grid;gap:5px 12px;grid-template-columns:1fr auto;align-items:center}
+#roomList button{grid-area:1/2/4/3;min-width:105px}
+#roomList p,#roomNote{margin:0;color:#c6d6e6;font-size:.9rem}
+#roomNote{margin-top:12px}
+#choices button[hidden]{display:none}
+@media(max-width:530px){
+  #roomList section{grid-template-columns:1fr}
+  #roomList button{grid-area:auto}
+  #planBar button{padding-inline:4px;font-size:.9rem}
+}
+@media(max-height:450px){
+  #roomList section{gap:2px 8px}
+  #roomList p{font-size:.86rem}
+}
+
 #teamTabs:not([hidden]){display:flex;gap:6px;padding-top:6px}
 #teamTabs button{flex:1}
 #teamTabs [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}

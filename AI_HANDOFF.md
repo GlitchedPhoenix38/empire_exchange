@@ -1,6 +1,16 @@
-# Empire Exchange · V2.7 partial
+# Empire Exchange · V2.7
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.7 · 2026-12-20 · Additional rooms and floors
+
+Added the Rooms directory and F shortcut, operations annex, upstairs studio, separate furnishings, location-aware navigation, portfolio totals and lesson eleven. Both rooms share the starter shell with different 3D decor. The employee remains in the original suite. See 60a2d8d for the ownership model.
+
+59 Node tests, both builds and all ten browser scripts passed. Exercised the directory, buying, entering, cancellation, independent server placements, reloading, trading and returning to the assigned desk at 1280×720, 320×568 and 568×320. Reviewed rendered desktop rooms and three directory layouts. Verified four real V2.6 migrations and rollback protection. Software WebGL at half scale, emulated touch only. Local SDK and simulated portal tests used no live account.
+
+Files · index.html, src/directory.ts, src/main.ts, src/office.ts, src/guide.ts, src/style.css, qa/rooms.mjs, qa/team.mjs, tests/guide.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, GAME_DESIGN.md, ARCHITECTURE.md, ECONOMY.md, ASSET_LICENSES.md, TESTING.md, KNOWN_ISSUES.md. No removals or audio changes.
+
+Next · V2.8 ten headquarters tiers and decoration, with price previews, visible progression and persistence. Preserve the three room layouts, payroll and research.
 
 ## V2.7 partial · 2026-12-20 · Room ownership and floor plans
 
@@ -74,4 +84,4 @@ Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GA
 
 ## Outstanding checks
 
-Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Additional rooms, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
+Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Headquarters tiers, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.

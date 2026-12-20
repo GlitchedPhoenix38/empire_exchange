@@ -1,3 +1,5 @@
+import {roomDirectory} from './directory'
+import {roomLayout,layouts,rooms} from './rooms'
 import {chapter,chapters,lessons} from './guide'
 import {teamPanel} from './team'
 import {marketReaction} from './staffMotion'
@@ -44,6 +46,7 @@ function balance(id:string,n:number){
 function storage(){
   try {return window.localStorage} catch {return null}
 }
+const directory=el('directory') as HTMLDialogElement
 const recruit=el('recruit') as HTMLDialogElement
 const manual=el('manual') as HTMLDialogElement
 const catalog=el("catalog") as HTMLDialogElement
@@ -68,7 +71,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){platform.play(false);manual.close();recruit.close();catalog.close();job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){platform.play(false);manual.close();directory.close();recruit.close();catalog.close();job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -118,10 +121,13 @@ function portfolio(){
     }
   })
   if(game.upgraded)line('Second monitor',equipment)
-  for(const {kind} of game.layout){
-    const item=furnishings[kind]
-    if(item.cost)line(item.name,item.cost)
-  }
+  layouts(game).forEach((layout,i)=>{
+    if(i)line(rooms[i].name,rooms[i].cost)
+    for(const {kind} of layout){
+      const item=furnishings[kind]
+      if(item.cost)line(item.name+(i?' · '+rooms[i].name:''),item.cost)
+    }
+  })
   el("returns").textContent="Realized "+money(game.realized)+" · Dividends "+money(game.dividends)
   el("entries").replaceChildren(...game.activity.slice().reverse().map(e=>{
     const row=document.createElement("div")
@@ -145,7 +151,7 @@ function hud() {
   button("resumeGuide").hidden=step===chapters.length
   button("resumeGuide").textContent=game.guided?"Hide guide":"Resume guide"
   const teamStep=[5,6,8,9].includes(step)
-  for(const [id,on] of Object.entries({interact:step<4,manage:step===4||teamStep,
+  for(const [id,on] of Object.entries({interact:step<4,manage:step===4||teamStep||step===10,rooms:step===10,
     assets:step===7,furnish:step===4,workstation:step===4,team:teamStep,assign:step===6,startShift:step===8,
     researchTab:step===9,fundResearch:step===9&&!game.research.remaining})){
     button(id).classList.toggle("highlight",guiding&&on)
@@ -463,7 +469,7 @@ function launch() {
     active: number | null = null;
   let managing=false
   let preview:Placement|undefined
-  let shown=game.layout
+  let shown=roomLayout(game)
   let inspected:Point|null=null
   const defaults:Record<Kind,Point>={
     planter:{x:1.5,z:1.5},workstation:{x:-1.5,z:1.5},
@@ -476,15 +482,20 @@ function launch() {
     const valid=!!quote&&!("error" in quote)
     for(const id of ["turn","cancelPlan","place"])button(id).hidden=!item
     button("place").disabled=!valid
-    button("team").hidden=button("done").hidden=button("furnish").hidden=!!item
+    button('workstation').hidden=game.room!==0
+    const room=rooms[game.room]
+    el('location').textContent=room.name+' · Floor '+room.floor
+    el('catalogTitle').previousElementSibling!.textContent=room.name+' · One of each'
+    view.roomStyle(game.room)
+    button("rooms").hidden=button("team").hidden=button("done").hidden=button("furnish").hidden=!!item
     view.inspect(null,false)
-    view.furnish(game.layout,item,valid,game.employee)
+    view.furnish(roomLayout(game),item,valid,game.room?null:game.employee)
     el("cell").textContent=item?furnishings[item.kind].name+" · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
     const info=el("cellInfo")
     info.classList.toggle("down",!!item&&!valid)
     if(!quote){
       const step=chapter(game)
-      info.textContent=game.guided&&step===4?"Furnish → Workstation":
+      info.textContent=game.guided&&step===10?"Rooms → Expand":game.guided&&step===4?"Furnish → Workstation":
         game.guided&&[5,6,8,9].includes(step)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
       return
     }
@@ -503,7 +514,7 @@ function launch() {
     choices.set(kind,price)
     choice.onclick=()=>{
       catalog.close()
-      const owned=game.layout.find(entry=>entry.kind===kind)
+      const owned=roomLayout(game).find(entry=>entry.kind===kind)
       const {x,z}=inspected??owned??defaults[kind]
       renderPlan({kind,x,z,turn:owned?.turn??0})
       button("turn").focus()
@@ -511,7 +522,7 @@ function launch() {
   }
   button("furnish").onclick=()=>{
     for(const [kind,price] of choices){
-      const owned=game.layout.some(entry=>entry.kind===kind)
+      const owned=roomLayout(game).some(entry=>entry.kind===kind)
       price.textContent=owned?"Move":furnishings[kind].cost?money(furnishings[kind].cost):"Free"
       price.classList.toggle("up",owned)
     }
@@ -526,7 +537,7 @@ function launch() {
   button("place").onclick=()=>{
     if(!preview||!placeItem(game,preview,view.pos))return
     const name=furnishings[preview.kind].name
-    shown=game.layout
+    shown=roomLayout(game)
     renderPlan()
     el("cellInfo").textContent=name+" placed"+(game.guided&&chapter(game)===5?" · Open Team":"")
     button("furnish").focus()
@@ -549,6 +560,19 @@ function launch() {
     save()
   },()=>button("workstation").click())
   button("team").onclick=()=>team.open()
+  const floors=roomDirectory(directory,()=>game,money,travel=>{
+    if(travel){
+      reset()
+      view.pos.set(spawn.x,0,spawn.z)
+      shown=roomLayout(game)
+      renderPlan()
+      el('cellInfo').textContent=rooms[game.room].name+' · Floor '+rooms[game.room].floor
+      button('done').focus()
+    }
+    hud()
+    save()
+  })
+  button('rooms').onclick=()=>floors.open()
   button("manage").onclick=()=>manage(true)
   button("done").onclick=()=>manage(false)
   let sprint=false
@@ -581,7 +605,7 @@ function launch() {
       market();
       terminal.showModal();
     } else {
-      path=route(view.pos,desk,game.layout);
+      path=route(view.pos,desk,roomLayout(game));
       auto = true;
     }
   }
@@ -652,8 +676,13 @@ function launch() {
     if(game.guided && game.step<3)pendingOpen=auto
   }
   addEventListener("keydown", (e) => {
-    if (manual.open || recruit.open || catalog.open || terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
+    if (manual.open || directory.open || recruit.open || catalog.open || terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
+    if(e.code==='KeyF'&&!e.repeat&&!preview){
+      if(!managing)manage(true)
+      floors.open()
+      return
+    }
     if(e.code==="KeyT"&&!e.repeat&&!preview){
       if(!managing)manage(true)
       team.open()
@@ -733,9 +762,9 @@ function launch() {
       inspected=selected
       if(selected){
         const reserved:Point[]=[spawn,view.pos]
-        const station=game.layout.find(item=>item.kind==="workstation")
+        const station=roomLayout(game).find(item=>item.kind==="workstation")
         if(station)reserved.push(chairApproach(station))
-        selected.free=selected.free&&clear(selected.x,selected.z,game.layout)&&
+        selected.free=selected.free&&clear(selected.x,selected.z,roomLayout(game))&&
           reserved.every(p=>Math.abs(selected.x-p.x)>=.65||Math.abs(selected.z-p.z)>=.65)
       }
       view.inspect(selected,!!selected?.free)
@@ -748,7 +777,7 @@ function launch() {
         drag=undefined;interact();pendingOpen=auto;return
       }
       const p=view.ground(e.clientX,e.clientY)
-      if(p){path=route(view.pos,p,game.layout);auto=false}
+      if(p){path=route(view.pos,p,roomLayout(game));auto=false}
     }
     drag=undefined
   }
@@ -797,6 +826,7 @@ function launch() {
         hud();
         if(preview)renderPlan(preview)
         team.refresh()
+        floors.refresh()
         if (terminal.open) {
           market();
           if (bonus)
@@ -832,13 +862,13 @@ function launch() {
           view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick
         }
         const prev = near;
-        if(shown!==game.layout){
-          shown=game.layout
+        if(shown!==roomLayout(game)){
+          shown=roomLayout(game)
           renderPlan()
-          if(!clear(view.pos.x,view.pos.z,game.layout))view.pos.set(.7,0,.5)
+          if(!clear(view.pos.x,view.pos.z,roomLayout(game)))view.pos.set(.7,0,.5)
         }
-        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed,game.layout,
-          recruit.open||catalog.open?0:activeSeconds);
+        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed,roomLayout(game),
+          directory.open||recruit.open||catalog.open?0:activeSeconds);
         platform.play(true)
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";

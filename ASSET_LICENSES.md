@@ -29,3 +29,7 @@ The three portrait designs in src/team.ts are original inline vector artwork. Th
 ## V2.4 · Employee animation
 
 The articulated colleague, chair, mouse, keys and procedural motion are original source work in src/office.ts and src/staffMotion.ts. No external artwork, animation data or audio added.
+
+## V2.7 · Room details
+
+The network bays, rugs and harbor window are original procedural geometry in src/office.ts. No new runtime dependencies, external assets or sound.

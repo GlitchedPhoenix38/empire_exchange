@@ -547,6 +547,51 @@ export function office(canvas: HTMLCanvasElement) {
       -1.53 + i * 0.49,
     ).scale.x = 0.08;
   batch(room);
+  // Keep one navigable shell. Build the selected room's trim only on first entry.
+  const finishes=new Map<number,T.Group>()
+  function roomStyle(index:number){
+    if(canvas.dataset.room===String(index))return
+    canvas.dataset.room=String(index)
+    for(const finish of finishes.values())finish.visible=false
+    if(index===0)return
+    const cached=finishes.get(index)
+    if(cached){cached.visible=true;return}
+    const decor=group(scene),sky=index===2
+    const accent=sky?0x34778b:0xa35c42
+    box(decor,sky?0x263d5c:0x5e403c,.02,.055,.34,4.37,.004,3.47)
+    for(const side of [-1,1]){
+      box(decor,accent,side*2.07,.058,.34,.08,.003,3.4)
+      box(decor,gold,.02,.058,.34+side*1.57,4.2,.003,.024)
+    }
+    if(sky){
+      // Sunset and sails beyond brass-framed glazing.
+      box(decor,0xffb17c,2,2.21,-2.685,3.19,2.16,.03)
+      cyl(decor,0xffedb3,2.27,2.48,-2.64,.36,.025).rotation.x=Math.PI/2
+      box(decor,0x408da2,2,1.65,-2.64,3.19,.98,.03)
+      for(let j=0;j<14;j++)
+        box(decor,j%2?0x97dfd9:0xffcd87,.63+(j*.79)%2.65,1.32+j*.055,-2.614,.24,.021,.012)
+      for(const x of [1.08,2.84]){
+        box(decor,navy,x,1.86,-2.59,.46,.077,.025,.02)
+        box(decor,wood,x,2.1,-2.59,.02,.48,.02)
+        mesh(decor,new T.ConeGeometry(.13,.37,3),cream,x+.085,2.1,-2.59)
+      }
+      for(const x of [.4,1.46,2.52,3.58])box(decor,gold,x,2.22,-2.55,.055,2.25,.055)
+      for(const y of [1.12,3.32])box(decor,oak,2,y,-2.55,3.35,.09,.1)
+    }else{
+      // Slatted timber and a three-bay network cabinet above the storage shelf.
+      for(let j=0;j<15;j++)box(decor,wood,-3.88,2.89,.42+.16*j,.065,1.42,.12,.018)
+      for(let j=0;j<3;j++){
+        const z=1.18+j*.52
+        box(decor,ink,-3.77,2.85,z,.22,1.15,.49,.035)
+        for(let k=0;k<5;k++){
+          box(decor,navy,-3.64,2.48+.18*k,z,.044,.13,.41,.012)
+          box(decor,k===4?gold:0x60f1b4,-3.61,2.48+.18*k,z+.12,.012,.05,.06)
+        }
+      }
+    }
+    batch(decor)
+    finishes.set(index,decor)
+  }
   const { hero, animate } = character(scene);
   const plan=group(scene)
   const lines:number[]=[]
@@ -646,6 +691,8 @@ export function office(canvas: HTMLCanvasElement) {
         }
       })
       actor=motion=undefined
+      delete canvas.dataset.staff
+      delete canvas.dataset.reaction
     }
     if(person){
       actor??=colleague(scene,person.id)
@@ -775,5 +822,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { react,furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { roomStyle,react,furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

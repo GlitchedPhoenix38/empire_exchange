@@ -47,10 +47,11 @@
       </button>
     </aside>
     <div id="plan" hidden>
-      <div class="card" id="suite"><small>Office plan</small><b>Starter suite · 8 × 6 m</b></div>
+      <div class="card" id="suite"><small>Office plan</small><b id="location">Starter suite · 8 × 6 m</b></div>
       <div class="card" id="planBar">
         <div aria-live="polite"><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
         <button id="team" aria-haspopup="dialog" aria-keyshortcuts="T">Team</button>
+        <button id="rooms" aria-haspopup="dialog" aria-keyshortcuts="F">Rooms</button>
         <button id="furnish" aria-haspopup="dialog">Furnish</button>
         <button id="turn" hidden aria-keyshortcuts="R">Rotate</button>
         <button id="cancelPlan" hidden>Cancel</button>
@@ -58,6 +59,13 @@
         <button id="done" class="green">Done</button>
       </div>
     </div>
+    <dialog id="directory" aria-labelledby="roomTitle">
+      <div class="title"><div><small id="address"></small><h1 id="roomTitle">Rooms &amp; floors</h1></div>
+        <button class="close" aria-label="Close rooms">×</button>
+      </div>
+      <div id="roomList"></div>
+      <p id="roomNote" role="status"></p>
+    </dialog>
     <dialog id="recruit" aria-labelledby="teamTitle">
       <div class="title">
         <div><small id="seatStatus"></small><h1 id="teamTitle">Recruitment</h1></div>

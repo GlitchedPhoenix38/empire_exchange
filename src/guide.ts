@@ -2,8 +2,9 @@ import {contract, equipment, firms, furnishings, income, quote, worth, type Game
 import {candidates, seatName, workstation} from './staff.ts'
 import {shiftQuote} from './payroll.ts'
 import {projects} from './research.ts'
+import {rooms} from './rooms.ts'
 
-export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift','Research']
+export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift','Research','Expand the office']
 
 // Use the actual office as the checkpoint. Reading ahead cannot pay rewards or finish tasks.
 export function chapter(g:Game,atDesk=false){
@@ -14,7 +15,8 @@ export function chapter(g:Game,atDesk=false){
   if(!g.employee.assigned)return 6
   if(g.step<4)return 7
   if(!g.payroll.shifts)return 8
-  return g.research.level<projects.length?9:chapters.length
+  if(g.research.level<projects.length)return 9
+  return g.extensions.length<rooms.length-1?10:chapters.length
 }
 
 export function lessons(g:Game,selected:number,money:(n:number)=>string){
@@ -24,6 +26,7 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
   const seat=seatName(g.layout)
   const shift=shiftQuote(g)
   const project=projects[g.research.level]
+  const room=rooms[g.extensions.length+1]
   const person=candidates.find(c=>c.id===g.employee?.id)
   const sale=g.activity.slice().reverse().find(e=>e.kind==='sell')
   return [
@@ -96,6 +99,14 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
         project.name+' costs '+money(project.cost)+' for '+project.ticks+' ticks of research. '+(g.cash>=project.cost?
           money(g.cash-project.cost)+' would remain.':'Earn '+money(project.cost-g.cash)+' more.'),
       tip:'Research is nonrefundable. In Shifts, select Repeat and Auto breaks. Rest begins at 70 morale or below. Cancel restart before 100 to avoid the next wage.'
+    },
+    {
+      action:'Choose Office → Rooms or press F. Buy the annex first, then the upstairs studio. Select Enter to visit an owned room.',
+      why:'Each room has a trading desk and its own furnishings. Add one $180 server per room for $3 more every tick. Your colleague stays in the starter suite.',
+      example:room?room.name+' costs '+money(room.cost)+'. '+(g.cash>=room.cost?
+        money(g.cash-room.cost)+' cash would remain.':'Earn or sell shares for '+money(room.cost-g.cash)+' more.'):
+        'You own all three rooms. Equipment earns '+money(earnings)+' per tick across both floors.',
+      tip:'Rooms retain their value, but you cannot resell them. Keep cash for payroll. Open Rooms again to return for free.'
     }
   ]
 }

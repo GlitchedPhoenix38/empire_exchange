@@ -170,3 +170,7 @@ Use node qa/payroll.mjs on port 4300. Load a format 8 hire, check the backup, op
 ## V2.6 · Research
 
 Continue qa/payroll.mjs through lesson ten and both projects. Verify a mid-research reload, a scheduled break, cancelling the next debit and opening a scanner result without altering holdings. Compare the order symbol with the symbol portion of the scanner label. The label also contains a percentage. QA_CAPTURE=1 saves optional frames in /tmp.
+
+## V2.7 · Expansion
+
+Use node qa/rooms.mjs with port 4301 free. Verify lesson eleven, locked upper floor, closing without spending, purchasing each room, entering, cancelling a preview, buying an independent server, reloading, opening trading and returning to the assigned staff desk. QA_CAPTURE=1 saves local review frames.

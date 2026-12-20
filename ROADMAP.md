@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V2.6. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
+Current checkpoint V2.7. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 
@@ -41,7 +41,7 @@ Exit when the first trade, loss recovery and save/resume pass in private preview
 - 2.4 Staff paths, activities and reactions · implemented and checked on laptop and emulated touch
 - 2.5 Wages, productivity and morale · optional ten-tick shifts, renewal, recovery and reports verified
 - 2.6 Automation and research · market scanner, shift planner and opt-in break scheduling verified
-- 2.7 More rooms and floors
+- 2.7 More rooms and floors · three independently furnished rooms across two floors verified
 - 2.8 Ten headquarters tiers and decoration
 - 2.9 Balance and load tests
 

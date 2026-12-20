@@ -66,7 +66,7 @@ try{
     assert.match(await read('#lesson'),/Second monitor/)
     await click('#upgrade')
     await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.upgraded,key)
-    assert.match(await read('#guideOpen'),/5\/10/)
+    assert.match(await read('#guideOpen'),/5\/11/)
     console.log('PASS hands-on tutorial',viewport)
     await click('#manage')
     await click('#team')
@@ -87,7 +87,7 @@ try{
     assert.equal((await saved()).employee.assigned,false)
     await page.reload()
     await ready()
-    assert.match(await read('#guideOpen'),/7\/10/)
+    assert.match(await read('#guideOpen'),/7\/11/)
     if(touch){
       await click('#manage')
       await click('#team')

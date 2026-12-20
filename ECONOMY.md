@@ -47,3 +47,7 @@ Debit wages before the shift. Productivity is 40 plus the integer part of 60% of
 ## V2.6 · Research
 
 Market scanner costs $140 and takes six ticks. Shift planner costs $225 and takes ten ticks. Costs are nonrefundable expenses, subject to the monitor reserve. Automatic breaks have no extra fee. An opted-in repeating schedule rests after a shift leaves morale at 70 or lower. At 100 it checks the same wage and reserve again. It stops if cash is insufficient. Stop after shift and Cancel restart both revoke automatic renewal.
+
+## V2.7 · Rooms
+
+After the monitor and both research projects, the annex costs $600 and the upstairs studio costs $1,200. Pay once in order. Both retain their full book value and cannot be sold. Each supports one independently purchased $180 server earning $3 per tick regardless of the founder's location. A cabinet and planter are available per room. Only the planter near the employee in the starter suite boosts morale recovery.

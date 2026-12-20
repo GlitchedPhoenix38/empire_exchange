@@ -58,3 +58,7 @@ The free employee report remains available after assignment. Team offers a separ
 ## V2.6 · Tools for the first hire
 
 After the first paid shift starts, Team → Research offers two projects in sequence. Research advances with market time. The scanner compares the latest percentage move of all twelve stocks and links to a quote. It cannot buy or sell. The shift planner lets players explicitly schedule a break during repeating work. Lesson ten highlights research and uses the current project's cost, cash or remaining ticks.
+
+## V2.7 · Office expansion
+
+Office → Rooms or F opens the directory. The annex adds a second room on floor one. The studio adds a room upstairs. Each purchase unlocks Enter. Travel returns the founder to the clear spawn and loads that room's saved furniture. Staff reports, payroll, research and holdings are company-wide. Return to the starter suite to see the employee. Lesson eleven checks both purchases.

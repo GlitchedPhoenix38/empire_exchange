@@ -57,3 +57,7 @@ Market format 9 adds a payroll record to envelope 3 games. Format 8 hires migrat
 ## V2.6 · Research
 
 Market format 10 adds a completed project count, the remaining ticks in the next project and the automatic break choice. Migrate existing payroll with no automatic breaks. A renewing schedule with zero work remaining is valid only on an unlocked break below full morale. Stop clears both permissions. The forecast copies both records and reuses the live payroll rules. The market scanner reads quote history without ever calling trade.
+
+## V2.7 · Room boundaries
+
+Market format 11 persists a room index and ordered annex and studio layouts. Keep layout as the starter suite for recruitment and the original desk. roomLayout selects the visited plan for placement, drawing and collision. Use layouts for asset totals and income. All rooms share the validated 8 × 6 shell, spawn and founder terminal. Only the starter suite renders the employee. The other rooms reuse the engine and lazily build batched trim.
