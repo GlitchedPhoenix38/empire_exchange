@@ -1,5 +1,6 @@
 import {chapter,chapters,lessons} from './guide'
 import {teamPanel} from './team'
+import {marketReaction} from './staffMotion'
 import {platform} from "./platform"
 import { preferences } from "./preferences";
 import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
@@ -766,6 +767,7 @@ function launch() {
         elapsed -= 3;
         const previousDividends=game.dividends
         const bonus = advance(game);
+        if(game.employee?.assigned)view.react(marketReaction(game,selected))
         const paid=game.dividends-previousDividends
         if(paid){
           const message="Dividend payment +"+money(paid)
@@ -816,7 +818,8 @@ function launch() {
           renderPlan()
           if(!clear(view.pos.x,view.pos.z,game.layout))view.pos.set(.7,0,.5)
         }
-        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed,game.layout);
+        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed,game.layout,
+          recruit.open||catalog.open?0:activeSeconds);
         platform.play(true)
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";

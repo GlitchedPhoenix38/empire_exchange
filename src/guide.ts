@@ -64,10 +64,10 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
       tip:'Install the second monitor first or keep $350 in reserve. If you are short, earn income or sell shares.'
     },
     {
-      action:'In Team, choose Assign desk to seat your hire at the workstation.',
-      why:'Assignment is free. The employee stays linked to the workstation if you move or rotate it. Open Team for their live report.',
+      action:'Open Office → Team or press T. Choose Assign desk, then close Team to watch your hire walk to the gold ring.',
+      why:'Assignment is free and activates a report in Team. Your colleague follows the desk if you move or rotate it. They type, check the chart and stand to stretch.',
       example:person?person.name+' · '+person.service+' · '+(g.employee?.assigned?'Assigned to ':'Waiting for ')+seat+'.':'A trader counts rising companies, an analyst checks concentration and a technician forecasts income.',
-      tip:'A pending hire is saved. Reopen Team to finish assignment after reloading. The founder keeps the original trading desk.'
+      tip:'Still waiting after reload? Reopen Team and assign the seat. A raised hand, slump or glance marks a sharp rise, drop or new supply event. No trade is placed.'
     },
     {
       action:'Open Portfolio to track the $2,000 net worth goal. Keep cash available for your next trade.',

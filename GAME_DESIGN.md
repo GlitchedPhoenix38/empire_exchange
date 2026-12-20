@@ -46,3 +46,7 @@ Furnish opens a touch and keyboard accessible catalog. An inspected tile becomes
 The founder can open Team from Office or with T. Choosing a portrait previews the role, report and remaining cash. A separate Hire button commits a permanent choice for the only staff seat. The player can leave and return before assigning the seat. Assignment activates a read-only report and seats the employee at the live workstation. Moving the workstation moves the employee. No automatic trades, staff paths or payroll yet.
 
 The gold guide follows the player's actions, including steps completed out of order. First-time players can learn the controls, read a candle, prepare a real order, see the expected sale result, recover funds, install equipment and staff a desk. Explain and Tutorial open a paused lesson with a worked example, next action and troubleshooting advice. Skip and resume preserve objectives. Review is always available in Pause.
+
+## V2.4 · Working at the desk
+
+Pending hires wait on the floor. After assignment, close Team to see them walk to the ring, pull in the chair, type, use the mouse and read the display. They rise after 32 seconds of visible desk work. A selected stock move of at least 1.2% prompts a raised hand or slump. A fresh sector announcement takes priority. These cues explain past moves and confer no trading advantage.

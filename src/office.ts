@@ -1,3 +1,4 @@
+import {StaffMotion,ease,type Reaction} from './staffMotion'
 import {candidates,type Employee} from './staff'
 import { clear,visible,type Point,footprint,type Placement,chairApproach } from "./navigation";
 import * as T from "three";
@@ -207,15 +208,15 @@ function character(scene: T.Scene) {
   return {hero,animate}
 }
 
-// Build the hired colleague once in local coordinates. The chair faces negative Z.
-function seatedEmployee(id:Employee['id']){
+// Batch the head and jacket in local space. Animate just the joint transforms.
+function colleague(scene:T.Scene,id:Employee['id']){
   const {coat,hair,skin}=candidates.find(c=>c.id===id)!
-  const model=new T.Group()
-  const torso=group(model,0,.54,.25)
+  const model=group(scene),hips=group(model)
+  const torso=new T.Group()
   box(torso,coat,0,.28,0,.47,.58,.29,.09)
   box(torso,cream,0,.38,-.146,.13,.28,.018)
   cyl(torso,skin,0,.58,0,.09,.12)
-  const head=group(torso,0,.81,-.045)
+  const head=new T.Group()
   box(head,skin,0,0,0,.49,.47,.45,.16)
   oval(head,hair,0,.17,.035,.27,.17,.25)
   oval(head,hair,0,.09,.15,.26,.2,.118)
@@ -228,15 +229,60 @@ function seatedEmployee(id:Employee['id']){
     oval(head,cream,x,.01,-.22,.05,.055,.012)
     oval(head,ink,x,.01,-.23,.029,.039,.01)
     if(id==='sara')mesh(head,new T.TorusGeometry(.077,.011,6,16),ink,x,.01,-.242)
-    box(torso,ink,x,-.01,-.148,.17,.14,.39,.05)
-    box(torso,ink,x,-.205,-.296,.17,.43,.15,.04)
-    box(torso,0x394356,x,-.433,-.33,.18,.13,.26,.035)
-    box(torso,coat,side*.265,.34,-.03,.138,.355,.17,.06).rotation.x=.28
-    box(torso,coat,side*.245,.24,-.135,.143,.136,.23,.04)
-    oval(torso,skin,side*.19,.325,-.241,.076,.056,.085)
+    box(head,hair,x,.092,-.216,.093,.018,.016,.006).rotation.z=-side*.1
+    box(torso,gold,side*.105,.395,-.155,.026,.028,.012)
   }
-  batch(model)
-  return model
+  box(head,0x83493e,0,-.102,-.222,.096,.014,.016,.006)
+  batch(head)
+  batch(torso)
+  hips.add(torso)
+  torso.add(head)
+  head.position.set(0,.81,-.025)
+  const limbs=[-1,1].map(side=>{
+    const thigh=group(hips,side*.106),knee=group(thigh,0,-.34)
+    box(thigh,ink,0,-.17,0,.18,.445,.17,.055)
+    box(knee,ink,0,-.2,0,.162,.48,.158,.047)
+    box(knee,0x394356,0,-.455,-.045,.18,.13,.26,.035)
+    const arm=group(torso,side*.264,.458),elbow=group(arm,0,-.222)
+    box(arm,coat,0,-.102,0,.139,.322,.163,.063)
+    box(elbow,coat,0,-.083,0,.126,.272,.147,.045)
+    box(elbow,cream,0,-.197,0,.13,.039,.142,.013)
+    oval(elbow,skin,0,-.265,0,.069,.085,.06)
+    return {thigh,knee,arm,elbow,side}
+  })
+  function pose(m:StaffMotion){
+    const t=m.clock,work=m.workTime,seat=m.seated,reach=ease((m.dock-.48)/.24)
+    const walk=m.phase==='walking'?1:1-ease(m.dock/.19)
+    const motion=m.phase==='waiting'?0:walk*Math.sin(m.stride)
+    const breathe=Math.sin(t*2.6)
+    const pulse=Math.sin(Math.PI*m.reactionTime/1.45)**2
+    const loss=m.reaction==='loss'?pulse:0,gain=m.reaction==='gain'?pulse:0
+    const alert=m.reaction==='event'?pulse:0
+    const cycle=work%8
+    const read=ease((cycle-3.8)/.6)*ease((7.8-cycle)/.7)
+    const rest=read*ease((cycle-5.5)/.55)
+    model.position.set(m.pos.x,.06,m.pos.z)
+    model.rotation.y=m.yaw
+    hips.position.y=.86-.28*seat+.034*Math.abs(motion)
+    torso.position.y=.008*breathe
+    torso.rotation.x=-.11*seat+.07*rest-.16*loss+.075*gain-.08*alert-.18*Math.sin(seat*Math.PI)
+    torso.rotation.y=.085*motion
+    head.rotation.x=.025*breathe-.09*seat-.29*loss+.13*gain+.10*read
+    head.rotation.y=.12*Math.sin(t*1.45)*(1-seat)+read*.16*Math.sin(t*3)+.32*alert
+    head.rotation.z=.13*loss+.075*gain
+    for(const {thigh,knee,arm,elbow,side} of limbs){
+      const bend=.64*Math.max(0,side*Math.cos(m.stride))*Math.abs(motion)
+      thigh.rotation.x=1.48*seat+side*.45*motion+.48*bend
+      knee.rotation.x=-1.48*seat-bend
+      const tap=Math.max(0,Math.sin(16*t+side*1.7))*(1-read)*(1-pulse)
+      const hand=side===1
+      // Lift hands before rolling in. Alternate keys, then track across the chart.
+      arm.rotation.z=side*(.08-.23*reach+(hand?.32*read:0))
+      arm.rotation.x=-side*.37*motion+.16*reach+.04*tap*seat+(hand?.25*alert:0)
+      elbow.rotation.x=.16+reach*(1.63-.105*tap+.16*rest+.35*loss+(hand?1.13*gain+.29*alert:0))
+    }
+  }
+  return {model,pose}
 }
 
 export function office(canvas: HTMLCanvasElement) {
@@ -541,11 +587,16 @@ export function office(canvas: HTMLCanvasElement) {
   box(workstation,ink,0,1.26,-.34,.96,.54,.07,.025)
   box(workstation,navy,0,.86,.01,.56,.035,.17,.01)
   for(const x of [-.67,.67])box(workstation,gold,x,.87,-.22,.22,.055,.23,.012)
-  cyl(workstation,ink,0,.22,.31,.065,.4)
-  cyl(workstation,ink,0,.055,.31,.18,.06)
-  box(workstation,navy,0,.46,.27,.55,.1,.38,.05)
-  box(workstation,0x236371,0,.71,.44,.54,.51,.09,.04)
+  for(let i=-4;i<=4;i++)for(let row=0;row<3;row++)
+    box(workstation,0x748495,i*.057,.883,.055-row*.047,.049,.013,.036)
+  oval(workstation,ink,.36,.868,.018,.057,.032,.08)
   batch(workstation)
+  const swivel=group(workstation)
+  cyl(swivel,ink,0,.22,0,.065,.4)
+  cyl(swivel,ink,0,.055,0,.18,.06)
+  box(swivel,navy,0,.46,0,.55,.1,.38,.05)
+  box(swivel,0x236371,0,.71,.19,.54,.51,.09,.04)
+  batch(swivel)
   // Reuse the founder's live stock texture without creating another chart or timer.
   const display=new T.Mesh(new T.PlaneGeometry(.89,.47),new T.MeshBasicMaterial({map:live}))
   display.position.set(0,1.26,-.302)
@@ -581,11 +632,26 @@ export function office(canvas: HTMLCanvasElement) {
   outline.rotation.x=-Math.PI/2
   outline.visible=false
   plan.add(outline)
-  let seated:Employee['id']|undefined
+  let actor:ReturnType<typeof colleague>|undefined,motion:StaffMotion|undefined
+  let previewing=false
+  function react(signal?:Reaction){motion?.react(signal)}
   function furnish(layout:Placement[],preview?:Placement,valid=true,person:Employee|null=null){
-    if(person?.assigned&&seated!==person.id){
-      workstation.add(seatedEmployee(person.id))
-      seated=person.id
+    previewing=!!preview
+    if(actor&&motion?.id!==person?.id){
+      scene.remove(actor.model)
+      actor.model.traverse(obj=>{
+        if(obj instanceof T.Mesh){
+          obj.geometry.dispose()
+          if(obj.material.vertexColors)obj.material.dispose()
+        }
+      })
+      actor=motion=undefined
+    }
+    if(person){
+      actor??=colleague(scene,person.id)
+      motion??=new StaffMotion(person,layout,hero.position)
+      motion.sync(person,layout,hero.position)
+      actor.model.visible=!previewing
     }
     planDirty=true
     for(const model of Object.values(furniture))model.visible=false
@@ -673,7 +739,17 @@ export function office(canvas: HTMLCanvasElement) {
     return ray.ray.intersectPlane(plane, new T.Vector3());
   }
   const nearDesk=()=>Math.hypot(pos.x+1.45,pos.z+1.4)<1.66
-  function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number,items:Placement[]) {
+  function frame(dt: number, dx: number, dz: number, upgraded: boolean,pace:number,items:Placement[],staffSeconds:number) {
+    if(motion&&actor&&!previewing){
+      motion.step(staffSeconds)
+      actor.pose(motion)
+      const d=motion.dock
+      swivel.position.set(.6*(1-ease((d-.36)/.17)),0,.31+.59*ease((d-.18)/.18)-.13*motion.seated-.46*motion.roll)
+      if(canvas.dataset.staff!==motion.phase)canvas.dataset.staff=motion.phase
+      const reaction=motion.reaction??''
+      if(canvas.dataset.reaction!==reaction)canvas.dataset.reaction=reaction
+      if(staffSeconds>0)planDirty=true
+    }else swivel.position.set(0,0,.31)
     // Low graphics can reuse the settled plan until a tile, feed or camera changes.
     if(low&&plan.visible&&lift>.999&&!planDirty)return nearDesk()
     planDirty=false
@@ -699,5 +775,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { react,furnish,manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

@@ -158,3 +158,7 @@ Run node qa/team.mjs after the standalone build with port 4298 free. Set CHROME_
 ## V2.3
 
 44 Node tests, both production builds and all seven browser scripts passed. Chromium followed the guide from the desk through a pending hire, assignment, moving the workstation, two reloads and trading using mouse, keyboard and emulated touch. Tested portrait 360×740 and laptop 1100×675, plus recruitment resizing to 320×568, 568×320, 667×375 and 800×450. Reviewed all eight chapters and hired Dev at 844×390 and 1366×768 using standard graphics and device scale 1. Genuine V2.2 saves retained all four items, holdings and both guide preferences. A simulated device handoff resumed a pending hire and rejected the stale write. Older code refused to overwrite format 8. The 549 kB chunk warning remains. No hardware, cloud or private preview sign-off.
+
+## V2.4 · Staff motion
+
+Run node qa/motion.mjs on port 4299 after the standalone build. QA_CAPTURE=1 records walking, sitting, working and standing frames in /tmp. The test drives a pending hire around a server, pauses the walk, checks all three reactions using controlled market noise, rotates the desk and reloads the assigned save. The controlled animation clock cannot measure frame rate. Use QA_SCALE=1 for visual review.

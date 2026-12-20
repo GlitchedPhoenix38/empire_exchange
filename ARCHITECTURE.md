@@ -43,3 +43,9 @@ Market format 7 keeps envelope 3 and migrates validated format 6 planters withou
 ## V2.3 · Recruitment and teaching
 
 Market format 8 adds employee, either null or a candidate ID and an assigned boolean. Format 7 imports without staff. Preserve the guide choice. Hiring requires the workstation and assignment refers to that unique item, so moving it changes the seat location without a second fee. The tutorial derives its current chapter from the opening goals, desk context, layout and employee. Browsing pages never changes simulation state or pays a reward. Keep the existing save envelope, backup and newer-version protection.
+
+## V2.4 · Employee motion
+
+StaffMotion owns the visual clock, route and chair transition. Only a committed layout or assignment change can replan. The planner prefers a wide path around the founder and falls back to a nearby reachable start on constrained layouts. The employee is hidden while previewing furniture. On confirmation a blocked origin is replaced by a clear entry. Cancellation preserves the previous pose. The animation never changes the format 8 employee or earns cash. Loaded assignments resume seated.
+
+Vite separates the Three.js core and renderer for caching between game updates. Both are required to play. Keep all generated chunks together.

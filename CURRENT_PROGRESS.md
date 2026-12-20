@@ -1,5 +1,15 @@
 # Working checkpoint on develop
 
+## V2.4 · 2026-12-20 · Employee walking, activities and reactions
+
+Added an articulated colleague, rolling chair, keyboard and mouse interactions, chart reading, standing breaks and quote and event cues. Updated assignment guidance. Isolated cacheable Three.js chunks. Largest file is 324.29 kB, without changing the warning threshold. Format 8 and envelope 3 remain unchanged.
+
+48 tests, both production builds and all eight browser scripts passed. Chromium software WebGL used half scale for existing QA including standalone trading and simulated portal recovery, local official SDK and nested handoff. Full-scale motion passed at 1366×768, 844×390 and 320×568. Reviewed desktop and emulated phone frames. Across scripts all ten requested viewport sizes were exercised. No physical performance, live cloud or preview verification.
+
+Files · src/office.ts, src/main.ts, src/guide.ts, qa/motion.mjs, vite.config.ts, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, ASSET_LICENSES.md, ARCHITECTURE.md, GAME_DESIGN.md, TESTING.md and KNOWN_ISSUES.md. No removals. See 7bc2fb0 for the movement model and tests.
+
+Next · V2.5 wages, productivity and morale. Explain recurring costs before commitment, protect earlier hires and low balances, test payroll timing and extend the guide.
+
 ## V2.4 partial · 2026-12-20 · Staff movement and market cues
 
 Added optional route clearance, approach selection, walking, chair transitions, a standing break and selected-stock and event cues. No save changes. The renderer still shows the V2.3 seated model. Next connect the articulated model in src/office.ts, forward market changes, update lesson seven and verify the rendered paths, moves, reload and touch workflows.
@@ -18,6 +28,6 @@ Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GA
 
 ## Risks and outstanding checks
 
-Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Vite warns that the main JS chunk exceeds 500 kB. Performance on low-end hardware remains unmeasured. One staffed desk is available. Payroll, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
+Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Payroll, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
 
 Use git log on develop to locate each completed version. Preserve newer saves when testing older code. See CONTINUE_PROMPT.md, AGENTS.md and TESTING.md.

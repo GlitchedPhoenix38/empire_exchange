@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.3 · Recruit your first colleague** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.4 · Watch your colleague at work** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -46,7 +46,7 @@ The suite holds one workstation ($350), server ($180), file cabinet ($90) and fr
 
 ### Hire and assign
 
-Choose Office → Team or press T. If the room has no workstation, choose Plan workstation, position it and confirm Place. Reopen Team, select a candidate and review the fee. The starter suite allows one permanent hire. Use Assign desk to activate the report, either immediately or after a reload. Moving the workstation keeps its assigned employee.
+Choose Office → Team or press T. If the room has no workstation, choose Plan workstation, position it and confirm Place. Reopen Team, select a candidate and review the fee. The starter suite allows one permanent hire. Use Assign desk to activate the report, either immediately or after a reload. Close Team to see your hire walk to the chair and start work. Moving the workstation keeps its assigned employee. Watch the selected quote for a raised hand after a rise or a slump after a drop of 1.2% or more. A new supply event draws their attention. Reloading an assigned save resumes seated.
 
 | Candidate | One-time fee | Report in Team |
 |---|---:|---|

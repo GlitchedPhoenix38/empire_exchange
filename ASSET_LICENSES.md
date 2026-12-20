@@ -25,3 +25,7 @@ The workstation, server and cabinet are original Three.js geometry in src/office
 ## V2.3 · Team
 
 The three portrait designs in src/team.ts are original inline vector artwork. The seated employee uses original batched Three.js geometry in src/office.ts and shares the candidate palette. No reference image, additional third-party asset, music or voice is bundled.
+
+## V2.4 · Employee animation
+
+The articulated colleague, chair, mouse, keys and procedural motion are original source work in src/office.ts and src/staffMotion.ts. No external artwork, animation data or audio added.
