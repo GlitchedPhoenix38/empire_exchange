@@ -76,6 +76,10 @@
         <button id="hire" class="green"></button>
         <button id="assign" class="green"></button>
       </div>
+      <div id="teamTabs" hidden>
+        <button id="shiftsTab" aria-pressed="true">Shifts</button>
+        <button id="researchTab" aria-pressed="false">Research</button>
+      </div>
       <section id="payroll" hidden aria-label="Paid shifts">
         <div class="shiftHeading"><b id="shiftState"></b><span id="morale"></span></div>
         <progress id="energy" max="100" aria-label="Morale"></progress>
@@ -83,10 +87,21 @@
         <p id="shiftAdvice"></p>
         <div id="shiftActions">
           <label id="renewLabel"><input id="renew" type="checkbox">Repeat every 10 ticks</label>
+          <label id="breakLabel" hidden><input id="breaks" type="checkbox">Auto breaks · Rest at ≤70, pay again at 100</label>
           <button id="startShift" class="green"></button>
           <button id="stopShift" hidden>Stop after shift</button>
         </div>
         <p id="payHistory"></p>
+      </section>
+      <section id="research" hidden aria-label="Research projects">
+        <b id="projectName"></b>
+        <p id="projectInfo"></p>
+        <progress id="projectTime" hidden aria-label="Research progress"></progress>
+        <div class="shiftHeading">
+          <span id="projectStatus" role="status"></span>
+          <button id="fundResearch" class="green"></button>
+        </div>
+        <p id="scanSummary"></p>
       </section>
     </dialog>
     <dialog id="manual" aria-labelledby="lessonTitle">
@@ -203,6 +218,7 @@
       <section><b id="story"></b><p id="analysis"></p><progress id="window" max="6" aria-label="Supply shock moves left"></progress>
         <div id="exposure"></div></section>
       <p id="companyNews"></p>
+      <button id="scanner" hidden></button>
       <small id="scope"></small><div id="affected"></div>
     </dialog>
     <dialog id="recovery" aria-labelledby="saveTitle">

@@ -2,6 +2,7 @@ import {chapter,chapters,lessons} from './guide'
 import {teamPanel} from './team'
 import {marketReaction} from './staffMotion'
 import {shiftQuote} from './payroll'
+import {scan} from './research'
 import {platform} from "./platform"
 import { preferences } from "./preferences";
 import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
@@ -143,8 +144,10 @@ function hud() {
   button("guideOpen").textContent=guiding?"Guide "+(step+1)+"/"+chapters.length+" · "+chapters[step]:"Tutorial"
   button("resumeGuide").hidden=step===chapters.length
   button("resumeGuide").textContent=game.guided?"Hide guide":"Resume guide"
-  for(const [id,on] of Object.entries({interact:step<4,manage:step>=4&&step<=6||step===8,
-    assets:step===7,furnish:step===4,workstation:step===4,team:step===5||step===6||step===8,assign:step===6,startShift:step===8})){
+  const teamStep=[5,6,8,9].includes(step)
+  for(const [id,on] of Object.entries({interact:step<4,manage:step===4||teamStep,
+    assets:step===7,furnish:step===4,workstation:step===4,team:teamStep,assign:step===6,startShift:step===8,
+    researchTab:step===9,fundResearch:step===9&&!game.research.remaining})){
     button(id).classList.toggle("highlight",guiding&&on)
   }
   el('income').textContent=income(game)?'+'+money(income(game)/3)+'/s':'$0/s'
@@ -264,7 +267,8 @@ function risk(){
   const summary=shock ? shock.sector+" · "+remaining+" left" : cycle.name+" · "+moves+" left"
   el("signal").textContent=sign+summary+"  ›"
   button("bulletin").dataset.tone=direction<0?"loss":direction>0?"gain":"calm"
-  el("headline").textContent=shock?.story??game.news
+  const top=scan(game)
+  el("headline").textContent=(top?.alert?'Alert · '+firms[top.firm].code+' · ':'')+(shock?.story??game.news)
   if(!report.open)return
   el("reportTitle").textContent=cycle.name+" · "+moves+" moves left"
   el("story").textContent=shock ? shock.story+" · "+remaining+" moves left" : "No active supply shock"
@@ -275,6 +279,13 @@ function risk(){
   const broad=cycle.drift<0?"Selling pressure and wider price swings.":cycle.drift>0?"Buying pressure across the market.":"No broad market pressure."
   el("analysis").textContent=broad+(shock?" "+sector+" prices face "+(direction<0?"downward":"upward")+" pressure.":"")+" Prices can move either way. One move every 3s."
   el("companyNews").textContent=game.news
+  const scanner=button('scanner')
+  scanner.hidden=!top
+  if(top){
+    scanner.textContent=(top.alert?'Alert':'Largest move')+' · '+firms[top.firm].code+' '+
+      (top.change>0?'+':'')+(top.change*100).toFixed(2)+'% · Inspect'
+    scanner.onclick=()=>affected[top.firm].click()
+  }
   el("scope").textContent=sector+" · select a stock"
   let exposure=0
   affected.forEach((b,i)=>{
@@ -474,7 +485,7 @@ function launch() {
     if(!quote){
       const step=chapter(game)
       info.textContent=game.guided&&step===4?"Furnish → Workstation":
-        game.guided&&(step===5||step===6||step===8)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
+        game.guided&&[5,6,8,9].includes(step)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
       return
     }
     info.textContent="error" in quote?quote.error:quote.owned?"Move · Free":quote.cost?

@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.5 · Run your first paid shift** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.6 · Research tools for your team** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -32,7 +32,7 @@ Select the news under the candles to see the current market phase, sector exposu
 
 Choose Trading activity from the terminal or Portfolio to see the last 40 trades and dividends. Realized gains and dividend totals begin with V1.5. Daily dividends reduce the share price by the same amount.
 
-Follow the gold outline or choose Guide to see your next step. The nine lessons cover finding the desk, buying, selling, installing the monitor, furnishing the suite, hiring, assigning a desk, reaching $2,000 and running payroll. Choose Explain during the trading guide for examples using your current position. The tutorial pauses the market while you read. Back and Next only browse. My step returns to the current task.
+Follow the gold outline or choose Guide to see your next step. The ten lessons cover finding the desk, buying, selling, installing the monitor, furnishing the suite, hiring, assigning a desk, reaching $2,000, running payroll and funding research. Choose Explain during the trading guide for examples using your current position. The tutorial pauses the market while you read. Back and Next only browse. My step returns to the current task.
 
 Skip guide turns off hints. Open Pause to resume them or choose Tutorial to review any lesson, even after completing the goals.
 
@@ -59,6 +59,12 @@ Hiring reduces cash and net worth. Reports remain free. Paid work is optional an
 ### Run payroll
 
 In Team, review the wage and net earnings before choosing Start. A shift pays sales on ten market ticks. Wages come out immediately. Repeat is off by default. If enabled it prepays another shift at the end of each one. Select Stop after shift to finish the paid time and rest. Renewal stops below 30 morale or when cash cannot cover the next wage and any monitor reserve. See Portfolio for cumulative sales and wages. Payroll pauses with the market.
+
+### Research and automatic breaks
+
+After starting your first paid shift, open Team → Research. The $140 Market scanner takes six active ticks. It lists the biggest percentage move, flags moves of 2% or more and lets you inspect the stock from the trading desk headline. You still place every order yourself.
+
+The $225 Shift planner takes another ten ticks. In Shifts, choose Repeat and Auto breaks before starting. Your colleague rests after finishing a shift at 70 morale or below. At 100, work restarts with a new wage if affordable. Use Cancel restart during the break to stop it.
 
 ## Play locally
 

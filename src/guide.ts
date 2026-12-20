@@ -1,8 +1,9 @@
 import {contract, equipment, firms, furnishings, income, quote, worth, type Game} from './market.ts'
 import {candidates, seatName, workstation} from './staff.ts'
 import {shiftQuote} from './payroll.ts'
+import {projects} from './research.ts'
 
-export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift']
+export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth','Run a paid shift','Research']
 
 // Use the actual office as the checkpoint. Reading ahead cannot pay rewards or finish tasks.
 export function chapter(g:Game,atDesk=false){
@@ -12,7 +13,8 @@ export function chapter(g:Game,atDesk=false){
   if(!g.employee)return 5
   if(!g.employee.assigned)return 6
   if(g.step<4)return 7
-  return g.payroll.shifts?chapters.length:8
+  if(!g.payroll.shifts)return 8
+  return g.research.level<projects.length?9:chapters.length
 }
 
 export function lessons(g:Game,selected:number,money:(n:number)=>string){
@@ -21,6 +23,7 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
   const shortfall=contract(g)?.due
   const seat=seatName(g.layout)
   const shift=shiftQuote(g)
+  const project=projects[g.research.level]
   const person=candidates.find(c=>c.id===g.employee?.id)
   const sale=g.activity.slice().reverse().find(e=>e.kind==='sell')
   return [
@@ -84,6 +87,15 @@ export function lessons(g:Game,selected:number,money:(n:number)=>string){
       example:shift?'At '+g.payroll.morale+' morale, '+shift.productivity+'% productivity earns '+money(shift.gross)+' less '+money(shift.wage)+' wages = '+money(shift.net)+' net. Cash now '+money(g.cash)+'.':
         'Assign a desk first. At full morale Leo earns $36 in sales less $18 wages over 10 ticks.',
       tip:'Repeat prepays another shift every 10 ticks. Choose Stop after shift to rest. Below 30 morale or short of cash? Wait for recovery or sell shares. Pause freezes the clock.'
+    },
+    {
+      action:'Choose Office → Team or press T. Open Research after starting a shift. Fund the scanner, wait six ticks, then fund the shift planner.',
+      why:'The scanner flags moves of 2% or more. At the trading desk open the headline and choose Inspect to review a quote. Past moves cannot predict the next price.',
+      example:!project?'Both tools are ready. Your cash is '+money(g.cash)+'.':g.research.remaining?
+        project.name+' paid for · '+g.research.remaining+' ticks left. Close this guide to resume.':
+        project.name+' costs '+money(project.cost)+' for '+project.ticks+' ticks of research. '+(g.cash>=project.cost?
+          money(g.cash-project.cost)+' would remain.':'Earn '+money(project.cost-g.cash)+' more.'),
+      tip:'Research is nonrefundable. In Shifts, select Repeat and Auto breaks. Rest begins at 70 morale or below. Cancel restart before 100 to avoid the next wage.'
     }
   ]
 }

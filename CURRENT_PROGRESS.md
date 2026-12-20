@@ -1,5 +1,15 @@
 # Working checkpoint on develop
 
+## V2.6 · 2026-12-20 · Research and automation
+
+Added Team research, sequential project payments and timers, a market scanner with a direct link to the order screen, optional scheduled breaks and lesson ten. Inspecting never places an order. See a5ef955 for rules, migration and tests.
+
+56 Node tests, both builds and all nine browser scripts passed. Checked mid-project reload, final unlock, cancelling the next wage, the exact symbol and unchanged positions at 1100×675, 568×320 and 360×740. Fixed a test that compared the symbol plus percentage with the symbol alone. Reviewed three research layouts. Compact landscape scrolls for the full scanner summary. Existing browser checks used 0.5 scale software WebGL. Four V2.5 migration and rollback combinations passed with genuine old clients. No upload, private preview, hardware or cloud sign-off.
+
+Files · index.html, qa/payroll.mjs, qa/team.mjs, src/guide.ts, src/main.ts, src/style.css, src/team.ts, tests/guide.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, GAME_DESIGN.md, ECONOMY.md, ARCHITECTURE.md, TESTING.md, KNOWN_ISSUES.md. No removals or new audio.
+
+Next · V2.7 additional rooms and floors. Keep the original layout, single employee identity, purchases and assigned desk safe across room changes. Test both inputs and earlier saves.
+
 ## V2.6 partial · 2026-12-20 · Research and break scheduling
 
 Added two sequential timed projects, a percentage scanner and explicit break scheduling for repeat shifts. Market format 10 migrates format 9 payroll without changing a schedule. No new controls yet. Next wire Team, Market wire and the tutorial to research, then test purchase, cancellation, rest and reload on touch and laptop.
@@ -54,6 +64,6 @@ Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GA
 
 ## Risks and outstanding checks
 
-Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Research, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
+Live CrazyGames preview, account transfer, real cross-device sync, physical phones, Safari and Windows launcher are unverified. Web Locks serialize supported browser writes. Simultaneous writes elsewhere can still race. Staff plan around a stationary founder where possible. A moving founder can still cross a staff route. Performance on low-end hardware remains unmeasured. One staffed desk is available. Additional rooms, city and campaign remain planned. V1.9 external exit checks are deferred by owner instruction. Keep testing locally, with GitHub as the sole delivery destination.
 
 Use git log on develop to locate each completed version. Preserve newer saves when testing older code. See CONTINUE_PROMPT.md, AGENTS.md and TESTING.md.

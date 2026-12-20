@@ -43,3 +43,7 @@ Recruiting costs a one-time fee. Leo costs $120, Sara $180 and Dev $150. The pur
 | Dev | $21 | $4.10 |
 
 Debit wages before the shift. Productivity is 40 plus the integer part of 60% of morale, as a percentage. Round sales down to whole cents each tick. Completing a shift costs 10 morale. Each resting tick restores four points, or five with the planter, up to 100. Shift starts require at least 30 morale and the same $350 pre-upgrade reserve as recruitment. A repeat starts immediately after the tenth payment if eligible. No arrears, offline charges or automatic trades.
+
+## V2.6 · Research
+
+Market scanner costs $140 and takes six ticks. Shift planner costs $225 and takes ten ticks. Costs are nonrefundable expenses, subject to the monitor reserve. Automatic breaks have no extra fee. An opted-in repeating schedule rests after a shift leaves morale at 70 or lower. At 100 it checks the same wage and reserve again. It stops if cash is insufficient. Stop after shift and Cancel restart both revoke automatic renewal.

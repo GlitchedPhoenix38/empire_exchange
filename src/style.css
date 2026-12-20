@@ -3,6 +3,29 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+#teamTabs:not([hidden]){display:flex;gap:6px;padding-top:6px}
+#teamTabs button{flex:1}
+#teamTabs [aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#research{margin-top:8px;font-size:.95rem}
+#projectName{color:var(--gold)}
+#projectStatus{flex:1;min-width:112px}
+#projectTime{width:100%;height:9px;accent-color:var(--mint)}
+#scanSummary:not(:empty){padding-top:9px;border-top:1px solid var(--line);color:var(--mint);margin-bottom:0}
+#scanSummary:empty{display:none}
+#scanner{width:100%;margin:0 0 12px;color:var(--gold)}
+#breakLabel:not([hidden]){display:flex;align-items:center;gap:7px;min-height:44px;cursor:pointer}
+#breaks{width:22px;height:22px;margin:0;flex:none;accent-color:var(--mint)}
+@media(max-height:450px){
+  #recruit:has(#teamTabs:not([hidden])) #portrait,
+  #recruit:has(#teamTabs:not([hidden])) #offer,
+  #recruit:has(#teamTabs:not([hidden])) #staffRole{display:none}
+  #recruit:has(#teamTabs:not([hidden])) #profile{padding:0}
+  #recruit:has(#teamTabs:not([hidden])) #profile h2,
+  #recruit:has(#teamTabs:not([hidden])) #specialty{display:inline;font-size:.94rem;margin-right:6px}
+  #teamTabs{padding-top:2px}
+  #research p{margin:5px 0}
+}
+
 #payroll{margin-top:8px;line-height:1.35}
 #payroll p{margin:6px 0;font-size:.92rem}
 #payroll #shiftAdvice,#payHistory{color:#c2d2e6}

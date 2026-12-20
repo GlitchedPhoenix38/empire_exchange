@@ -53,3 +53,7 @@ Vite separates the Three.js core and renderer for caching between game updates. 
 ## V2.5 · Payroll persistence
 
 Market format 9 adds a payroll record to envelope 3 games. Format 8 hires migrate with 100 morale and no schedule. Persist the shift count, cumulative sales in cents, ticks remaining, renewal choice and morale. Validate against the assigned role and completed tick count. Derive cumulative wages from the immutable role terms and shift count. Preserve those terms or migrate historical wages explicitly before changing rates. The payroll clock runs once after equipment income per market tick. Dev's minute forecast runs the same calculation on a copy.
+
+## V2.6 · Research
+
+Market format 10 adds a completed project count, the remaining ticks in the next project and the automatic break choice. Migrate existing payroll with no automatic breaks. A renewing schedule with zero work remaining is valid only on an unlocked break below full morale. Stop clears both permissions. The forecast copies both records and reuses the live payroll rules. The market scanner reads quote history without ever calling trade.

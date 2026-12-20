@@ -166,3 +166,7 @@ Run node qa/motion.mjs on port 4299 after the standalone build. QA_CAPTURE=1 rec
 ## V2.5 · Payroll
 
 Use node qa/payroll.mjs on port 4300. Load a format 8 hire, check the backup, open lesson nine, start repeating work, reload after four ticks, verify the second debit and stop. Check both totals in Portfolio and morale recovery. QA_CAPTURE=1 saves review frames. Integer test timestamps and independent polling keep the controlled three-second tick exact. Repeat rollback with the V2.4 SaveSlot loaded from 98b5c0e on a separate test store.
+
+## V2.6 · Research
+
+Continue qa/payroll.mjs through lesson ten and both projects. Verify a mid-research reload, a scheduled break, cancelling the next debit and opening a scanner result without altering holdings. Compare the order symbol with the symbol portion of the scanner label. The label also contains a percentage. QA_CAPTURE=1 saves optional frames in /tmp.

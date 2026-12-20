@@ -1,6 +1,7 @@
-import {staffReport,type Game} from './market'
+import {staffReport,firms,type Game} from './market'
+import {projects,beginResearch,researchIssue,scan} from './research'
 import {candidates,seatName,hireIssue,hire,assign} from './staff'
-import {terms,shiftQuote,startShift} from './payroll'
+import {terms,shiftQuote,startShift,stopRepeating} from './payroll'
 
 type Candidate=typeof candidates[number]
 const color=(n:number)=>'#'+n.toString(16).padStart(6,'0')
@@ -31,35 +32,72 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
   const panel=el('recruit') as HTMLDialogElement
   let selected:Candidate=candidates[0]
   const repeat=el('renew') as HTMLInputElement
+  const breaks=el('breaks') as HTMLInputElement
+  let studying=false
+  button('researchTab').onclick=()=>{studying=true;render()}
+  button('shiftsTab').onclick=()=>{studying=false;render()}
+  repeat.onchange=()=>{breaks.checked=false;render()}
+  function research(g:Game){
+    const {level,remaining}=g.research,project=projects[level]
+    const action=button('fundResearch'),bar=el('projectTime') as HTMLProgressElement
+    el('projectName').textContent=project?.name??'Both projects complete'
+    el('projectInfo').textContent=project?.description??'In Shifts choose Repeat, then Auto breaks before starting. Stop the schedule anytime.'
+    action.hidden=!project||!!remaining
+    bar.hidden=!remaining
+    const issue=researchIssue(g)
+    if(project){
+      bar.max=project.ticks
+      bar.value=project.ticks-remaining
+      action.disabled=!!issue
+      action.textContent='Fund · '+money(project.cost)
+      action.onclick=()=>{
+        if(!beginResearch(g,level))return
+        changed()
+        render()
+      }
+    }
+    el('projectStatus').textContent=remaining?remaining+' ticks left':!project?'Shift planner ready':
+      issue||project.ticks+' ticks · '+money(g.cash-project.cost)+' left. No refund.'
+    const signal=scan(g)
+    el('scanSummary').textContent=signal?'Largest move · '+firms[signal.firm].code+' '+
+      (signal.change>0?'+':'')+(signal.change*100).toFixed(2)+'%. Open Market wire at the trading desk to inspect.':''
+  }
   function shifts(g:Game){
     const q=shiftQuote(g),p=g.payroll
-    el('payroll').hidden=!q
+    el('teamTabs').hidden=!q
+    el('payroll').hidden=!q||studying
+    el('research').hidden=!q||!studying
+    button('researchTab').setAttribute('aria-pressed',String(studying))
+    button('shiftsTab').setAttribute('aria-pressed',String(!studying))
     if(!q)return
-    const active=p.remaining>0
-    el('shiftState').textContent=active?p.remaining+' ticks left · '+(p.renew?'Repeating':'One shift'):'Paid shift · 10 ticks'
+    if(studying){research(g);return}
+    const resting=p.renew&&!p.remaining,active=p.remaining>0||resting
+    el('shiftState').textContent=resting?'Automatic break':active?p.remaining+' ticks left · '+(p.renew?'Repeating':'One shift'):'Paid shift · 10 ticks'
     el('morale').textContent='Morale '+p.morale+'/100'
     ;(el('energy') as HTMLProgressElement).value=p.morale
     el('output').textContent=q.productivity+'% productivity · '+money(q.gross)+' sales − '+money(q.wage)+' wage = '+money(q.net)+' net'
-    el('shiftAdvice').textContent=active?
+    el('shiftAdvice').textContent=resting?'Resting until 100 morale. The next shift will cost '+money(q.wage)+'.':active?
       money(q.gross/10)+' per tick. '+(p.renew?'Next wage '+money(q.wage)+' unless funds or morale run low.':'Rest begins after this shift.'):
       q.issue||'Pay upfront. Each shift costs 10 morale. Rest restores '+(g.layout.some(i=>i.kind==='planter')?5:4)+' per tick (3s).'
     el('renewLabel').hidden=active
+    el('breakLabel').hidden=active||g.research.level<2||!repeat.checked
     button('startShift').hidden=active
     button('startShift').disabled=!!q.issue
     button('startShift').textContent='Start · '+money(q.wage)
     button('stopShift').hidden=!p.renew
+    button('stopShift').textContent=resting?'Cancel restart':'Stop after shift'
     el('payHistory').textContent=p.shifts?'Total sales '+money(p.earned)+' · Wages paid '+money(p.shifts*q.wage):''
   }
   button('startShift').onclick=()=>{
-    if(!startShift(state(),repeat.checked))return
-    repeat.checked=false
+    if(!startShift(state(),repeat.checked,breaks.checked))return
+    repeat.checked=breaks.checked=false
     changed()
     render()
   }
   button('stopShift').onclick=()=>{
     const p=state().payroll
     if(!p.renew)return
-    p.renew=false
+    stopRepeating(state())
     changed()
     render()
   }
@@ -117,7 +155,7 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
   }
   button('addDesk').onclick=()=>{panel.close();planDesk()}
   return {
-    open(){repeat.checked=false;render();panel.showModal();panel.scrollTop=0},
+    open(){studying=repeat.checked=breaks.checked=false;render();panel.showModal();panel.scrollTop=0},
     refresh(){if(panel.open)render()}
   }
 }

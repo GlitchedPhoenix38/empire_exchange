@@ -2,6 +2,16 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.6 · 2026-12-20 · Research and automation
+
+Added Team research, sequential project payments and timers, a market scanner with a direct link to the order screen, optional scheduled breaks and lesson ten. Inspecting never places an order. See a5ef955 for rules, migration and tests.
+
+56 Node tests, both builds and all nine browser scripts passed. Checked mid-project reload, final unlock, cancelling the next wage, the exact symbol and unchanged positions at 1100×675, 568×320 and 360×740. Fixed a test that compared the symbol plus percentage with the symbol alone. Reviewed three research layouts. Compact landscape scrolls for the full scanner summary. Existing browser checks used 0.5 scale software WebGL. Four V2.5 migration and rollback combinations passed with genuine old clients. No upload, private preview, hardware or cloud sign-off.
+
+Files · index.html, qa/payroll.mjs, qa/team.mjs, src/guide.ts, src/main.ts, src/style.css, src/team.ts, tests/guide.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, GAME_DESIGN.md, ECONOMY.md, ARCHITECTURE.md, TESTING.md, KNOWN_ISSUES.md. No removals or new audio.
+
+Next · V2.7 additional rooms and floors. Keep the original layout, single employee identity, purchases and assigned desk safe across room changes. Test both inputs and earlier saves.
+
 ## V2.6 partial · 2026-12-20 · Research and break scheduling
 
 Added two sequential timed projects, a percentage scanner and explicit break scheduling for repeat shifts. Market format 10 migrates format 9 payroll without changing a schedule. No new controls yet. Next wire Team, Market wire and the tutorial to research, then test purchase, cancellation, rest and reload on touch and laptop.

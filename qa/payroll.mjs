@@ -29,6 +29,7 @@ try{
       let time=Math.floor(performance.now()),seconds=0
       window.requestAnimationFrame=cb=>frame(()=>{
         if(seconds){time+=1000;seconds--}
+        else if(window.approach&&!document.querySelector('#terminal[open]'))time+=95
         cb(time)
       })
       window.advanceTicks=ticks=>{seconds=ticks*3}
@@ -39,7 +40,7 @@ try{
       const tick=(await saved()).tick+ticks
       await page.evaluate(n=>window.advanceTicks(n),ticks)
       await page.waitForFunction(({key,tick})=>JSON.parse(localStorage.getItem(key)).game.tick===tick,
-        {key,tick},{polling:50,timeout:15000}).catch(async error=>{
+        {key,tick},{polling:50,timeout:45000}).catch(async error=>{
           console.error({tick,actual:(await saved()).tick,errors})
           throw error
         })
@@ -86,6 +87,51 @@ try{
     await click('#done')
     await click('#assets')
     assert.match(await page.innerText('#breakdown'),/Wages paid to date.*36/s)
+    await click('#holdings .close')
+    await click('#guideOpen')
+    assert.match(await page.innerText('#example'),/Market scanner.*140/)
+    await click('#manual .close')
+    await team()
+    await click('#researchTab.highlight')
+    const cash=(await saved()).cash
+    await click('#fundResearch')
+    await until(2)
+    assert.equal((await saved()).cash,cash-14000+2400)
+    await page.reload()
+    await page.waitForSelector('#world[data-staff="working"]')
+    await team()
+    await click('#researchTab')
+    assert.match(await page.innerText('#projectStatus'),/4 ticks/)
+    await until(4)
+    assert.match(await page.innerText('#scanSummary'),/Largest move/)
+    await page.locator('#fundResearch').scrollIntoViewIfNeeded()
+    if(process.env.QA_CAPTURE)await page.screenshot({path:'/tmp/research-'+width+'.png',scale:'css'})
+    await click('#fundResearch')
+    await until(10)
+    assert.equal((await saved()).research.level,2)
+    await click('#shiftsTab')
+    await click('#renew')
+    await click('#breaks')
+    await click('#startShift')
+    await until(30)
+    assert.match(await page.innerText('#shiftState'),/Automatic break/)
+    const count=(await saved()).payroll.shifts
+    await click('#stopShift')
+    await until(8)
+    assert.equal((await saved()).payroll.shifts,count)
+    await click('#recruit .close')
+    await click('#done')
+    await click('#assets')
+    await click('#goDesk')
+    await page.evaluate(()=>{window.approach=true})
+    await click('#bulletin')
+    const code=(await page.innerText('#scanner')).split(' · ')[1].split(' ')[0]
+    const previous=await saved()
+    await click('#scanner')
+    const order=await page.innerText('#orderLabel')
+    assert.equal(order.toUpperCase(),'ORDER · '+code)
+    assert.deepEqual((await saved()).positions,previous.positions)
+    console.log('PASS scanner, both projects, automatic break and cancellation',width,height)
     assert.deepEqual(errors,[])
     console.log('PASS payroll migration, lesson, repeat, stop, rest and reload',width,height)
     await page.close()

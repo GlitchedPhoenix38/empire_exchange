@@ -54,3 +54,7 @@ Pending hires wait on the floor. After assignment, close Team to see them walk t
 ## V2.5 · Paid shifts
 
 The free employee report remains available after assignment. Team offers a separate paid sales shift, with the wage, productivity and net earnings shown before payment. A player can choose one shift or repeat until stopped. Rest restores morale. The ninth lesson appears after the opening goals and assignment. Starting an earlier shift also counts. Reading the lesson never starts payroll.
+
+## V2.6 · Tools for the first hire
+
+After the first paid shift starts, Team → Research offers two projects in sequence. Research advances with market time. The scanner compares the latest percentage move of all twelve stocks and links to a quote. It cannot buy or sell. The shift planner lets players explicitly schedule a break during repeating work. Lesson ten highlights research and uses the current project's cost, cash or remaining ticks.
