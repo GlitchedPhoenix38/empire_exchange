@@ -2,6 +2,7 @@ import {validEmployee,type Employee} from './staff.ts'
 import {newPayroll,validPayroll,payrollTick,forecast} from './payroll.ts'
 import {newResearch,validResearch,researchTick} from './research.ts'
 import {rooms,roomLayout,layouts,validRooms} from './rooms.ts'
+import {licenseIncome,licenseValue,newHQ,validHQ} from './headquarters.ts'
 import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
@@ -151,7 +152,8 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 11,
+    marketVersion: 12,
+    hq:newHQ(),
     room:0,
     extensions:[] as Placement[][],
     research:newResearch(),
@@ -192,21 +194,21 @@ export const furnishings = {
 } satisfies Record<Kind,{name:string,cost:number,detail:string}>
 
 export function income(g:Game){
-  return (g.upgraded?1200:0)+layouts(g).filter(layout=>layout.some(i=>i.kind==="server")).length*300
+  return (g.upgraded?1200:0)+licenseIncome(g)+layouts(g).filter(layout=>layout.some(i=>i.kind==="server")).length*300
 }
 // Only cash and shares can actually fund recovery or a monitor.
 export const liquidValue = (g: Game) =>
   g.cash +
   g.positions.reduce((n, p, i) => n + p.qty * quote(g, i), 0)
 export const worth = (g:Game) =>
-  liquidValue(g) + layouts(g).reduce((sum,layout,i)=>sum+rooms[i].cost+
+  liquidValue(g) + licenseValue(g) + layouts(g).reduce((sum,layout,i)=>sum+rooms[i].cost+
     layout.reduce((n,item)=>n+furnishings[item.kind].cost,0),0) +
   (g.upgraded ? equipment : 0);
 const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>11)throw new RangeError("Newer market")
+  if(s?.marketVersion>12)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -230,9 +232,10 @@ export function restore(raw: string | null): Game {
   if(s?.marketVersion===8)Object.assign(s,{marketVersion:9,payroll:newPayroll()})
   if(s?.marketVersion===9)Object.assign(s,{marketVersion:10,research:newResearch()})
   if(s?.marketVersion===10)Object.assign(s,{marketVersion:11,room:0,extensions:[]})
+  if(s?.marketVersion===11)Object.assign(s,{marketVersion:12,hq:newHQ()})
   if (
-    s?.version === 1 && s.marketVersion===11 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
-    validPayroll(s.payroll,s.employee,s.research?.breaks===true) && validResearch(s) && validRooms(s) && typeof s.guided==="boolean" &&
+    s?.version === 1 && s.marketVersion===12 && validPlan(s.layout) && validEmployee(s.employee,s.layout) &&
+    validPayroll(s.payroll,s.employee,s.research?.breaks===true) && validResearch(s) && validRooms(s) && validHQ(s) && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&

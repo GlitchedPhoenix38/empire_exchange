@@ -1,6 +1,14 @@
-# Empire Exchange · V2.7
+# Empire Exchange · V2.8 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.8 partial · 2026-12-20 · Headquarters rules
+
+Added ten tiers, individual room finishes, a single company-wide license rate and asset accounting. Format 12 gives format 11 offices the starter tier and keeps their rooms. No UI or 3D changes yet.
+
+62 Node tests and both builds passed, including sequential upgrades, retained value, no double payment, independent finishes and migration. Browser checks pending. Next add the Headquarters controls, confirmation, 3D decorations and lesson twelve. Keep the starter staffing scope clear. No new audio.
+
+Files · src/headquarters.ts, src/market.ts, tests/headquarters.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals.
 
 ## V2.7 · 2026-12-20 · Additional rooms and floors
 
