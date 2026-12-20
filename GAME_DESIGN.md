@@ -1,0 +1,30 @@
+# Design brief
+
+A single-player 3D browser tycoon. Walk to a computer, act on fictional news, invest profits in visible improvements, hire staff and compete for ownership of Aurelia City. Every important purchase should have a physical result. Show furniture arriving, staff walking to desks and trophy cases filling. Keep a clear path to the terminal.
+
+## Opening targets
+
+Spawn facing the desk. Teach one interaction, show the price and total before confirming, then explain the result. Aim for a first trade in the first minute, an upgrade within three minutes and a rival challenge during the opening session. Let experienced players skip hints.
+
+## Perspectives and city
+
+Use a following camera for exploration, an elevated cutaway for construction, a chase view for driving and a dedicated terminal for trading. Plan connected streets between the starter district, financial exchange, corporate plaza, technology park, industrial district, shopping area, dealership, luxury hills, waterfront, airport, marina and central park. Unlock destinations through play.
+
+## Campaign targets
+
+| Chapter | Conflict and payoff |
+|---|---|
+| Humble Beginnings | Make a profit, hire a colleague and reach $25k. |
+| First Million | Challenge Ethan Brooks, diversify and move offices. |
+| Corporate Warfare | Compete with Richard Sterling for a controlling stake. Reach $10m. |
+| The Market Collapse | Choose whether to rescue a rival, protect staff or buy distressed assets. |
+| Empire Rising | Negotiate with Olivia Bennett and Ryan Carter. Expand into property and industry toward $250m. |
+| Financial Dominance | Challenge Adrian Blackwood at $1bn. Reward market leadership, innovation or employee welfare with different endings. |
+
+Reputation tracks innovation, trust, employee welfare, aggression and prestige. Preserve consequences in Endless Empire. Keep campaign milestones separate from repeatable missions.
+
+## Teams and rewards
+
+Junior and senior traders execute strategies, analysts interpret news, receptionists find leads, technicians maintain equipment, managers automate portfolios, security reduces disruptions and assistants improve operations. Pay, skills, leadership and morale should influence hiring decisions. Simulate distant staff without drawing everyone.
+
+Grow from one rented room to a skyscraper. Link six clothing tiers, eight vehicles, garage slots and homes to earned wealth. Initially treat jets and yachts as owned travel options.
