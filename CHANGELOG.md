@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V0.2 · 2026-12-20 · Recoverable local saves
+
+Added a typed local save adapter with a revision envelope, legacy import, previous-good backup and explicit recovery. Older tabs pause on changes. Future saves and failed writes offer session-only play.
+
+Passed npm test (7) and npm run build. Chromium at 1050×640 and emulated touch 844×390 loaded an upgraded V0.1 office, detected another tab, restored a damaged primary by choice and left a future save unchanged.
+
+Files · `package.json`, `package-lock.json`, `index.html`, `tsconfig.json`, `src/main.ts`, `src/style.css`, `src/storage.ts`, `tests/storage.mjs`. No files removed.
+
 ## V0.1 · 2026-12-20 · First playable office
 
 - Added the TypeScript, Three.js and Vite project, dependency lock, Windows launcher and Three.js notice.

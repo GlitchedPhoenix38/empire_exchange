@@ -485,3 +485,6 @@ footer {
     width: 85%;
   }
 }
+
+#recovery{width:min(440px,94vw);line-height:1.5}
+#recovery button{margin:5px 0;width:100%}

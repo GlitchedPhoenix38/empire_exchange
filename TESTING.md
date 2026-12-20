@@ -12,3 +12,7 @@ Log actual tests per version in CHANGELOG.md. Separate automated checks, emulati
 ## V0.1 recorded smoke run
 
 On Node 24 run npm test and npm run build. Serve dist with npm run preview. In Chromium, start a clean profile per viewport. Reach Trade using W+A at 1200×700, dragging the stick up and left at 844×390, and Walk to desk at 667×375. Open Trade, buy one SOL, sell it, install the second monitor, reload and verify the $2,000 goal remains active. Pause and resume. These paths passed with no uncaught page errors in headless Chromium using software WebGL 2. Touch inputs were emulated. The terminal fit all three sizes without horizontal or vertical scrolling.
+
+## V0.2
+
+Passed npm test (7) and npm run build. Chromium at 1050×640 and emulated touch 844×390 loaded an upgraded V0.1 office, detected another tab, restored a damaged primary by choice and left a future save unchanged.

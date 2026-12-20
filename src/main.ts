@@ -1,3 +1,4 @@
+import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
   advance,
@@ -5,9 +6,7 @@ import {
   firms,
   install,
   quote,
-  restore,
   rewards,
-  start,
   targets,
   trade,
   worth,
@@ -24,28 +23,50 @@ const money = (n: number) =>
     currency: "USD",
     minimumFractionDigits: n % 100 ? 2 : 0,
   }).format(n / 100);
-const key = "empire-exchange:office";
-let game = start(),
-  writable = true;
-try {
-  game = restore(localStorage.getItem(key));
-} catch {
-  writable = false;
+function storage(){
+  try {return window.localStorage} catch {return null}
 }
-function save() {
-  if (writable)
-    try {
-      localStorage.setItem(key, JSON.stringify(game));
-    } catch {
-      writable = false;
+const slot=new SaveSlot(storage())
+const recovery=el("recovery") as HTMLDialogElement
+let game=slot.game
+function saveStatus(){
+  const status=slot.status
+  const message={
+    ready:"Opening progress…", saved:"✓ Saved on device",
+    session:"Session only", conflict:"Another tab changed this office. Reload to use its latest progress.",
+    future:"This office belongs to a newer game version. Open that version to continue saving.",
+    damaged:"The current save could not be read. Your original data stays untouched unless you choose recovery.",
+    unavailable:"Device storage failed. Check free space and browser settings. Reloading discards unsaved changes."
+  }[status]
+  el("saving").textContent=status==="saved"||status==="ready"?message:"Session only"
+  el("storage").textContent=status==="saved"?"Progress saves in this browser on this device.":message
+  if(status==="saved"||status==="session"||status==="ready")return
+  el("problem").textContent=message
+  const previous=slot.fallback
+  button('restore').hidden=!previous
+  if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
+  if(!recovery.open){terminal.close();menu.close();recovery.showModal()}
+}
+function save(recover=false){
+  const commit=()=>{
+    slot.write(recover)
+    if(recover&&slot.status==='saved'){
+      game=slot.game;hud();recovery.close()
     }
-  el("saving").textContent = writable
-    ? "✓ Saved on device"
-    : "Session only · Save unavailable";
-  el("storage").textContent = writable
-    ? "Progress saves in this browser on this device."
-    : "Storage is unavailable or incompatible. Existing data is preserved. This session will not save.";
+    saveStatus()
+  }
+  if(navigator.locks)void navigator.locks.request(key,commit).catch(()=>{
+    slot.status="unavailable";saveStatus()
+  })
+  else commit()
 }
+recovery.oncancel=e=>e.preventDefault()
+button('restore').onclick=()=>save(true)
+button('reload').onclick=()=>location.reload()
+button('session').onclick=()=>{slot.status="session";recovery.close();saveStatus()}
+addEventListener('storage',e=>{
+  if(e.key===key||e.key===null){slot.check();saveStatus()}
+})
 function hud() {
   el("cash").textContent = money(game.cash);
   el("worth").textContent = money(worth(game));
@@ -210,7 +231,7 @@ function launch() {
     (stick.firstElementChild as HTMLElement).style.transform = "";
   }
   function interact() {
-    if (terminal.open || menu.open) return;
+    if (terminal.open || menu.open || recovery.open) return;
     reset();
     if (near) {
       el("receipt").textContent = targets[game.step] ?? "Office established";
@@ -235,7 +256,7 @@ function launch() {
   button("pause").onclick = pause;
   button("interact").onclick = interact;
   addEventListener("keydown", (e) => {
-    if (terminal.open || menu.open || e.ctrlKey || e.metaKey || e.altKey)
+    if (terminal.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
     if (e.key === "Escape") {
       e.preventDefault();
@@ -300,7 +321,7 @@ function launch() {
   function draw(time: number) {
     const dt = Math.min(0.1, (time - last) / 1000);
     last = time;
-    if (!menu.open && !document.hidden) {
+    if (!menu.open && !recovery.open && !document.hidden) {
       elapsed += dt;
       if (elapsed >= 3) {
         elapsed -= 3;
