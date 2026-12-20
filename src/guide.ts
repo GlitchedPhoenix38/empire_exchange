@@ -1,0 +1,79 @@
+import {contract, equipment, firms, furnishings, income, quote, worth, type Game} from './market.ts'
+import {candidates, seatName, workstation} from './staff.ts'
+
+export const chapters=['Find the desk','Buy a share','Sell a share','Add a monitor','Place a workstation','Hire a colleague','Assign the desk','Grow net worth']
+
+// Use the actual office as the checkpoint. Reading ahead cannot pay rewards or finish tasks.
+export function chapter(g:Game,atDesk=false){
+  if(g.step===0)return atDesk?1:0
+  if(g.step<3)return g.step+1
+  if(!workstation(g.layout))return 4
+  if(!g.employee)return 5
+  if(!g.employee.assigned)return 6
+  return g.step===4?chapters.length:7
+}
+
+export function lessons(g:Game,selected:number,money:(n:number)=>string){
+  const unit=quote(g,selected),symbol=firms[selected].code,position=g.positions[selected]
+  const current=worth(g),earnings=income(g),gap=Math.max(0,200000-current)
+  const shortfall=contract(g)?.due
+  const seat=seatName(g.layout)
+  const person=candidates.find(c=>c.id===g.employee?.id)
+  const sale=g.activity.slice().reverse().find(e=>e.kind==='sell')
+  return [
+    {
+      action:'Choose Walk to desk. If you are already beside the monitor, choose Trade.',
+      why:'Tap the floor or use the left stick to walk. On a laptop, move with WASD or arrows. Drag the room to turn the camera. Selecting the monitor also opens trading.',
+      example:'Cash '+money(g.cash)+' is available to spend. Net worth '+money(current)+' also includes your shares and equipment.',
+      tip:'Lost behind furniture? Open Portfolio and choose Open trading desk for an automatic route.'
+    },
+    {
+      action:'Pick a company in Market watch, choose 1, check Total, then press Buy.',
+      why:'Read each candle from open to close. Green ends at or above the open. Red ends lower. The thin line marks the high and low. Select 3s, 9s or 18s to group moves.',
+      example:'One '+symbol+' costs '+money(unit)+'. '+(g.cash>=unit?
+        'That leaves '+money(g.cash-unit)+' before any first-buy reward.':'You need '+money(unit-g.cash)+' more. Choose a cheaper company or use recovery if offered.'),
+      tip:'Prices change every three active seconds. Open the headline to check sector pressure. Max spends as much as possible on a buy.'
+    },
+    {
+      action:'Select a company you own. Choose 1 to sell one share or Max to sell all its shares, then press Sell.',
+      why:'Basis is what you paid for shares you still hold. Open P/L changes with the quote. Selling records profit or loss against the cost of just the shares sold.',
+      example:position.qty?position.qty+' '+symbol+' × '+money(unit)+' = '+money(position.qty*unit)+'. Subtract basis '+money(position.basis)+' for '+money(position.qty*unit-position.basis)+' open P/L.':
+        sale?'Last sale · '+sale.qty+' '+firms[sale.firm].code+' for '+money(sale.qty*sale.unit)+'. Realized P/L '+money(sale.profit)+'.':
+        'Example · Buy two shares at $20 and sell one at $23. You realize $3 and keep one share with $20 basis.',
+      tip:'Check Trading activity for receipts. A mission reward adds cash separately. It is never included in trade profit.'
+    },
+    {
+      action:'After the first sale, choose Second monitor at the bottom of the trading desk.',
+      why:'The monitor costs '+money(equipment)+' and earns $12 every three active seconds. Pausing, hiding or closing the game stops income.',
+      example:g.upgraded?'Installed · Your office earns '+money(earnings)+' per tick, including any server.':
+        shortfall?'Recovery contract · Current fee '+money(shortfall)+'. Multiply the item count by the unit price. Wrong answers cost nothing.':
+        g.cash<equipment?'Sell enough holdings to raise '+money(equipment-g.cash)+' in cash.':'You can cover '+money(equipment)+' with '+money(g.cash)+' cash.',
+      tip:'If cash and holdings fall short after the sale, open Recovery contract at the desk. You may still need to sell remaining shares.'
+    },
+    {
+      action:'Close trading. Choose Office → Furnish → Workstation. Select a tile, then Place.',
+      why:'The desk spans two tiles. Rotate or press R to turn it. Leave the gold ring clear for the chair. Red means blocked or unaffordable. Cancel discards the preview.',
+      example:seat?'Your workstation starts at '+seat+'. Choose Move in Furnish to relocate it for free.':
+        'Price '+money(furnishings.workstation.cost)+' · '+(g.cash>=35000?'After placement '+money(g.cash-35000)+' cash.':'Earn or sell shares for '+money(35000-g.cash)+' more.'),
+      tip:'Use arrow keys or tap a different square. Paid items keep their value in Portfolio. A server adds $3 per tick.'
+    },
+    {
+      action:'In Office, open Team. Compare the three reports and choose who to hire.',
+      why:'The starter office has one seat. Hiring spends a one-time fee and lowers net worth. Select a candidate to review the cost before confirming. The choice is permanent in this suite.',
+      example:person?person.name+' joined for '+money(person.fee)+'.':candidates.map(c=>c.name+' '+money(c.fee)).join(' · '),
+      tip:'Install the second monitor first or keep $350 in reserve. If you are short, earn income or sell shares.'
+    },
+    {
+      action:'In Team, choose Assign desk to seat your hire at the workstation.',
+      why:'Assignment is free. The employee stays linked to the workstation if you move or rotate it. Open Team for their live report.',
+      example:person?person.name+' · '+person.service+' · '+(g.employee?.assigned?'Assigned to ':'Waiting for ')+seat+'.':'A trader counts rising companies, an analyst checks concentration and a technician forecasts income.',
+      tip:'A pending hire is saved. Reopen Team to finish assignment after reloading. The founder keeps the original trading desk.'
+    },
+    {
+      action:'Open Portfolio to track the $2,000 net worth goal. Keep cash available for your next trade.',
+      why:'Net worth adds cash, current share value and owned equipment. Every 40 moves, dividends pay cash and reduce the share quote by the same amount.',
+      example:g.step===4?'Opening goals complete. Net worth '+money(current)+'.':money(current)+' now · '+money(gap)+' to go. '+(earnings?'At unchanged share values and no spending, about '+Math.ceil(gap/earnings)*3+' active seconds.':'Install income equipment to earn while playing.'),
+      tip:'The goal is checked on a market tick after the monitor is installed. Review these lessons anytime from Pause.'
+    }
+  ]
+}

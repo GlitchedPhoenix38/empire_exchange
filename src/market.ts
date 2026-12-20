@@ -1,3 +1,4 @@
+import {validEmployee,type Employee} from './staff.ts'
 import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
@@ -147,7 +148,8 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 7,
+    marketVersion: 8,
+    employee: null as Employee|null,
     layout: [] as Placement[],
     guided: true,
     realized: 0,
@@ -196,7 +198,7 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>7)throw new RangeError("Newer market")
+  if(s?.marketVersion>8)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -216,8 +218,9 @@ export function restore(raw: string | null): Game {
       throw Error("Invalid legacy layout")
     s.marketVersion=7
   }
+  if(s?.marketVersion===7)Object.assign(s,{marketVersion:8,employee:null})
   if (
-    s?.version === 1 && s.marketVersion===7 && validPlan(s.layout) && typeof s.guided==="boolean" &&
+    s?.version === 1 && s.marketVersion===8 && validPlan(s.layout) && validEmployee(s.employee,s.layout) && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
@@ -366,4 +369,23 @@ export function placeItem(g:Game,item:Placement,player?:Point){
   g.cash-=quote.cost
   g.layout=quote.layout
   return true
+}
+
+// Reports are informational. Only confirmed purchases and trades change the balance.
+export function staffReport(g:Game,money:(cents:number)=>string){
+  if(!g.employee?.assigned)return ''
+  switch(g.employee.id){
+    case 'leo': {
+      const rising=g.positions.filter(p=>p.history.at(-1)!>p.history.at(-2)!).length
+      return rising+' of '+firms.length+' companies rose on the latest move.'
+    }
+    case 'sara': {
+      const values=g.positions.map((p,i)=>p.qty*quote(g,i))
+      const largest=Math.max(...values)
+      if(!largest)return 'No open holdings. Buy a share to track your largest position.'
+      return firms[values.indexOf(largest)].code+' accounts for '+(100*largest/values.reduce((a,b)=>a+b,0)).toFixed(1)+'% of your holdings ('+money(largest)+').'
+    }
+    case 'dev':
+      return money(income(g)*20)+' in the next active minute at current office income, excluding trades and dividends.'
+  }
 }

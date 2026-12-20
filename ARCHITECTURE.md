@@ -39,3 +39,7 @@ Market format 6 adds a layout array to existing offices. A placement stores an i
 ## V2.2 · Multiple office items
 
 Market format 7 keeps envelope 3 and migrates validated format 6 planters without a charge. Older clients treat format 7 as future data. For a code rollback use an isolated origin or a copy of a matching earlier save. Never downgrade a live save by editing the version. Each item kind identifies one owned object in the starter suite. A preview replaces only that kind in a temporary layout. Revalidate when confirming, then replace the layout and debit cash together. Check both footprint cells, the founder and spawn routes, and the workstation chair approach. Use chairApproach for later staff assignment.
+
+## V2.3 · Recruitment and teaching
+
+Market format 8 adds employee, either null or a candidate ID and an assigned boolean. Format 7 imports without staff. Preserve the guide choice. Hiring requires the workstation and assignment refers to that unique item, so moving it changes the seat location without a second fee. The tutorial derives its current chapter from the opening goals, desk context, layout and employee. Browsing pages never changes simulation state or pays a reward. Keep the existing save envelope, backup and newer-version protection.

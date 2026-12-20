@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.3 partial · 2026-12-20 · Staff rules and tutorial chapters
+
+Added a one-seat recruitment model, three information reports, explicit desk assignment, format 8 migration and eight state-based tutorial lessons. The new screens and seated character are still pending.
+
+43 Node tests and both production builds passed. Verified one-time fees, stale actions, report math, preserved guide choices, desk moves, migration and tutorial progress. Browser testing awaits the interface.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/guide.ts, src/market.ts, src/staff.ts, tests/furnishings.mjs, tests/guide.mjs, tests/staff.mjs. No files removed.
+
 ## V2.2 · 2026-12-20 · Furnish the starter suite
 
 Added the Furnish catalog, a live-screen staff workstation, income-producing server and decorative file cabinet alongside the free planter. A selected tile now anchors the preview. Use touch, mouse or arrow keys to position it. The inspector reserves the chair approach. Preview prices, cash, income and Portfolio reflect the purchase rules from bcbee58. Owned items move for free. Low graphics reuses a stationary plan between changes. The existing non-musical click is unchanged.

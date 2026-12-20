@@ -29,3 +29,7 @@ Until the monitor is installed, Aurelia Freight offers a free invoice check when
 ## V2.2 · Office purchases
 
 The starter suite holds one of each kind. A workstation costs $350 and provides one seat for future recruitment. A server costs $180 and earns $3 per active three-second market tick. A file cabinet costs $90. The planter is free. Repositioning is free and a purchase trades cash for an equal amount of book value. The server stacks with the second monitor. Only cash and marked shares count toward recovery. Until the second monitor is installed, paid furniture must leave at least $350 cash for it.
+
+## V2.3 · Starter team
+
+Recruiting costs a one-time fee. Leo costs $120, Sara $180 and Dev $150. The purchase reduces both cash and net worth and reserves $350 if the monitor is still missing. Assignment is free and activates an information report. No salary deductions, automatic trades or staff income apply in this version.

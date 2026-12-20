@@ -1,18 +1,18 @@
-# Empire Exchange · V2.2
+# Empire Exchange · V2.3 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
 
 ## Next task
 
-V2.3 · Recruitment and desk assignment. Read references 11 and 21. Use the single workstation and its reserved chair approach, preserve existing layouts, prevent duplicate assignments and verify save/reload on laptop and phone. Keep V2.4 staff paths and V2.5 payroll separate. Maintain effects-only audio and defer CrazyGames previews.
+Finish V2.3 by connecting Team and the tutorial to the office, rendering the assigned hire and testing both devices. Preserve non-musical effects and defer private previews.
 
-## V2.2 · 2026-12-20 · Furnish the starter suite
+## V2.3 partial · 2026-12-20 · Staff rules and tutorial chapters
 
-Added the Furnish catalog, a live-screen staff workstation, income-producing server and decorative file cabinet alongside the free planter. A selected tile now anchors the preview. Use touch, mouse or arrow keys to position it. The inspector reserves the chair approach. Preview prices, cash, income and Portfolio reflect the purchase rules from bcbee58. Owned items move for free. Low graphics reuses a stationary plan between changes. The existing non-musical click is unchanged.
+Added a one-seat recruitment model, three information reports, explicit desk assignment, format 8 migration and eight state-based tutorial lessons. The new screens and seated character are still pending.
 
-37 Node tests, standalone and CrazyGames builds, and all six browser scripts passed. Checked trading and recovery in both builds, nested handoff, official SDK local mode, platform mute, the 45 ms click and the saved sound switch. In Chromium the 1100×675 laptop and 667×375 touch workflows placed and restored all four items. Touch purchasing ran at 360×740. Checked controls down to 320×568 and 568×320. Full-resolution workstation purchases also passed at 1366×768 and 844×390. All 82 valid V2.1 planter layouts migrated and the V2.1 client protected newer saves. Software WebGL and emulated touch only. Vite still warns about a 536 kB chunk. No upload or private preview.
+43 Node tests and both production builds passed. Verified one-time fees, stale actions, report math, preserved guide choices, desk moves, migration and tutorial progress. Browser testing awaits the interface.
 
-Files · AI_HANDOFF.md, ASSET_LICENSES.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/audio.mjs, qa/office.mjs, src/main.ts, src/market.ts, src/office.ts, src/style.css, tests/platform.mjs. No files removed.
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/guide.ts, src/market.ts, src/staff.ts, tests/furnishings.mjs, tests/guide.mjs, tests/staff.mjs. No files removed.
 
 ## Outstanding checks
 

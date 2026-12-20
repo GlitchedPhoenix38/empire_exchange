@@ -146,3 +146,7 @@ Run node qa/office.mjs against the standalone production build. The desktop path
 Run node qa/audio.mjs after the local CrazyGames production build with port 4296 free. The script intercepts the SDK, checks one short non-looping buffer, verifies mute and confirms the touch setting persists. This checks playback behavior programmatically. It does not assess audible quality.
 
 The five-layout smoke test and trading checks used low graphics and device scales 0.4–0.45. Office and audio checks used 0.5. Additional standard graphics checks used scale 1. For rollback testing, load the V2.1 SaveSlot from 1907cef in an isolated folder. Enumerate the 192 anchor and orientation pairs, save each valid layout, migrate it with V2.2 and confirm the old slot reports future without changing either record.
+
+## V2.3 partial
+
+43 Node tests and both production builds passed. Verified one-time fees, stale actions, report math, preserved guide choices, desk moves, migration and tutorial progress. Browser testing awaits the interface.
