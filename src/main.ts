@@ -3,7 +3,7 @@ import {desk,route,type Point} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
-  candles,quantity,advance,
+  candles,quantity,advance,outlook,
   equipment,
   firms,
   install,
@@ -18,6 +18,7 @@ const el = (id: string) => document.getElementById(id)!;
 const button = (id: string) => el(id) as HTMLButtonElement;
 const terminal = el("terminal") as HTMLDialogElement,
   menu = el("menu") as HTMLDialogElement;
+const report=el("report") as HTMLDialogElement
 const holdings=el("holdings") as HTMLDialogElement
 const canvas = el("world") as HTMLCanvasElement;
 const money = (n: number) =>
@@ -54,7 +55,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){terminal.close();menu.close();holdings.close();recovery.showModal()}
+  if(!recovery.open){report.close();terminal.close();menu.close();holdings.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -108,7 +109,8 @@ function hud() {
   ;(el('xp') as HTMLProgressElement).value=game.step
   balance("cash",game.cash)
   balance("worth",worth(game))
-  el("wire").textContent = game.news;
+  const {shock,remaining,cycle}=outlook(game)
+  el("wire").textContent = shock ? shock.story+" · "+remaining+" moves left" : cycle.name+" · "+game.news
   el("chapter").textContent =
     game.step < 4
       ? "First steps  ·  " + (game.step + 1) + " / 4"
@@ -201,6 +203,46 @@ sizes.forEach(
       market();
     }),
 );
+const affected=rows.map((row,i)=>{
+  const b=document.createElement("button")
+  b.onclick=()=>{
+    report.close()
+    row.click()
+    row.scrollIntoView({block:"nearest"})
+  }
+  el("affected").append(b)
+  return b
+})
+button("bulletin").onclick=()=>{report.showModal();risk()}
+function risk(){
+  const {cycle,moves,shock,remaining}=outlook(game)
+  const direction=shock?.pressure??cycle.drift
+  const sign=direction<0?"▼ ":direction>0?"▲ ":"◆ "
+  const summary=shock ? shock.sector+" · "+remaining+" left" : cycle.name+" · "+moves+" left"
+  el("signal").textContent=sign+summary+"  ›"
+  button("bulletin").dataset.tone=direction<0?"loss":direction>0?"gain":"calm"
+  el("headline").textContent=shock?.story??game.news
+  if(!report.open)return
+  el("reportTitle").textContent=cycle.name+" · "+moves+" moves left"
+  el("story").textContent=shock ? shock.story+" · "+remaining+" moves left" : "No active supply shock"
+  const sector=shock?.sector??firms[selected].sector
+  const bar=el("window") as HTMLProgressElement
+  bar.hidden=!shock
+  bar.value=remaining
+  const broad=cycle.drift<0?"Selling pressure and wider price swings.":cycle.drift>0?"Buying pressure across the market.":"No broad market pressure."
+  el("analysis").textContent=broad+(shock?" "+sector+" prices face "+(direction<0?"downward":"upward")+" pressure.":"")+" Prices can move either way. One move every 3s."
+  el("companyNews").textContent=game.news
+  el("scope").textContent=sector+" · select a stock"
+  let exposure=0
+  affected.forEach((b,i)=>{
+    b.hidden=firms[i].sector!==sector
+    if(b.hidden)return
+    const qty=game.positions[i].qty
+    exposure+=qty*quote(game,i)
+    b.textContent=firms[i].code+" · "+qty+" held"
+  })
+  el("exposure").textContent=sector+" holdings · "+money(exposure)
+}
 function market() {
   const p = game.positions[selected],
     price = quote(game, selected);
@@ -227,7 +269,7 @@ function market() {
     (change < 0 ? "▼ " : "▲ ") +
     ((100 * Math.abs(change)) / p.history[0]).toFixed(2) +
     "%";
-  el("headline").textContent = game.news;
+  risk()
   el("owned").textContent =
     p.qty + " shares held  ·  P/L " + money(p.qty * price - p.basis);
   el("positionValue").textContent="Position "+money(p.qty*price)

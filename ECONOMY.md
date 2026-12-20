@@ -13,3 +13,7 @@ Target issuers include Nova Robotics, Solaris Energy, FreshCart, AeroLink, Titan
 - Company control requires a defined share supply and majority ownership. Model that before takeover missions. Validate progression in both quiet and crash scenarios.
 
 Values are proposals until implemented. Use the current game configuration for playtest numbers.
+
+## V1.4 · Market wire
+
+A quote updates every three active seconds. The market spends 20 updates in each of four phases. Steady has no broad drift, Expansion and Recovery add 0.4% per update, and Sell-off subtracts 0.8% with wider swings. Each phase announces one of eight supply events after move seven. It adds 0.9% or subtracts 1.1% for the next six updates in one sector. Company news, sector noise and individual volatility still apply. A report shows the current market value exposed to the event, without predicting a guaranteed gain or loss.

@@ -66,3 +66,9 @@ Passed 13 tests and production build. Checked extrema, shared boundaries and int
 ## V1.4 partial
 
 15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.
+
+Run `node qa/trading.mjs` after the production build with Node 24 and the same optional Playwright setup. This loads a known Technology shock in low graphics, advances a controlled animation clock, and exercises market wire selection, exposure, trades, monitor installation and responsive sizing. Use QA_CAPTURE=1 to capture the terminal in /tmp on Linux. QA_SCALE defaults to 1. Lower device scale for software rendering only.
+
+## V1.4
+
+15 tests and production build passed. Headless Chromium with low graphics and 0.45 device scale loaded a shock, selected Nova, checked exposure, sold and upgraded at 1100×675 and touch-emulated 667×375, with width checks after resizing to phone, tablet and iframe dimensions. Corrected a test that expected mixed case on an uppercase label. The full-size software renderer timed out, so this is layout and functional coverage only.

@@ -15,3 +15,7 @@ No secret keys or external financial feeds. Keep reference images outside public
 ## V1.1 save compatibility
 
 SaveSlot reads the original single game, envelope 2 and envelope 3. Writes use envelope 3. The inner game retains version 1. Market version 2 extends the original three issuers to twelve by appending positions. Never reorder them. Preserve the previous snapshot before writing. Test both upgraded and fresh saves.
+
+## V1.4 · Market format 3
+
+The market clock determines phase and shock duration. Store the selected event index so reload cannot draw another story. Keep the eight event definitions in their existing order. Old games resume on their saved tick with no shock until the next scheduled draw. Reject out-of-window events and unknown market versions.

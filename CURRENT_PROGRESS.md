@@ -1,16 +1,16 @@
 # Working checkpoint on develop
 
-## V1.4 partial · 2026-12-20 · Supply shock simulation
+## V1.4 · 2026-12-20 · Market wire and risk reports
 
-Added four market phases, eight sector stories and six-move event windows. Market format 3 imports previous positions with no active shock. Added the original continuation prompt and working checkpoint.
+Completed market cycles and supply events. The interactive report lists affected firms, live exposure and directional risk. Picking a symbol returns to its chart. Kept close controls visible while scrolling. Added browser coverage for saved events.
 
-15 Node tests and production build passed, including sector isolation, event migration, expiry and phase rotation. System Chromium launcher lacked its binary. Retrying browser checks with a separate headless Chromium and software WebGL 2.
+15 tests and production build passed. Headless Chromium with low graphics and 0.45 device scale loaded a shock, selected Nova, checked exposure, sold and upgraded at 1100×675 and touch-emulated 667×375, with width checks after resizing to phone, tablet and iframe dimensions. Corrected a test that expected mixed case on an uppercase label. The full-size software renderer timed out, so this is layout and functional coverage only.
 
-Files · AI_HANDOFF.md, CHANGELOG.md, CONTINUE_PROMPT.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, tests/market.mjs. No files removed.
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/style.css. No files removed.
 
 ## Resume here
 
-Last complete version is V1.3. Finish V1.4 by showing active risk, time remaining and affected holdings at the trading desk. Test desktop and touch layouts, reload during a shock and document the result.
+V1.5 · Keep exact cost basis through partial sales. Add persistent realized profit, a bounded transaction history and daily dividends, with a matching ex-dividend quote adjustment.
 
 ## Risks and outstanding checks
 

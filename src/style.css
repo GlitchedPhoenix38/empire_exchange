@@ -597,3 +597,15 @@ header .pause{min-width:44px}
 .period [aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:#194943}
 #positionValue{font-size:.86rem;color:#c2d2e6}
 @media(max-height:450px){.graph #chart{max-height:17dvh}}
+
+#bulletin{display:grid;gap:3px;width:100%;text-align:left;background:#1a304a;border-left:3px solid currentColor;padding:8px 10px;font-size:.85rem;color:var(--gold)}
+#bulletin[data-tone=loss]{color:#ffaca4;background:linear-gradient(110deg,#522538,#221f32)}
+#bulletin[data-tone=gain]{color:var(--mint);background:linear-gradient(110deg,#174441,#13283c)}
+#headline{font-weight:500}
+#report{width:min(94vw,470px);line-height:1.4}
+#report #exposure{color:var(--gold);font-weight:700}
+#report #window{width:100%;accent-color:var(--gold);margin-bottom:8px}
+#affected{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#affected button{padding:6px;font-size:.87rem}
+#terminal .title,#report .title,#holdings .title{position:sticky;top:0;background:#102239;z-index:2;box-shadow:0 -20px #102239}
+@media(max-height:450px){#bulletin{padding:4px 7px}.graph #chart{max-height:14dvh}}

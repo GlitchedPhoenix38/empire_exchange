@@ -79,7 +79,9 @@
             <button data-stride="6" aria-pressed="false">18s</button>
           </div>
           <canvas id="chart" width="680" height="240"></canvas
-          ><div class="bounds"><span id="low"></span><span id="high"></span></div><span id="headline"></span>
+          ><div class="bounds"><span id="low"></span><span id="high"></span></div><button id="bulletin" aria-haspopup="dialog">
+            <b id="signal"></b><span id="headline"></span>
+          </button>
         </section>
         <section class="orders">
           <small id="orderLabel"></small><div id="owned"></div><div id="positionValue"></div>
@@ -99,6 +101,15 @@
         <div id="receipt" role="status"></div>
         <button id="upgrade"></button>
       </footer>
+    </dialog>
+    <dialog id="report" aria-labelledby="reportTitle">
+      <div class="title"><div><small>Market wire</small><h1 id="reportTitle"></h1></div>
+        <button class="close" aria-label="Close market wire">×</button>
+      </div>
+      <section><b id="story"></b><p id="analysis"></p><progress id="window" max="6" aria-label="Supply shock moves left"></progress>
+        <div id="exposure"></div></section>
+      <p id="companyNews"></p>
+      <small id="scope"></small><div id="affected"></div>
     </dialog>
     <dialog id="recovery" aria-labelledby="saveTitle">
       <h1 id="saveTitle">Progress paused</h1>
