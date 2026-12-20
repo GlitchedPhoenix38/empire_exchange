@@ -1,3 +1,4 @@
+import {candidates,type Employee} from './staff'
 import { clear,visible,type Point,footprint,type Placement,chairApproach } from "./navigation";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
@@ -204,6 +205,38 @@ function character(scene: T.Scene) {
     head.rotation.x=-.105+.027*idle
   }
   return {hero,animate}
+}
+
+// Build the hired colleague once in local coordinates. The chair faces negative Z.
+function seatedEmployee(id:Employee['id']){
+  const {coat,hair,skin}=candidates.find(c=>c.id===id)!
+  const model=new T.Group()
+  const torso=group(model,0,.54,.25)
+  box(torso,coat,0,.28,0,.47,.58,.29,.09)
+  box(torso,cream,0,.38,-.146,.13,.28,.018)
+  cyl(torso,skin,0,.58,0,.09,.12)
+  const head=group(torso,0,.81,-.045)
+  box(head,skin,0,0,0,.49,.47,.45,.16)
+  oval(head,hair,0,.17,.035,.27,.17,.25)
+  oval(head,hair,0,.09,.15,.26,.2,.118)
+  if(id==='sara')oval(head,hair,0,.19,.22,.13,.15,.135)
+  if(id==='leo')oval(head,hair,.03,.23,-.125,.24,.12,.155).rotation.z=.25
+  if(id==='dev')box(head,hair,0,-.16,-.095,.39,.15,.26,.06)
+  for(const side of [-1,1]){
+    const x=side*.108
+    oval(head,skin,side*.238,0,0,.048,.07,.055)
+    oval(head,cream,x,.01,-.22,.05,.055,.012)
+    oval(head,ink,x,.01,-.23,.029,.039,.01)
+    if(id==='sara')mesh(head,new T.TorusGeometry(.077,.011,6,16),ink,x,.01,-.242)
+    box(torso,ink,x,-.01,-.148,.17,.14,.39,.05)
+    box(torso,ink,x,-.205,-.296,.17,.43,.15,.04)
+    box(torso,0x394356,x,-.433,-.33,.18,.13,.26,.035)
+    box(torso,coat,side*.265,.34,-.03,.138,.355,.17,.06).rotation.x=.28
+    box(torso,coat,side*.245,.24,-.135,.143,.136,.23,.04)
+    oval(torso,skin,side*.19,.325,-.241,.076,.056,.085)
+  }
+  batch(model)
+  return model
 }
 
 export function office(canvas: HTMLCanvasElement) {
@@ -548,7 +581,12 @@ export function office(canvas: HTMLCanvasElement) {
   outline.rotation.x=-Math.PI/2
   outline.visible=false
   plan.add(outline)
-  function furnish(layout:Placement[],preview?:Placement,valid=true){
+  let seated:Employee['id']|undefined
+  function furnish(layout:Placement[],preview?:Placement,valid=true,person:Employee|null=null){
+    if(person?.assigned&&seated!==person.id){
+      workstation.add(seatedEmployee(person.id))
+      seated=person.id
+    }
     planDirty=true
     for(const model of Object.values(furniture))model.visible=false
     outline.visible=!!preview

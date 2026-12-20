@@ -1,10 +1,12 @@
+import {chapter,chapters,lessons} from './guide'
+import {teamPanel} from './team'
 import {platform} from "./platform"
 import { preferences } from "./preferences";
 import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
-  furnishings,quotePlacement,placeItem,income,
+  furnishings,quotePlacement,placeItem,income,saleBasis,
   candles,quantity,advance,outlook,contract,settle,invoices,
   equipment,
   firms,
@@ -39,6 +41,8 @@ function balance(id:string,n:number){
 function storage(){
   try {return window.localStorage} catch {return null}
 }
+const recruit=el('recruit') as HTMLDialogElement
+const manual=el('manual') as HTMLDialogElement
 const catalog=el("catalog") as HTMLDialogElement
 const slot=new SaveSlot(platform.progress)
 const recovery=el("recovery") as HTMLDialogElement
@@ -61,7 +65,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){platform.play(false);catalog.close();job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
+  if(!recovery.open){platform.play(false);manual.close();recruit.close();catalog.close();job.close();report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -126,9 +130,16 @@ function portfolio(){
 }
 function hud() {
   if(holdings.open)portfolio()
-  el("intro").hidden=!game.guided||game.step>=3
-  button("resumeGuide").hidden=game.guided||game.step>=3
-  button("interact").classList.toggle("highlight",!el("intro").hidden)
+  const step=chapter(game)
+  const guiding=game.guided&&step<chapters.length
+  el("intro").hidden=!guiding
+  button("guideOpen").textContent=guiding?"Guide "+(step+1)+"/8 · "+chapters[step]:"Tutorial"
+  button("resumeGuide").hidden=step===chapters.length
+  button("resumeGuide").textContent=game.guided?"Hide guide":"Resume guide"
+  for(const [id,on] of Object.entries({interact:step<4,manage:step>=4&&step<=6,
+    assets:step===7,furnish:step===4,workstation:step===4,team:step===5||step===6,assign:step===6})){
+    button(id).classList.toggle("highlight",guiding&&on)
+  }
   el('income').textContent=income(game)?'+'+money(income(game)/3)+'/s':'$0/s'
   el('level').textContent=game.step===4?'Founder':'Lv. '+(1+game.step)
   ;(el('xp') as HTMLProgressElement).value=game.step
@@ -279,7 +290,7 @@ function teach(){
     action.hidden=true
     button("upgrade").classList.add("highlight")
     el("guideStep").textContent="Recovery"
-    el("lesson").textContent="Check an invoice for free to cover the shortfall."
+    el("lesson").textContent="Choose Recovery contract. Multiply quantity by unit price. A wrong answer costs nothing."
     return
   }
   const needsCash=game.step===2 && button("upgrade").disabled
@@ -288,15 +299,26 @@ function teach(){
     firms.findIndex((_,i)=>quote(game,i)<=game.cash)
   const target=sell?"sell":game.step===0?"buy":"upgrade"
   const ready=!button(target).disabled
-  el("guideStep").textContent="Desk guide · "+(game.step+1)+" / 3"
+  el("guideStep").textContent="Guide "+(chapter(game,true)+1)+"/8 · "+chapters[chapter(game,true)]
   action.hidden=ready || focus<0
   action.textContent=focus>=0?"Select 1 "+firms[focus].code:""
   action.onclick=()=>rows[focus]?.click()
   if(ready)button(target).classList.add("highlight")
-  el("lesson").textContent=target==="buy"?
-    (ready?"Check the total, then buy. Prices can fall.":"Choose a share you can afford."):
-    sell ? (needsCash?"Sell shares to free up $350.":ready?"Sell to lock in a gain or loss. Check P/L first.":"Select a share you hold to sell it."):
-    worth(game)<equipment?"Recover your shortfall to fund the monitor.":"Install a second screen for $12 every 3 seconds."
+  const n=orderSize(!sell),unit=quote(game,selected),total=n*unit
+  const order=n+" "+firms[selected].code+" × "+money(unit)+" = "+money(total)
+  if(target==="upgrade"){
+    el("lesson").textContent="Choose Second monitor for $350. Earn $12 every 3s. The goal adds $200."
+  }else if(!ready){
+    el("lesson").textContent=amount===null?"Enter a whole number above zero. Select 1 resets the order.":
+      sell?"Choose a stock you own. Sell at most "+game.positions[selected].qty+" of this one.":
+      "This order exceeds your cash. Select one affordable share."
+  }else if(sell){
+    const p=game.positions[selected]
+    el("lesson").textContent=order+". "+(needsCash?"Sell to raise "+money(equipment-game.cash)+" for the monitor.":
+      "Sell to realize "+money(total-saleBasis(p,n))+" P/L at this quote.")
+  }else{
+    el("lesson").textContent=order+". Buy leaves "+money(game.cash-total)+" before the $100 reward. Prices can fall."
+  }
 }
 function market() {
   const p = game.positions[selected],
@@ -436,14 +458,16 @@ function launch() {
     const valid=!!quote&&!("error" in quote)
     for(const id of ["turn","cancelPlan","place"])button(id).hidden=!item
     button("place").disabled=!valid
-    button("done").hidden=button("furnish").hidden=!!item
+    button("team").hidden=button("done").hidden=button("furnish").hidden=!!item
     view.inspect(null,false)
-    view.furnish(game.layout,item,valid)
+    view.furnish(game.layout,item,valid,game.employee)
     el("cell").textContent=item?furnishings[item.kind].name+" · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
     const info=el("cellInfo")
     info.classList.toggle("down",!!item&&!valid)
     if(!quote){
-      info.textContent="Select a tile or choose Furnish"
+      const step=chapter(game)
+      info.textContent=game.guided&&step===4?"Furnish → Workstation":
+        game.guided&&(step===5||step===6)?"Team → "+chapters[step]:"Select a tile or choose Furnish"
       return
     }
     info.textContent="error" in quote?quote.error:quote.owned?"Move · Free":quote.cost?
@@ -486,7 +510,7 @@ function launch() {
     const name=furnishings[preview.kind].name
     shown=game.layout
     renderPlan()
-    el("cellInfo").textContent=name+" placed"
+    el("cellInfo").textContent=name+" placed"+(game.guided&&chapter(game)===5?" · Open Team":"")
     button("furnish").focus()
     hud()
     save()
@@ -501,6 +525,12 @@ function launch() {
     view.manage(on)
     if(on)button("done").focus()
   }
+  const team=teamPanel(()=>game,money,()=>{
+    renderPlan()
+    hud()
+    save()
+  },()=>button("workstation").click())
+  button("team").onclick=()=>team.open()
   button("manage").onclick=()=>manage(true)
   button("done").onclick=()=>manage(false)
   let sprint=false
@@ -545,7 +575,33 @@ function launch() {
     if(menu.open)menu.close()
   }
   button("skipDesk").onclick=button("skipOffice").onclick=()=>guide(false)
-  button("resumeGuide").onclick=()=>guide(true)
+  button("resumeGuide").onclick=()=>guide(!game.guided)
+  let page=0
+  function showLesson(index:number){
+    page=Math.max(0,Math.min(chapters.length-1,index))
+    const content=lessons(game,selected,money)[page]
+    el("pageCount").textContent="Tutorial · "+(page+1)+" / "+chapters.length+" · Market paused"
+    el("lessonTitle").textContent=chapters[page]
+    ;(el("lessonProgress") as HTMLProgressElement).value=page+1
+    el("instruction").textContent=content.action
+    el("reason").textContent=content.why
+    el("example").textContent=content.example
+    el("helpTip").textContent=content.tip
+    button("previous").disabled=page===0
+    button("nextLesson").textContent=page===chapters.length-1?"Done":"Next"
+    manual.scrollTop=0
+  }
+  function openGuide(){
+    reset()
+    platform.play(false)
+    showLesson(chapter(game,terminal.open))
+    manual.showModal()
+  }
+  button("guideOpen").onclick=button("deskHelp").onclick=button("reviewGuide").onclick=openGuide
+  button("previous").onclick=()=>showLesson(page-1)
+  button("currentLesson").onclick=()=>showLesson(chapter(game,terminal.open))
+  button("nextLesson").onclick=()=>page===chapters.length-1?manual.close():showLesson(page+1)
+  manual.onclose=()=>{if(!menu.open&&!recovery.open)platform.play(true)}
   button('assets').onclick=()=>{
     reset();portfolio();holdings.showModal()
   }
@@ -576,8 +632,13 @@ function launch() {
     if(game.guided && game.step<3)pendingOpen=auto
   }
   addEventListener("keydown", (e) => {
-    if (catalog.open || terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
+    if (manual.open || recruit.open || catalog.open || terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
+    if(e.code==="KeyT"&&!e.repeat&&!preview){
+      if(!managing)manage(true)
+      team.open()
+      return
+    }
     if(e.code==="KeyB"&&!e.repeat){manage(!managing);return}
     if(managing){
       if(e.key==="Escape"){
@@ -699,7 +760,7 @@ function launch() {
     const activeSeconds=Math.max(0,Math.min(1,(time-last)/1000))
     const dt = Math.min(0.1,activeSeconds);
     last = time;
-    if (!menu.open && !recovery.open && !document.hidden) {
+    if (!manual.open && !menu.open && !recovery.open && !document.hidden) {
       elapsed += activeSeconds;
       if (elapsed >= 3) {
         elapsed -= 3;
@@ -714,6 +775,7 @@ function launch() {
         save();
         hud();
         if(preview)renderPlan(preview)
+        team.refresh()
         if (terminal.open) {
           market();
           if (bonus)

@@ -50,6 +50,7 @@
       <div class="card" id="suite"><small>Office plan</small><b>Starter suite · 8 × 6 m</b></div>
       <div class="card" id="planBar">
         <div aria-live="polite"><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
+        <button id="team" aria-haspopup="dialog" aria-keyshortcuts="T">Team</button>
         <button id="furnish" aria-haspopup="dialog">Furnish</button>
         <button id="turn" hidden aria-keyshortcuts="R">Rotate</button>
         <button id="cancelPlan" hidden>Cancel</button>
@@ -57,6 +58,41 @@
         <button id="done" class="green">Done</button>
       </div>
     </div>
+    <dialog id="recruit" aria-labelledby="teamTitle">
+      <div class="title">
+        <div><small id="seatStatus"></small><h1 id="teamTitle">Recruitment</h1></div>
+        <button class="close" aria-label="Close team">×</button>
+      </div>
+      <div id="roster" aria-label="Candidates"></div>
+      <div id="profile">
+        <div id="portrait"></div>
+        <div><small id="staffRole"></small><h2 id="staffName"></h2>
+          <b id="specialty"></b><p id="reportText"></p>
+        </div>
+      </div>
+      <div id="offer">
+        <span id="hireInfo" role="status"></span>
+        <button id="addDesk">Plan workstation</button>
+        <button id="hire" class="green"></button>
+        <button id="assign" class="green"></button>
+      </div>
+    </dialog>
+    <dialog id="manual" aria-labelledby="lessonTitle">
+      <div class="title">
+        <div><small id="pageCount"></small><h1 id="lessonTitle"></h1></div>
+        <button class="close" aria-label="Close tutorial">×</button>
+      </div>
+      <progress id="lessonProgress" max="8" aria-label="Lesson number"></progress>
+      <div id="lessonBody">
+        <p id="instruction"></p><p id="reason"></p>
+        <div id="example"></div><p id="helpTip"></p>
+      </div>
+      <div id="lessonControls">
+        <button id="previous">Back</button>
+        <button id="currentLesson">My step</button>
+        <button id="nextLesson" class="green">Next</button>
+      </div>
+    </dialog>
     <dialog id="catalog" aria-labelledby="catalogTitle">
       <div class="title">
         <div><small>Starter suite · One of each</small><h1 id="catalogTitle">Furnish office</h1></div>
@@ -87,6 +123,7 @@
       <div id="tip"></div>
     </div>
     <div id="intro" hidden>
+      <button id="guideOpen" aria-haspopup="dialog"></button>
       <button id="skipOffice">Skip guide</button>
     </div>
     <div class="news card">
@@ -104,7 +141,7 @@
       </div>
       <div class="coach" id="coach" hidden>
         <div><small id="guideStep"></small><span id="lesson"></span></div>
-        <button id="hintAction"></button><button id="skipDesk">Skip guide</button>
+        <button id="hintAction"></button><button id="deskHelp">Explain</button><button id="skipDesk">Skip guide</button>
       </div>
       <div class="layout">
         <section class="watch"><small>Market watch</small><div id="list"></div></section>
@@ -181,6 +218,7 @@
         Buy a share, sell when ready and install a second screen for a steady
         income. All companies and money are fictional.
       </p>
+      <button id="reviewGuide">Tutorial</button>
       <button id="resumeGuide">Resume guide</button>
       <p id="storage"></p>
       <button class="green close">Resume</button>

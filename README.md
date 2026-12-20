@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.2 · Furnish the starter suite** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.3 · Recruit your first colleague** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 
@@ -32,7 +32,9 @@ Select the news under the candles to see the current market phase, sector exposu
 
 Choose Trading activity from the terminal or Portfolio to see the last 40 trades and dividends. Realized gains and dividend totals begin with V1.5. Daily dividends reduce the share price by the same amount.
 
-Follow the gold outline to make a first trade, or choose Skip guide. Resume guide is in Pause until you install the monitor.
+Follow the gold outline or choose Guide to see your next step. The eight lessons cover finding the desk, buying, selling, installing the monitor, furnishing the suite, hiring, assigning a desk and reaching $2,000. Choose Explain during the trading guide for examples using your current position. The tutorial pauses the market while you read. Back and Next only browse. My step returns to the current task.
+
+Skip guide turns off hints. Open Pause to resume them or choose Tutorial to review any lesson, even after completing the goals.
 
 If you run out of trading capital, open Recovery contract at the desk. Match an invoice total for free to cover the current shortfall. You can retry without a penalty.
 
@@ -40,7 +42,19 @@ The standard build saves in this browser. For portal testing, npm run build:craz
 
 Choose Office or press B to inspect the floor grid. Choose Furnish and pick an item. Tap or click a tile, or use the arrow keys to move the preview. Use Rotate or R to turn it. Keep the gold ring in front of the workstation chair clear. A red preview means the placement is unavailable. Place confirms the displayed price and saves the layout. Cancel or Escape discards the preview. Choose Done or press Escape again to return. Market time continues while planning.
 
-The suite holds one workstation ($350), server ($180), file cabinet ($90) and free planter. The server adds $3 every three active seconds. The workstation has a live display and one seat for future recruitment. Paid items appear in Portfolio. The office reserves $350 cash for the second monitor until you install it. Choose an owned item under Furnish to move it for free.
+The suite holds one workstation ($350), server ($180), file cabinet ($90) and free planter. The server adds $3 every three active seconds. The workstation has a live display and one staff seat. Paid items appear in Portfolio. The office reserves $350 cash for the second monitor until you install it. Choose an owned item under Furnish to move it for free.
+
+### Hire and assign
+
+Choose Office → Team or press T. If the room has no workstation, choose Plan workstation, position it and confirm Place. Reopen Team, select a candidate and review the fee. The starter suite allows one permanent hire. Use Assign desk to activate the report, either immediately or after a reload. Moving the workstation keeps its assigned employee.
+
+| Candidate | One-time fee | Report in Team |
+|---|---:|---|
+| Leo Thorne | $120 | How many companies rose on the last move |
+| Sara Kim | $180 | Largest holding and its share of current investments |
+| Dev Patel | $150 | Next active minute of office income at the current rate |
+
+Hiring reduces cash and net worth. There is no payroll or automatic trading yet.
 
 ## Play locally
 

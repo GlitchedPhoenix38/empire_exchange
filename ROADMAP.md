@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V2.3 partial. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
+Current checkpoint V2.3. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 
@@ -37,7 +37,7 @@ Exit when the first trade, loss recovery and save/resume pass in private preview
 - 2.0 Elevated management view · implemented and browser tested
 - 2.1 Grid placement, rotate and cancel · verified in Chromium on desktop and emulated touch
 - 2.2 Workstations, equipment and furnishings · starter catalog, purchases, server income and relocations implemented
-- 2.3 Recruitment and desk assignment
+- 2.3 Recruitment and desk assignment · three candidates, one staffed seat, live reports and an eight-lesson tutorial
 - 2.4 Staff paths, activities and reactions
 - 2.5 Wages, productivity and morale
 - 2.6 Automation and research

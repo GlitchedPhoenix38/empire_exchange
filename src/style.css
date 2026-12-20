@@ -701,3 +701,47 @@ header .pause{min-width:44px}
   #planBar>div{flex:1 1 auto}
   #planBar button{flex:0 0 auto;padding-inline:6px}
 }
+
+#recruit,#manual{width:min(94vw,550px);line-height:1.4}
+#recruit .title,#manual .title{position:sticky;top:0;background:#102239;z-index:3;box-shadow:0 -21px #102239}
+#roster:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#roster button{display:grid;justify-items:center;gap:1px;padding:6px;background:linear-gradient(#28445f,#152940)}
+#roster svg{width:min(70px,14vw)}
+#roster span,#team,#example{color:var(--gold)}
+#roster [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:linear-gradient(#51492e,#1b2a40)}
+#profile,#offer,#lessonControls{display:flex;align-items:center;gap:12px}
+#profile{padding:14px 0}
+#profile h2,#profile p{margin:0}
+#profile h2{font-size:1.25rem}
+#profile b{color:var(--mint)}
+#profile p,#hireInfo,#helpTip{font-size:.93rem;color:#d3e2f2}
+#portrait{width:20%;flex:none}
+#portrait svg{display:block;width:100%}
+#offer{border-top:1px solid var(--line);padding:12px 0 4px;justify-content:space-between}
+#offer button{flex:none}
+#intro:not([hidden]){display:flex;align-items:center;gap:6px;white-space:nowrap}
+#intro #guideOpen{color:var(--gold);border-color:#bfa677}
+#lessonProgress{width:100%;height:7px;display:block;accent-color:var(--mint)}
+#instruction{font-weight:700;color:var(--mint);font-size:1.08rem}
+#example{background:#192f48;border-left:3px solid;border-radius:4px;padding:10px 12px;font-variant-numeric:tabular-nums}
+#lessonControls{justify-content:space-between;gap:5px;padding-bottom:4px}
+#lessonControls button{padding-inline:11px}
+@media(max-width:530px){
+  #intro:not([hidden]){bottom:calc(132px + env(safe-area-inset-bottom))}
+  #offer{flex-direction:column;align-items:stretch;gap:7px}
+  #planBar button{padding-inline:5px}
+}
+@media(max-height:450px) and (min-width:531px){
+  #roster button{grid-template-columns:auto 1fr;align-items:center;padding:3px}
+  #roster svg{grid-row:1/3;width:44px}
+  #profile{padding:6px 0}
+  #portrait{width:14%}
+  #offer{padding-top:6px}
+  #manual p{margin:7px 0}
+  #example{padding:6px 9px}
+}
+.planning #intro:not([hidden]){display:none}
+@media(max-width:370px){
+  #intro button{padding-inline:6px;font-size:.8rem}
+  #planBar{padding-inline:6px}
+}

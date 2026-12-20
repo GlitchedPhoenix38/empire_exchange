@@ -252,13 +252,17 @@ function reward(g: Game) {
   g.cash += amount;
   return amount;
 }
+// Share the exact integer allocation between the Sell preview and the executed order.
+export function saleBasis(p:Game["positions"][number],qty:number){
+  return Number((BigInt(p.basis)*BigInt(qty)+BigInt(p.qty)/2n)/BigInt(p.qty))
+}
 export function trade(g: Game, i: number, qty: number, buy: boolean) {
   const p = g.positions[i];
   if (!p || !natural(qty) || !qty) return null;
   const cost = quote(g, i) * qty;
   if (!natural(cost) || (buy ? cost > g.cash : qty > p.qty)) return null;
   // Integer half-up allocation even when the intermediate product exceeds 2^53.
-  const basis = buy ? cost : Number((BigInt(p.basis)*BigInt(qty)+BigInt(p.qty)/2n)/BigInt(p.qty))
+  const basis = buy ? cost : saleBasis(p,qty)
   const profit=buy?0:cost-basis
   if (!Number.isSafeInteger(g.realized+profit) || (buy && !natural(p.basis+cost))) return null
   p.basis += buy ? basis : -basis;

@@ -150,3 +150,11 @@ The five-layout smoke test and trading checks used low graphics and device scale
 ## V2.3 partial
 
 43 Node tests and both production builds passed. Verified one-time fees, stale actions, report math, preserved guide choices, desk moves, migration and tutorial progress. Browser testing awaits the interface.
+
+## Team and tutorial procedure
+
+Run node qa/team.mjs after the standalone build with port 4298 free. Set CHROME_PATH for a local Chromium binary, QA_SCALE for device scale and QA_CAPTURE=1 for optional screenshots. It starts each profile from an empty office. Check lesson navigation, a paused market, recovery from an invalid share count, the first buy, sale and upgrade. Open Team before a workstation exists. Plan the desk, select Sara, hire her, reload before assigning and then move or rotate the assigned desk. Reload again, check the report and seat location, then reach trading. In Pause, review all eight lessons after skipping hints. Confirm reading does not pay rewards.
+
+## V2.3
+
+44 Node tests, both production builds and all seven browser scripts passed. Chromium followed the guide from the desk through a pending hire, assignment, moving the workstation, two reloads and trading using mouse, keyboard and emulated touch. Tested portrait 360×740 and laptop 1100×675, plus recruitment resizing to 320×568, 568×320, 667×375 and 800×450. Reviewed all eight chapters and hired Dev at 844×390 and 1366×768 using standard graphics and device scale 1. Genuine V2.2 saves retained all four items, holdings and both guide preferences. A simulated device handoff resumed a pending hire and rejected the stale write. Older code refused to overwrite format 8. The 549 kB chunk warning remains. No hardware, cloud or private preview sign-off.

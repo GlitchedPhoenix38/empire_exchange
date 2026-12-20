@@ -40,3 +40,9 @@ Office or B lifts the camera over an eight-by-six floor. Columns run A–H from 
 ## V2.2 · Starter furnishings
 
 Furnish opens a touch and keyboard accessible catalog. An inspected tile becomes the starting point for the preview. Without a selection, an owned item starts at its saved position and a new item starts at a suggested tile. Rotate or R turns the footprint. Arrow keys move one tile. The highlighted gold ring in front of the workstation chair reserves space for staff access. A blocked move, Cancel or leaving planning discards the preview. The catalog shows the price or Move for each owned item. The workstation mirrors the selected stock. The founder still trades at the original desk. Recruitment follows in V2.3.
+
+## V2.3 · First colleague and expanded tutorial
+
+The founder can open Team from Office or with T. Choosing a portrait previews the role, report and remaining cash. A separate Hire button commits a permanent choice for the only staff seat. The player can leave and return before assigning the seat. Assignment activates a read-only report and seats the employee at the live workstation. Moving the workstation moves the employee. No automatic trades, staff paths or payroll yet.
+
+The gold guide follows the player's actions, including steps completed out of order. First-time players can learn the controls, read a candle, prepare a real order, see the expected sale result, recover funds, install equipment and staff a desk. Explain and Tutorial open a paused lesson with a worked example, next action and troubleshooting advice. Skip and resume preserve objectives. Review is always available in Pause.

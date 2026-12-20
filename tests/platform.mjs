@@ -1,3 +1,4 @@
+import {hire,assign} from '../src/staff.ts'
 import test from "node:test"
 import assert from "node:assert/strict"
 import {Platform} from "../src/platform.ts"
@@ -101,4 +102,27 @@ test("a furnished suite survives a simulated portal handoff and stale clients ca
   assert.equal(reloaded.game.cash,47000)
   assert.deepEqual(reloaded.game.layout,[workstation,server])
   assert.equal(income(reloaded.game),300)
+})
+
+test("resume a pending hire on another simulated device without paying twice",async()=>{
+  const {sdk}=mock()
+  async function client(){
+    const platform=new Platform()
+    await platform.connect(async()=>sdk,()=>{})
+    return new SaveSlot(platform.progress)
+  }
+  const laptop=await client()
+  assert.ok(placeItem(laptop.game,{kind:'workstation',x:-1.5,z:1.5,turn:0}))
+  assert.ok(hire(laptop.game,'dev'))
+  laptop.write()
+  const phone=await client()
+  assert.deepEqual(phone.game.employee,{id:'dev',assigned:false})
+  assert.equal(hire(phone.game,'sara'),false)
+  assert.ok(assign(phone.game,'dev','C5'))
+  phone.write()
+  laptop.write()
+  assert.equal(laptop.status,'conflict')
+  const resumed=await client()
+  assert.deepEqual(resumed.game.employee,{id:'dev',assigned:true})
+  assert.equal(resumed.game.cash,50000)
 })

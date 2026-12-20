@@ -21,3 +21,7 @@ The V2.0 floor markings and V2.1 planter are original Three.js geometry built in
 ## V2.2 · Starter suite
 
 The workstation, server and cabinet are original Three.js geometry in src/office.ts. The screen reuses the in-game stock chart. The catalog icons are original inline SVG paths in index.html. No external models, textures, fonts or sounds were added.
+
+## V2.3 · Team
+
+The three portrait designs in src/team.ts are original inline vector artwork. The seated employee uses original batched Three.js geometry in src/office.ts and shares the candidate palette. No reference image, additional third-party asset, music or voice is bundled.
