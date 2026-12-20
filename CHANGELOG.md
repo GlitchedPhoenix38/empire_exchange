@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.0 partial · 2026-12-20 · 3D office plan and tile picking
+
+Added an overhead planning camera, Office control, 48 selectable tiles and a live floor inspector. The market continues while the player is stationary. Reframed the camera after spotting a toolbar overlap.
+
+28 tests and standalone production build passed. Initial Chromium runs at 1100×675 and touch-emulated 667×375 entered the plan, selected a cell, exited and reached trading. The front row touched the bottom controls. Adjusted camera pitch and zoom to reserve space. Repeat visual check running.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, GAME_DESIGN.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, index.html, qa/office.mjs, src/main.ts, src/navigation.ts, src/office.ts, src/style.css, tests/navigation.mjs. No files removed.
+
 ## V1.9 partial · 2026-12-20 · Local trading and device handoff QA
 
 Added an embedded two-profile regression for a loss, legacy save migration and recovery. Fixed unchanged saves rotating out the previous distinct backup. Protected newer or independently replaced backups. Owner requested GitHub and local testing only. The private preview exit is still open.

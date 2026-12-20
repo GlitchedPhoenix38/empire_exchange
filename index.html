@@ -42,7 +42,17 @@
     </div>
     <aside id="tools">
       <button id="assets" class="card" aria-keyshortcuts="P"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V4h8v3M2 12q10 5 20 0M12 13v4"/></svg>Portfolio <kbd>P</kbd></button>
+      <button id="manage" class="card" aria-keyshortcuts="B" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h8v10H3zM15 3h6v6h-6zM3 17h8v4H3zM15 13h6v8h-6z"/></svg>Office <kbd>B</kbd>
+      </button>
     </aside>
+    <div id="plan" hidden>
+      <div class="card" id="suite"><small>Office plan</small><b>Starter suite · 8 × 6 m</b></div>
+      <div class="card" id="planBar">
+        <div><small id="cell">Inspect floor</small><span id="cellInfo">Select a tile to check the space</span></div>
+        <button id="done" class="green">Done</button>
+      </div>
+    </div>
     <dialog id="holdings" aria-labelledby="portfolioTitle">
       <div class="title"><div><small>Aurelia Exchange</small><h1 id="portfolioTitle">Portfolio</h1></div><button class="close" aria-label="Close portfolio">×</button></div>
       <div id="breakdown"></div>

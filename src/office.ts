@@ -1,4 +1,4 @@
-import { clear,visible } from "./navigation";
+import { clear,visible,type Point } from "./navigation";
 import * as T from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -467,6 +467,27 @@ export function office(canvas: HTMLCanvasElement) {
     ).scale.x = 0.08;
   batch(room);
   const { hero, animate } = character(scene);
+  const plan=group(scene)
+  const lines:number[]=[]
+  for(let x=-4;x<=4;x++)lines.push(x,.067,-3,x,.067,3)
+  for(let z=-3;z<=3;z++)lines.push(-4,.067,z,4,.067,z)
+  const grid=new T.BufferGeometry()
+  grid.setAttribute("position",new T.Float32BufferAttribute(lines,3))
+  plan.add(new T.LineSegments(grid,new T.LineBasicMaterial({color:0xffffdc,opacity:.56,transparent:true})))
+  const tile=new T.Mesh(new T.PlaneGeometry(.94,.94),
+    new T.MeshBasicMaterial({color:0x52efab,opacity:.7,transparent:true,depthWrite:false}))
+  tile.rotation.x=-Math.PI/2
+  plan.add(tile)
+  plan.visible=false
+  function manage(enabled:boolean){
+    plan.visible=enabled
+    tile.visible=false
+  }
+  function inspect(point:Point|null,free:boolean){
+    tile.visible=!!point
+    if(point)tile.position.set(point.x,.076,point.z)
+    tile.material.color.setHex(free?0x43ffc1:0xff645e)
+  }
   const target = new T.Vector3(0, 1.84, 0);
   let low=false
   function quality(lite:boolean){
@@ -500,18 +521,26 @@ export function office(canvas: HTMLCanvasElement) {
   const pos = hero.position;
   let follow=false, yaw=Math.atan(.5),zoom=1
   const aim=target.clone()
+  const overhead=new T.Vector3(0,1.68,0)
+  const planCamera=new T.Vector3(3.1,14,10)
+  let lift=0
   function cameraStep(dt:number){
     const center=follow?new T.Vector3(pos.x,1.15,pos.z):target
-    aim.lerp(center,1-Math.exp(-7*dt))
-    camera.zoom=T.MathUtils.damp(camera.zoom,follow?1.72:zoom,8,dt)
-    camera.position.set(Math.sin(yaw)*15.65,follow?7.1:10.25,Math.cos(yaw)*15.65).add(aim)
+    lift=T.MathUtils.damp(lift,plan.visible?1:0,8,dt)
+    aim.lerp(plan.visible?overhead:center,1-Math.exp(-7*dt))
+    const bars=innerHeight<=540||innerWidth<=760?130:205
+    const available=Math.max(.46,1-bars/innerHeight)
+    const planZoom=Math.min((camera.top-camera.bottom)*available/9.25,(camera.right-camera.left)/10.6)
+    camera.zoom=T.MathUtils.damp(camera.zoom,plan.visible?planZoom:follow?1.72:zoom,8,dt)
+    camera.position.set(Math.sin(yaw)*15.65,follow?7.1:10.25,Math.cos(yaw)*15.65)
+    camera.position.lerp(planCamera,lift).add(aim)
     camera.lookAt(aim)
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
   }
   function toggle(){follow=!follow;yaw=Math.atan(.5);zoom=1;return follow}
   function orbit(delta:number){yaw=T.MathUtils.clamp(yaw+delta,.13,1.32)}
-  canvas.onwheel=e=>{e.preventDefault();if(!follow)zoom=T.MathUtils.clamp(zoom-e.deltaY*.001,.85,1.35)}
+  canvas.onwheel=e=>{e.preventDefault();if(!follow&&!plan.visible)zoom=T.MathUtils.clamp(zoom-e.deltaY*.001,.85,1.35)}
   const ray = new T.Raycaster(),
     plane = new T.Plane(new T.Vector3(0, 1, 0), 0);
   function ground(x: number, y: number) {
@@ -544,5 +573,5 @@ export function office(canvas: HTMLCanvasElement) {
     ray.setFromCamera(new T.Vector2(2*x/innerWidth-1,1-2*y/innerHeight),camera)
     return ray.intersectObject(primary).length>0||(extra.visible&&ray.intersectObject(extra).length>0)
   }
-  return { quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
+  return { manage,inspect,quality,updateFeed,computer,pos, frame, ground, orbit, toggle, angle:()=>yaw };
 }

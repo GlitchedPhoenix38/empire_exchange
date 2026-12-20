@@ -36,3 +36,11 @@ export function route(from:Point,to:Point):Point[]{
   for(let i=last;i>0;i=parent[i])path.unshift(nodes[i])
   return path
 }
+
+export function inspectTile(p:Point){
+  const col=Math.floor(p.x+4),row=Math.floor(p.z+3)
+  if(!(col>=0&&col<8&&row>=0&&row<6))return null
+  const x=col-3.5,z=row-2.5
+  const free=clear(x,z)&&Math.hypot(x-desk.x,z-desk.z)>1
+  return {x,z,free,name:String.fromCharCode(65+col)+(row+1)}
+}

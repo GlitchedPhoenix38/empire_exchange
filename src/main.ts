@@ -1,6 +1,6 @@
 import {platform} from "./platform"
 import { preferences } from "./preferences";
-import {desk,route,type Point} from "./navigation";
+import {desk,route,type Point,inspectTile} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
@@ -415,6 +415,20 @@ function launch() {
   let joyX = 0,
     joyY = 0,
     active: number | null = null;
+  let managing=false
+  function manage(on:boolean){
+    reset()
+    managing=on
+    document.body.classList.toggle("planning",on)
+    button("manage").setAttribute("aria-pressed",String(on))
+    el("plan").hidden=!on
+    el("cell").textContent="Inspect floor"
+    el("cellInfo").textContent="Select a tile to check the space"
+    view.manage(on)
+    if(on)button("done").focus()
+  }
+  button("manage").onclick=()=>manage(true)
+  button("done").onclick=()=>manage(false)
   let sprint=false
   const run=button('run')
   run.onclick=()=>{
@@ -490,6 +504,11 @@ function launch() {
   addEventListener("keydown", (e) => {
     if (terminal.open || holdings.open || menu.open || recovery.open || e.ctrlKey || e.metaKey || e.altKey)
       return;
+    if(e.code==="KeyB"&&!e.repeat){manage(!managing);return}
+    if(managing){
+      if(e.key==="Escape")manage(false)
+      return
+    }
     if (e.key === "Escape") {
       e.preventDefault();
       pause();
@@ -529,6 +548,7 @@ function launch() {
     drag={id:e.pointerId,start:e.clientX,x:e.clientX,y:e.clientY,moved:false}
   }
   canvas.onpointermove=e=>{
+    if(managing){canvas.style.cursor="crosshair";return}
     if(!drag){canvas.style.cursor=view.computer(e.clientX,e.clientY)?"pointer":"";return}
     if(drag.id!==e.pointerId)return
     if(Math.hypot(e.clientX-drag.start,e.clientY-drag.y)>7)drag.moved=true
@@ -537,6 +557,15 @@ function launch() {
   }
   canvas.onpointerup=e=>{
     if(!drag||drag.id!==e.pointerId)return
+    if(managing){
+      drag=undefined
+      const p=view.ground(e.clientX,e.clientY)
+      const selected=p&&inspectTile(p)
+      view.inspect(selected,!!selected?.free)
+      el("cell").textContent=selected?"Tile "+selected.name:"Inspect floor"
+      el("cellInfo").textContent=selected?(selected.free?"Open floor · 1 m²":"Reserved · keep clear"):"Select inside the suite"
+      return
+    }
     if(!drag.moved){
       if(view.computer(e.clientX,e.clientY)){
         drag=undefined;interact();pendingOpen=auto;return
@@ -623,7 +652,7 @@ function launch() {
           view.updateFeed(series,firms[selected].code);feedHistory=series;feedTick=game.tick
         }
         const prev = near;
-        near = view.frame(dt, dx, dz, game.upgraded,speed);
+        near = view.frame(dt, managing?0:dx, managing?0:dz, game.upgraded,speed);
         platform.play(true)
         if (prev !== near || !button("interact").textContent) {
           button("interact").textContent = near ? "Trade" : "Walk to desk";

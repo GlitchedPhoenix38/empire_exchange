@@ -645,3 +645,18 @@ header .pause{min-width:44px}
 #answers button{padding:6px}
 #jobStatus{color:#c2d2e6}
 #boot{position:fixed;inset:0;display:grid;place-items:center;background:#0c1930;color:var(--gold);font-weight:700;z-index:10;text-align:center;padding:20px}
+
+#tools{display:grid;justify-items:end;gap:7px}
+#tools button{width:100%}
+#tools kbd{margin-left:auto}
+.planning :is(.mission,#action,#stick,#tools,#intro,.news,#camera,#saving){display:none}
+#suite,#planBar{position:fixed;padding:12px 16px}
+#suite{left:max(var(--pad),env(safe-area-inset-left));top:calc(82px + var(--pad) + env(safe-area-inset-top));pointer-events:none}
+#planBar{left:50%;transform:translateX(-50%);bottom:max(var(--pad),env(safe-area-inset-bottom));width:min(92vw,425px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+#plan small{margin-bottom:3px}
+#cellInfo{font-size:.91rem}
+@media(max-height:540px),(max-width:760px){
+ #suite{top:calc(60px + env(safe-area-inset-top));padding:6px 9px;font-size:.84rem}
+ #planBar{padding:5px 11px;bottom:calc(6px + env(safe-area-inset-bottom))}
+}
+@media(max-height:360px){#tools button{min-height:38px}#tools{gap:4px}}

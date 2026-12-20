@@ -32,3 +32,7 @@ Grow from one rented room to a skyscraper. Link six clothing tiers, eight vehicl
 ## First trade guide
 
 The highlighted walk button routes to the terminal. Follow the gold outline through a buy, a sale and the monitor purchase. When a size is invalid or the selected firm is wrong, the guide can prepare a one-share order. Only the player's own Buy or Sell action places it. The guide ends at installation. Skip from the office or trading desk and resume in Pause before installation.
+
+## Starter suite · planning view
+
+Office or B lifts the camera over an eight-by-six floor. Columns run A–H from the shelf to the right edge and rows run 1–6 from the desk wall toward the entrance. The selection is a real ray intersection with the ground. The founder stays in place while market time continues. Exit using Done, Escape or B to return to the previous camera.

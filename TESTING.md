@@ -106,3 +106,9 @@ Private preview remains separate. When explicitly authorized, check a fresh gues
 ## V1.9 partial
 
 27 automated tests and both production builds passed. A local simulated Data transfer between Chromium profiles at 800×450 desktop and 844×390 emulated touch, both at 0.45 scale, migrated three issuers, preserved a partial sale and basis, recorded a $680 loss across two sales, earned the shortfall and installed the monitor in a nested iframe. Actual cross-device cloud sync and private preview remain unverified.
+
+Run `node qa/office.mjs` after the standalone build on port 4294 to test switching the camera, ray picking, returning to the desk and touch resizing. QA_CAPTURE=1 saves local review frames. QA_SCALE sets the optional test device scale.
+
+## V2.0 partial
+
+28 tests and standalone production build passed. Initial Chromium runs at 1100×675 and touch-emulated 667×375 entered the plan, selected a cell, exited and reached trading. The front row touched the bottom controls. Adjusted camera pitch and zoom to reserve space. Repeat visual check running.
