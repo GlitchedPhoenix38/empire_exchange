@@ -72,3 +72,7 @@ Run `node qa/trading.mjs` after the production build with Node 24 and the same o
 ## V1.4
 
 15 tests and production build passed. Headless Chromium with low graphics and 0.45 device scale loaded a shock, selected Nova, checked exposure, sold and upgraded at 1100×675 and touch-emulated 667×375, with width checks after resizing to phone, tablet and iframe dimensions. Corrected a test that expected mixed case on an uppercase label. The full-size software renderer timed out, so this is layout and functional coverage only.
+
+## V1.5
+
+18 automated tests and production build passed. Covered migration, losses, basis rounding, history limits, ex-dividend valuation and reload. Low graphics Chromium at 1100×675 and emulated 667×375 verified both trade rows, totals, upgrade and width checks, including phone and tablet resizes, at 0.45 device scale. An overlapping build invalidated an older tablet reload run. Repeat reload checks on a fixed build and keep dist unchanged during browser tests.

@@ -126,10 +126,30 @@ export function outlook(g: Game) {
   const shock = g.event === null ? null : shocks[g.event]
   return {cycle, moves:20-phase, shock, remaining:shock ? 13-phase : 0}
 }
+type Entry = {
+  tick:number
+  kind:"buy"|"sell"|"dividend"
+  firm:number
+  qty:number
+  unit:number
+  profit:number
+}
+function record(g:Game, entry:Entry){
+  g.activity.push(entry)
+  if(g.activity.length>40)g.activity.shift()
+}
+function validEntry(e:Entry,tick:number) {
+  return natural(e?.tick) && e.tick<=tick && ["buy","sell","dividend"].includes(e.kind)
+    && natural(e.firm) && e.firm<firms.length && natural(e.qty) && e.qty>0
+    && natural(e.unit) && e.unit>0 && natural(e.qty*e.unit) && Number.isSafeInteger(e.profit)
+}
 export function start() {
   return {
     version: 1,
-    marketVersion: 3,
+    marketVersion: 4,
+    realized: 0,
+    dividends: 0,
+    activity: [] as Entry[],
     event: null as number|null,
     cash: 100000,
     step: 0,
@@ -160,7 +180,7 @@ const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>3)throw new RangeError("Newer market")
+  if(s?.marketVersion>4)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -169,8 +189,12 @@ export function restore(raw: string | null): Game {
     s.event=null
     s.marketVersion=3
   }
+  if (s?.marketVersion===3)
+    Object.assign(s,{marketVersion:4,realized:0,dividends:0,activity:[]})
   if (
-    s?.version === 1 && s.marketVersion===3 &&
+    s?.version === 1 && s.marketVersion===4 &&
+    Number.isSafeInteger(s.realized) && natural(s.dividends) &&
+    Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
     natural(s.cash) &&
     natural(s.tick) &&
@@ -205,12 +229,17 @@ export function trade(g: Game, i: number, qty: number, buy: boolean) {
   if (!p || !natural(qty) || !qty) return null;
   const cost = quote(g, i) * qty;
   if (!natural(cost) || (buy ? cost > g.cash : qty > p.qty)) return null;
-  const basis = buy ? cost : Math.round(p.basis * (qty / p.qty));
+  // Integer half-up allocation even when the intermediate product exceeds 2^53.
+  const basis = buy ? cost : Number((BigInt(p.basis)*BigInt(qty)+BigInt(p.qty)/2n)/BigInt(p.qty))
+  const profit=buy?0:cost-basis
+  if (!Number.isSafeInteger(g.realized+profit) || (buy && !natural(p.basis+cost))) return null
   p.basis += buy ? basis : -basis;
   p.qty += buy ? qty : -qty;
   g.cash += buy ? -cost : cost;
   const bonus = (buy && g.step === 0) || (!buy && g.step === 1) ? reward(g) : 0;
-  return { cost, profit: buy ? 0 : cost - basis, bonus };
+  g.realized+=profit
+  record(g,{tick:g.tick,kind:buy?"buy":"sell",firm:i,qty,unit:quote(g,i),profit})
+  return {cost,profit,bonus}
 }
 export function install(g: Game) {
   if (g.step !== 2 || g.upgraded || g.cash < equipment) return false;
@@ -236,7 +265,16 @@ export function advance(g: Game, random=Math.random) {
     const next = Math.round(
       quote(g, j) * (1 + drift + (random() - 0.5) * cycle.noise),
     );
-    p.history.push(Math.max(500, Math.min(250000, next)));
+    const close=Math.max(500,Math.min(250000,next))
+    // Every shareholder receives the same cash per share removed from the quote.
+    const unit=(g.tick+1)%40===0 ? Math.min(close-500,Math.floor(close/200)) : 0
+    if(unit && p.qty){
+      const payment=unit*p.qty
+      g.dividends+=payment
+      g.cash+=payment
+      record(g,{tick:g.tick+1,kind:"dividend",firm:j,qty:p.qty,unit,profit:0})
+    }
+    p.history.push(close-unit)
     p.history.shift();
   });
   g.cash += g.upgraded ? 1200 : 0;

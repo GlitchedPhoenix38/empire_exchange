@@ -55,7 +55,7 @@ function saveStatus(){
   const previous=slot.fallback
   button('restore').hidden=!previous
   if(previous)button('restore').textContent='Restore backup · '+money(worth(previous.game))
-  if(!recovery.open){report.close();terminal.close();menu.close();holdings.close();recovery.showModal()}
+  if(!recovery.open){report.close();holdings.close();terminal.close();menu.close();recovery.showModal()}
 }
 function save(recover=false){
   const commit=()=>{
@@ -100,6 +100,18 @@ function portfolio(){
     }
   })
   if(game.upgraded)line('Second monitor',equipment)
+  el("returns").textContent="Realized "+money(game.realized)+" · Dividends "+money(game.dividends)
+  el("entries").replaceChildren(...game.activity.slice().reverse().map(e=>{
+    const row=document.createElement("div")
+    const name=document.createElement("b"),value=document.createElement("span")
+    const sale=e.kind==="sell"
+    name.textContent="Day "+(1+Math.floor((e.tick-Number(e.kind==="dividend"))/40))+" · "+e.kind.toUpperCase()+" "+firms[e.firm].code
+    value.textContent=e.qty+" × "+money(e.unit)+" = "+money(e.unit*e.qty)+(sale?" · P/L "+money(e.profit):"")
+    value.className=sale&&e.profit<0?"down":e.kind==="buy"?"":"up"
+    row.append(name,value)
+    return row
+  }))
+  if(!game.activity.length)el("entries").textContent="Your trades and daily dividends will appear here."
   el('balance').textContent='Net worth  '+money(worth(game))
 }
 function hud() {
@@ -271,8 +283,8 @@ function market() {
     "%";
   risk()
   el("owned").textContent =
-    p.qty + " shares held  ·  P/L " + money(p.qty * price - p.basis);
-  el("positionValue").textContent="Position "+money(p.qty*price)
+    p.qty + (p.qty===1?" share":" shares")+" held · P/L " + money(p.qty * price - p.basis);
+  el("positionValue").textContent="Position "+money(p.qty*price)+(p.qty?" · Avg "+money(Math.round(p.basis/p.qty))+" · Basis "+money(p.basis):"")
   const limit=Math.floor(game.cash/price)
   custom.setAttribute("aria-invalid",String(amount===null))
   const estimate=el('estimate')
@@ -380,6 +392,14 @@ function launch() {
   button('assets').onclick=()=>{
     reset();portfolio();holdings.showModal()
   }
+  button("history").onclick=()=>{
+    portfolio()
+    ;(el("ledger") as HTMLDetailsElement).open=true
+    button("goDesk").hidden=true
+    holdings.showModal()
+    el("ledger").scrollIntoView({block:"nearest"})
+  }
+  holdings.onclose=()=>{button("goDesk").hidden=false}
   button('goDesk').onclick=()=>{holdings.close();interact();pendingOpen=auto}
   function pause() {
     if (!terminal.open && !menu.open) {
@@ -485,7 +505,14 @@ function launch() {
       elapsed += activeSeconds;
       if (elapsed >= 3) {
         elapsed -= 3;
+        const previousDividends=game.dividends
         const bonus = advance(game);
+        const paid=game.dividends-previousDividends
+        if(paid){
+          const message="Dividend payment +"+money(paid)
+          if(terminal.open)el("receipt").textContent=message
+          else notice(message)
+        }
         save();
         hud();
         if (terminal.open) {

@@ -94,3 +94,56 @@ test('cycle phases repeat and sell-offs move unrelated quotes under neutral nois
   }
   assert.deepEqual(names,['Steady','Expansion','Sell-off','Recovery','Steady'])
 })
+
+test('realized gains and exact remaining basis survive history rollover',()=>{
+  const g=start()
+  trade(g,0,3,true)
+  g.positions[0].history[24]=4301
+  trade(g,0,1,true)
+  trade(g,0,1,false)
+  assert.equal(g.realized,76)
+  trade(g,0,3,false)
+  assert.equal(g.realized,303)
+  assert.equal(g.positions[0].basis,0)
+  for(let i=0;i<30;i++){
+    trade(g,0,1,true)
+    trade(g,0,1,false)
+  }
+  assert.equal(g.activity.length,40)
+  assert.equal(g.realized,303)
+  assert.deepEqual(restore(JSON.stringify(g)),g)
+  g.activity[0].qty=-1
+  assert.throws(()=>restore(JSON.stringify(g)))
+})
+test('daily dividend removes equal value from the quote and cannot repeat on reload',()=>{
+  const g=start()
+  g.tick=39
+  trade(g,0,3,true)
+  const before=g.cash
+  const control=structuredClone(g)
+  control.tick=38
+  advance(control,()=>.5)
+  advance(g,()=>.5)
+  const payout=g.cash-before
+  assert.ok(payout>0)
+  assert.equal(g.dividends,payout)
+  assert.equal(g.activity.at(-1).kind,'dividend')
+  assert.equal(worth(g),worth(control))
+  const loaded=restore(JSON.stringify(g))
+  advance(loaded,()=>.5)
+  assert.equal(loaded.cash,g.cash)
+  assert.equal(loaded.dividends,payout)
+})
+test('older portfolios start fresh realized totals without changing open losses',()=>{
+  const g=start()
+  trade(g,1,2,true)
+  const old={...g,marketVersion:3}
+  for(const field of ['activity','realized','dividends'])delete old[field]
+  const loaded=restore(JSON.stringify(old))
+  assert.deepEqual(loaded.positions,g.positions)
+  loaded.positions[1].history[24]-=330
+  trade(loaded,1,1,false)
+  assert.equal(loaded.realized,-330)
+  assert.equal(loaded.activity.length,1)
+  assert.equal(loaded.dividends,0)
+})

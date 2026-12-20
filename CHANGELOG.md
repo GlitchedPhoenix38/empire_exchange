@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V1.5 · 2026-12-20 · Dividends and trading activity
+
+Added persistent realized profit and dividends, a 40-entry trading history, average cost and remaining basis. Corrected the singular share label and switched partial sales to exact integer allocation. Dividend cash comes out of the closing quote. Older saves retain positions and start new totals at zero.
+
+18 automated tests and production build passed. Covered migration, losses, basis rounding, history limits, ex-dividend valuation and reload. Low graphics Chromium at 1100×675 and emulated 667×375 verified both trade rows, totals, upgrade and width checks, including phone and tablet resizes, at 0.45 device scale. An overlapping build invalidated an older tablet reload run. Repeat reload checks on a fixed build and keep dist unchanged during browser tests.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, index.html, qa/trading.mjs, src/main.ts, src/market.ts, src/style.css, tests/market.mjs. No files removed.
+
 ## V1.4 · 2026-12-20 · Market wire and risk reports
 
 Completed market cycles and supply events. The interactive report lists affected firms, live exposure and directional risk. Picking a symbol returns to its chart. Kept close controls visible while scrolling. Added browser coverage for saved events.

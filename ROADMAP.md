@@ -1,6 +1,6 @@
 # Development roadmap
 
-Current checkpoint V1.4. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
+Current checkpoint V1.5. Read CURRENT_PROGRESS.md and CHANGELOG.md for delivered work and outstanding checks. A range is complete only after its exit check.
 
 ## A · Playable office
 

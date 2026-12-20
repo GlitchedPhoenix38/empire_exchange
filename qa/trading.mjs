@@ -54,6 +54,12 @@ try {
     }
     if(process.env.QA_CAPTURE)await page.screenshot({path:'/tmp/desk'+Number(touch)+'.png',scale:'css'})
     await click('#sell')
+    await click('#history')
+    assert.match(await read('#entries'),/SELL NOVA/)
+    assert.match(await read('#entries'),/BUY NOVA/)
+    assert.match(await read('#returns'),/Realized/)
+    await check('#holdings')
+    await click('#holdings .close')
     await click('#upgrade')
     await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.upgraded,key)
     assert.deepEqual(errors,[])

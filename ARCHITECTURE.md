@@ -19,3 +19,7 @@ SaveSlot reads the original single game, envelope 2 and envelope 3. Writes use e
 ## V1.4 · Market format 3
 
 The market clock determines phase and shock duration. Store the selected event index so reload cannot draw another story. Keep the eight event definitions in their existing order. Old games resume on their saved tick with no shock until the next scheduled draw. Reject out-of-window events and unknown market versions.
+
+## V1.5 · Market format 4
+
+Persist signed realized profit and nonnegative dividends in cents. Keep the latest 40 buys, sells and dividend payments in chronological order. A record stores tick, issuer index, kind, share count, per-share cents and sale profit. Existing saves lack historical trades, so new counters start at zero on migration. Current holdings, cost basis and cash remain unchanged.

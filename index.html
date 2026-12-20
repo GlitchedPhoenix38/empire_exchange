@@ -46,7 +46,11 @@
     <dialog id="holdings" aria-labelledby="portfolioTitle">
       <div class="title"><div><small>Aurelia Exchange</small><h1 id="portfolioTitle">Portfolio</h1></div><button class="close" aria-label="Close portfolio">×</button></div>
       <div id="breakdown"></div>
-      <p id="balance"></p><button id="goDesk" class="green">Open trading desk</button>
+      <p id="balance"></p>
+      <div id="returns"></div>
+      <details id="ledger"><summary>Trading activity</summary>
+        <div id="entries"></div>
+      </details><button id="goDesk" class="green">Open trading desk</button>
     </dialog>
     <div id="notice" role="status" hidden></div>
     <div id="stick" aria-label="Move"><div></div></div>
@@ -98,7 +102,7 @@
         </section>
       </div>
       <footer>
-        <div id="receipt" role="status"></div>
+        <div><div id="receipt" role="status"></div><button id="history">Trading activity</button></div>
         <button id="upgrade"></button>
       </footer>
     </dialog>
