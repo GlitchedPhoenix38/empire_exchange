@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.5 partial · 2026-12-20 · Payroll simulation and migration
+
+Added paid work, opt-in renewal, morale recovery, role-specific earnings and Dev's forecast. Format 9 imports format 8 staff off shift and preserves envelope 3. No player controls yet. Next add shift quotes and renewal controls to Team, update the tutorial and HUD, then run browser QA including reload, stop and small touch screens.
+
+52 Node tests and both builds passed. Browser QA pending. Earlier clients protect these saves as future data. Existing hardware and cloud limitations remain.
+
+Files · src/payroll.ts, src/market.ts, tests/payroll.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals.
+
 ## V2.4 · 2026-12-20 · Employee walking, activities and reactions
 
 Added an articulated colleague, rolling chair, keyboard and mouse interactions, chart reading, standing breaks and quote and event cues. Updated assignment guidance. Isolated cacheable Three.js chunks. Largest file is 324.29 kB, without changing the warning threshold. Format 8 and envelope 3 remain unchanged.

@@ -1,6 +1,14 @@
-# Empire Exchange · V2.4
+# Empire Exchange · V2.5 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
+
+## V2.5 partial · 2026-12-20 · Payroll simulation and migration
+
+Added paid work, opt-in renewal, morale recovery, role-specific earnings and Dev's forecast. Format 9 imports format 8 staff off shift and preserves envelope 3. No player controls yet. Next add shift quotes and renewal controls to Team, update the tutorial and HUD, then run browser QA including reload, stop and small touch screens.
+
+52 Node tests and both builds passed. Browser QA pending. Earlier clients protect these saves as future data. Existing hardware and cloud limitations remain.
+
+Files · src/payroll.ts, src/market.ts, tests/payroll.mjs, tests/furnishings.mjs, AI_HANDOFF.md, CURRENT_PROGRESS.md and CHANGELOG.md. No removals.
 
 ## V2.4 · 2026-12-20 · Employee walking, activities and reactions
 
