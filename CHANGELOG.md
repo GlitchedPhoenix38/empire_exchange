@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.1 partial · 2026-12-20 · Placement validation and routing
+
+Added two-cell footprints, orientation and aisle checks, optional placement collision in navigation and market format 6 with an empty default layout. No placement buttons yet.
+
+31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
+
+Files · AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, src/navigation.ts, tests/placement.mjs. No files removed.
+
 ## V2.0 · 2026-12-20 · Elevated office management view
 
 Verified the revised planning camera clears the controls and shows the whole floor on desktop and phone. The previous partial checkpoint contains the camera, ray-picked inspection grid, input handling, tests and design notes. No purchases in this version.

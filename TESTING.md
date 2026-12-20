@@ -116,3 +116,7 @@ Run `node qa/office.mjs` after the standalone build on port 4294 to test switchi
 ## V2.0
 
 28 tests and the production build passed. Reviewed headless Chromium 1100×675 and emulated 667×375 frames at half device scale. Both selected a tile, exited and reached trading. The toolbar fit 360×740, 1024×768 and 640×320 after resize.
+
+## V2.1 partial
+
+31 tests and standalone build passed. Checked all 192 anchor and rotation combinations for desk access on accepted plans. Verified blocked areas, rotation, malformed layouts and migration. Browser checks pending placement UI.
