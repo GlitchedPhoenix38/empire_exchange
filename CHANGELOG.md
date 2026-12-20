@@ -2,6 +2,14 @@
 
 Newest first. Each entry represents a repository milestone. The earlier local 2D experiment is outside this history.
 
+## V2.2 partial · 2026-12-20 · Office purchase rules and routes
+
+Implemented multi-item validation, costs, server earnings, asset valuation, a monitor reserve and format 7 migration. Recovery now counts only liquid funds. The browser still offers just the planter at this checkpoint.
+
+36 Node tests and both production builds passed. Checked chair access, collisions, cancelled quotes, free moves, recovery, income, migration and backup preservation. Browser verification awaits the catalog and models.
+
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, src/navigation.ts, tests/furnishings.mjs. No files removed.
+
 ## V2.1 · 2026-12-20 · Planter placement on laptop and phone
 
 Expanded the office test to reload the saved planter, move it to a different tile, cancel and reopen the original position before returning to trading. Added an optional low graphics mode to browser QA and documented touch, keyboard and non-musical audio requirements. The runtime and save format are unchanged from the partial checkpoint.

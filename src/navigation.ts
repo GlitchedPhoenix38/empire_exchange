@@ -1,8 +1,11 @@
 export type Point={x:number,z:number}
 export const desk={x:-1.14,z:-.74}
-export type Placement=Point & {kind:'planter',turn:number}
+export const spans={planter:2,workstation:2,server:1,cabinet:1} as const
+export type Kind=keyof typeof spans
+export type Placement=Point & {kind:Kind,turn:number}
 export function footprint(item:Placement){
-  const dx=[1,0,-1,0][item.turn],dz=[0,1,0,-1][item.turn]
+  const extra=spans[item.kind]-1
+  const dx=extra*[1,0,-1,0][item.turn],dz=extra*[0,1,0,-1][item.turn]
   return {x:item.x+dx*.5,z:item.z+dz*.5,w:1+Math.abs(dx),d:1+Math.abs(dz)}
 }
 export function clear(x:number,z:number,items:Placement[]=[]){
@@ -62,16 +65,30 @@ export function inspectTile(p:Point){
 }
 
 export const spawn={x:.7,z:.5}
-export function validPlan(items:Placement[],player=spawn){
-  if(!Array.isArray(items)||items.length>1)return false
-  if(!items.length)return true
-  const item=items[0]
-  if(item?.kind!=='planter'||!Number.isInteger(item.turn)||item.turn<0||item.turn>3)return false
-  const anchor=inspectTile(item)
-  if(!anchor?.free||anchor.x!==item.x||anchor.z!==item.z)return false
+// The chair faces the monitor. Keep its approach accessible after every purchase or move.
+export function chairApproach(item:Placement){
   const b=footprint(item)
-  if(!inspectTile({x:2*b.x-item.x,z:2*b.z-item.z})?.free)return false
-  for(const source of [spawn,player]){
+  return {x:b.x+[0,-1,0,1][item.turn],z:b.z+[1,0,-1,0][item.turn]}
+}
+
+export function validPlan(items:Placement[],player:Point=spawn){
+  if(!Array.isArray(items)||items.length>Object.keys(spans).length)return false
+  const occupied=new Set<string>(),kinds=new Set<Kind>()
+  const sources=player===spawn?[spawn]:[spawn,player]
+  for(const item of items){
+    if(typeof item?.kind!=="string"||!Object.hasOwn(spans,item.kind)||kinds.has(item.kind))return false
+    if(!Number.isInteger(item.turn)||item.turn<0||item.turn>3)return false
+    const anchor=inspectTile(item)
+    if(!anchor?.free||anchor.x!==item.x||anchor.z!==item.z)return false
+    const b=footprint(item)
+    const end=inspectTile({x:2*b.x-item.x,z:2*b.z-item.z})
+    if(!end?.free||occupied.has(anchor.name)||occupied.has(end.name))return false
+    occupied.add(anchor.name)
+    occupied.add(end.name)
+    kinds.add(item.kind)
+    if(item.kind==='workstation')sources.push(chairApproach(item))
+  }
+  for(const source of sources){
     if(!clear(source.x,source.z,items)||!route(source,desk,items).length)return false
   }
   return true

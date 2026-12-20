@@ -1,4 +1,4 @@
-import {validPlan,type Placement} from "./navigation.ts"
+import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
     "name": "Solaris Energy",
@@ -147,7 +147,7 @@ function validEntry(e:Entry,tick:number) {
 export function start() {
   return {
     version: 1,
-    marketVersion: 6,
+    marketVersion: 7,
     layout: [] as Placement[],
     guided: true,
     realized: 0,
@@ -175,15 +175,28 @@ export function start() {
 }
 export type Game = ReturnType<typeof start>;
 export const quote = (g: Game, i: number) => g.positions[i].history.at(-1)!;
-export const worth = (g: Game) =>
+export const furnishings = {
+  planter:{name:"Planter",cost:0,detail:"Decorative greenery"},
+  workstation:{name:"Workstation",cost:35000,detail:"One staff seat"},
+  server:{name:"Server",cost:18000,detail:"Earns $3 per market tick"},
+  cabinet:{name:"File cabinet",cost:9000,detail:"Office decoration"},
+} satisfies Record<Kind,{name:string,cost:number,detail:string}>
+
+export function income(g:Game){
+  return (g.upgraded?1200:0)+(g.layout.some(i=>i.kind==="server")?300:0)
+}
+// Only cash and shares can actually fund recovery or a monitor.
+export const liquidValue = (g: Game) =>
   g.cash +
-  g.positions.reduce((n, p, i) => n + p.qty * quote(g, i), 0) +
+  g.positions.reduce((n, p, i) => n + p.qty * quote(g, i), 0)
+export const worth = (g:Game) =>
+  liquidValue(g) + g.layout.reduce((n,item)=>n+furnishings[item.kind].cost,0) +
   (g.upgraded ? equipment : 0);
 const natural = (v: number) => Number.isSafeInteger(v) && v >= 0;
 export function restore(raw: string | null): Game {
   if (raw === null) return start();
   const s = JSON.parse(raw);
-  if(s?.marketVersion>6)throw new RangeError("Newer market")
+  if(s?.marketVersion>7)throw new RangeError("Newer market")
   if(s?.version===1 && s.marketVersion===undefined && Array.isArray(s.positions) && s.positions.length===3){
     s.positions.push(...start().positions.slice(3))
     s.marketVersion=2
@@ -198,8 +211,13 @@ export function restore(raw: string | null): Game {
     Object.assign(s,{marketVersion:5,guided:s.step===0})
   if(s?.marketVersion===5)
     Object.assign(s,{marketVersion:6,layout:[]})
+  if(s?.marketVersion===6){
+    if(!Array.isArray(s.layout)||s.layout.length>1||s.layout.some((item:Placement)=>item?.kind!=="planter"))
+      throw Error("Invalid legacy layout")
+    s.marketVersion=7
+  }
   if (
-    s?.version === 1 && s.marketVersion===6 && validPlan(s.layout) && typeof s.guided==="boolean" &&
+    s?.version === 1 && s.marketVersion===7 && validPlan(s.layout) && typeof s.guided==="boolean" &&
     Number.isSafeInteger(s.realized) && natural(s.dividends) &&
     Array.isArray(s.activity) && s.activity.length<=40 && s.activity.every((e:Entry)=>validEntry(e,s.tick)) &&
     (s.event===null || (natural(s.event) && s.event<shocks.length && s.tick%20>=7 && s.tick%20<13)) &&
@@ -254,7 +272,7 @@ export function contract(g:Game){
   const lowest=Math.min(...firms.map((_,i)=>quote(g,i)))
   const floor=g.step===2 ? equipment : Math.max(equipment,lowest)
   if(g.step<2 && (g.cash>=lowest || g.positions.some(p=>p.qty)))return null
-  const due=floor-worth(g)
+  const due=floor-liquidValue(g)
   if(due<=0)return null
   return {due}
 }
@@ -307,7 +325,7 @@ export function advance(g: Game, random=Math.random) {
     p.history.push(close-unit)
     p.history.shift();
   });
-  g.cash += g.upgraded ? 1200 : 0;
+  g.cash += income(g);
   g.tick++;
   // Announce before the first affected quote. A reload keeps the original draw.
   if (g.tick%20===7) g.event=Math.floor(random()*shocks.length)
@@ -328,4 +346,23 @@ export function candles(points:number[],stride:number){
     bars.push({open:slice[0],close:slice.at(-1)!,low:Math.min(...slice),high:Math.max(...slice)})
   }
   return bars
+}
+
+// Quoting and confirming share the same validation. The preview never mutates the office.
+export function quotePlacement(g:Game,item:Placement,player?:Point){
+  const owned=g.layout.some(existing=>existing.kind===item.kind)
+  const layout=[...g.layout.filter(existing=>existing.kind!==item.kind),{...item}]
+  if(!validPlan(layout,player))return {error:"Blocked · keep aisles clear"} as const
+  const cost=owned?0:furnishings[item.kind].cost
+  if(cost>g.cash)return {error:"Not enough cash"} as const
+  if(cost&&!g.upgraded&&g.cash-cost<equipment)return {error:"Keep $350 for the monitor"} as const
+  return {layout,cost,owned}
+}
+
+export function placeItem(g:Game,item:Placement,player?:Point){
+  const quote=quotePlacement(g,item,player)
+  if("error" in quote)return false
+  g.cash-=quote.cost
+  g.layout=quote.layout
+  return true
 }

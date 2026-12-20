@@ -130,3 +130,7 @@ Run `node qa/office.mjs` after the standalone build on port 4294 to test switchi
 31 Node tests and standalone and CrazyGames production builds passed. Chromium with software WebGL passed the office workflow on 1100×675 mouse/keyboard and 667×375 emulated touch. The planter stayed at F5, 90° after cancelling a move to G4. Checked the toolbar at 360×740, 1024×768 and 640×320. The five-layout smoke test, standalone and simulated portal trading with and without recovery, nested handoff and official SDK localhost save, mute and failure checks passed. Used low graphics and device scales 0.4–0.5. No upload, private preview or hardware testing.
 
 Use QA_LITE=1 and QA_SCALE=0.4 with node qa/browser.mjs on slow software WebGL hosts. Leave both unset for standard graphics. Do not rebuild while any browser script uses the output.
+
+## V2.2 partial
+
+36 Node tests and both production builds passed. Checked chair access, collisions, cancelled quotes, free moves, recovery, income, migration and backup preservation. Browser verification awaits the catalog and models.

@@ -35,3 +35,7 @@ Boot resolves a provider before importing the game. Portal mode waits up to 12 s
 ## V2.1 · Layout and paths
 
 Market format 6 adds a layout array to existing offices. A placement stores an item kind, the world coordinates of its first tile center and a clockwise quarter turn. Coordinates are derived from a ground-plane ray. A preview never enters game state. Validation checks the grid, fixed furnishings, reserved approach, founder, spawn and a traversable route to the desk. The same footprint expands into navigation obstacles and path corners. The planter is a single movable item made of batched source geometry.
+
+## V2.2 · Multiple office items
+
+Market format 7 keeps envelope 3 and migrates validated format 6 planters without a charge. Older clients treat format 7 as future data. For a code rollback use an isolated origin or a copy of a matching earlier save. Never downgrade a live save by editing the version. Each item kind identifies one owned object in the starter suite. A preview replaces only that kind in a temporary layout. Revalidate when confirming, then replace the layout and debit cash together. Check both footprint cells, the founder and spawn routes, and the workstation chair approach. Use chairApproach for later staff assignment.

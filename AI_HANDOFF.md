@@ -1,18 +1,18 @@
-# Empire Exchange · V2.1
+# Empire Exchange · V2.2 partial
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
 
 ## Next task
 
-V2.2 · Add workstations, equipment and furnishings. Check purchase totals, route safety, free moves, old planter saves and the compact touch layout. Keep private preview deferred.
+Connect quotePlacement and placeItem to the Office interface. Render the full layout, update Portfolio and income, and repeat laptop and phone checks. Keep previews on CrazyGames deferred.
 
-## V2.1 · 2026-12-20 · Planter placement on laptop and phone
+## V2.2 partial · 2026-12-20 · Office purchase rules and routes
 
-Expanded the office test to reload the saved planter, move it to a different tile, cancel and reopen the original position before returning to trading. Added an optional low graphics mode to browser QA and documented touch, keyboard and non-musical audio requirements. The runtime and save format are unchanged from the partial checkpoint.
+Implemented multi-item validation, costs, server earnings, asset valuation, a monitor reserve and format 7 migration. Recovery now counts only liquid funds. The browser still offers just the planter at this checkpoint.
 
-31 Node tests and standalone and CrazyGames production builds passed. Chromium with software WebGL passed the office workflow on 1100×675 mouse/keyboard and 667×375 emulated touch. The planter stayed at F5, 90° after cancelling a move to G4. Checked the toolbar at 360×740, 1024×768 and 640×320. The five-layout smoke test, standalone and simulated portal trading with and without recovery, nested handoff and official SDK localhost save, mute and failure checks passed. Used low graphics and device scales 0.4–0.5. No upload, private preview or hardware testing.
+36 Node tests and both production builds passed. Checked chair access, collisions, cancelled quotes, free moves, recovery, income, migration and backup preservation. Browser verification awaits the catalog and models.
 
-Files · AGENTS.md, AI_HANDOFF.md, CHANGELOG.md, CURRENT_PROGRESS.md, KNOWN_ISSUES.md, README.md, ROADMAP.md, TESTING.md, qa/browser.mjs, qa/office.mjs. No files removed.
+Files · AI_HANDOFF.md, ARCHITECTURE.md, CHANGELOG.md, CURRENT_PROGRESS.md, ECONOMY.md, KNOWN_ISSUES.md, ROADMAP.md, TESTING.md, src/market.ts, src/navigation.ts, tests/furnishings.mjs. No files removed.
 
 ## Outstanding checks
 

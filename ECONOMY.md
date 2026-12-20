@@ -25,3 +25,7 @@ On a partial sale, allocate total remaining basis proportionally, rounding half 
 ## V1.7 · Recovery contract
 
 Until the monitor is installed, Aurelia Freight offers a free invoice check when the office has no shares and cannot afford even the cheapest issuer. After the first sale, it also appears when total marked wealth falls below $350. The fee fills only the current gap to $350, or the cheapest share if that costs more before the first sale. The fee changes with prices. A wrong answer or closing the job costs nothing. The contract never liquidates a position or consumes a goal reward.
+
+## V2.2 · Office purchases
+
+The starter suite holds one of each kind. A workstation costs $350 and provides one seat for future recruitment. A server costs $180 and earns $3 per active three-second market tick. A file cabinet costs $90. The planter is free. Repositioning is free and a purchase trades cash for an equal amount of book value. The server stacks with the second monitor. Only cash and marked shares count toward recovery. Until the second monitor is installed, paid furniture must leave at least $350 cash for it.
