@@ -2,6 +2,16 @@
 
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
 
+## V2.9 partial · 2026-12-28 · Rendered company checkpoint
+
+Re-ran the existing company progression path from the current develop checkpoint. Added a local browser-only QA harness that loads a tier-ten company earned entirely by the deterministic self-funded Sara path (512 active ticks), with all ten licenses, three furnished rooms, both research projects and one assigned employee. Each fresh Chromium context verifies actual WebGL draw calls, independent finishes and free room travel, portfolio breakdown, a reload in the studio, a buy and sale through the studio terminal, return to the original occupied desk, one paid shift and its reload, plus backup persistence. No real player saves or cloud traffic are used. Added a tiny original SVG favicon at a relative path: the previous missing /favicon.ico was reproduced as the only console error causing the room test to fail on this browser. Both builds now include it.
+
+64 Node tests and both production builds passed. Existing room QA passed at 1280×720 and emulated touch 320×568 and 568×320. Payroll/research QA passed at 1100×675, 568×320 and 360×740. Team/tutorial hire, pending reload, assignment, moved desk and trading passed at 1100×675 and 360×740. The new rendered harness passed all three full-company layouts: 1280×720, 360×740 and 667×375 (the latter two are emulated touch). Reviewed rendered starter, annex and studio frames.
+
+Software Chromium / SwiftShader, low graphics, 0.45 pixel scale, 2-second real-time diagnostic samples with WebGL2 draw counts: 36.4 frame callbacks/s for the unfurnished 1280×720 starter, then 26.1–27.5 for the three fully furnished rooms at that viewport; 38.2–41.3 at 360×740 and 36.2–39.2 at 667×375. Frame interval p95 was 50 ms in the three furnished desktop samples and 33.4 ms in the touch-emulated samples. Actual render submissions were observed in every run. This is an instrumented, short software-rendered diagnostic under concurrent workstation load, not RTX, device or low-end performance sign-off; it does not establish the 60/30 FPS targets. Uninterrupted longer movement/frame pacing, memory and full-resolution device checks remain pending. V2.9 stays partial; do not start V3.0 until the remaining performance check is assessed. Existing private preview, hardware and cloud limitations remain.
+
+Files · index.html, public/favicon.svg, qa/company-render.mjs, .gitignore, AI_HANDOFF.md, CURRENT_PROGRESS.md, CHANGELOG.md, ROADMAP.md, README.md, KNOWN_ISSUES.md, TESTING.md and ASSET_LICENSES.md. No simulation, audio, save-format, or gameplay changes; no files removed.
+
 ## V2.9 partial · 2026-12-20 · Company progression and endurance
 
 Added a self-funded progression harness covering all hires, two purchases of rooms, fully furnished offices, scheduled wages, both research projects and ten headquarters tiers. The 10,000-tick stress run saved every tick, reloaded every 25 ticks and traded across all twelve companies.

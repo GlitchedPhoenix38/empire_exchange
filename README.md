@@ -2,7 +2,7 @@
 
 Build a trading firm in Aurelia City. Begin with $1,000, an aging computer and a rented office. Read company news, place a trade, then turn profits into workstations, a team and a headquarters visible across the bay. All prices and companies are fictional.
 
-**V2.8 · Upgrade your headquarters** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
+**V2.9 partial · Company progression QA (V2.8 gameplay)** — Walk to your desk, trade twelve fictional stocks and buy a second monitor. Reach $2,000 net worth to complete all four opening goals. Standalone progress stays on the current browser origin. The wider city remains planned.
 
 The game imports V0.1 saves automatically. If recovery appears, choose the previous backup or play without saving. Close other tabs before reloading a conflict. Reload discards unsaved actions.
 

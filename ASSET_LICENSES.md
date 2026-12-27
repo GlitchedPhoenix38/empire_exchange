@@ -37,3 +37,7 @@ The network bays, rugs and harbor window are original procedural geometry in src
 ## V2.8 · Headquarters finishes
 
 The tier palettes, procedural rugs, curtains, molding and brass pins are authored for this project in src/headquarters.ts and src/office.ts. No external textures, audio or models.
+
+## V2.9 browser icon
+
+public/favicon.svg is an original geometric exchange-arrow icon authored for this project. It is a relative-path browser icon, not an imported image, and does not change the scene or portal cover.
