@@ -65,3 +65,7 @@ Market format 11 persists a room index and ordered annex and studio layouts. Kee
 ## V2.8 · Headquarters
 
 Format 12 adds hq.tier and a three-entry list of unlocked finish selections. Format 11 starts at tier one. All rooms share one license income stream and capital value. Tier is one-based. Finish indices are zero-based. A preview never mutates the game. Confirm checks the expected previous tier, eligibility and cash again. Rendering uses lazy shared batches for trim and toggles earned pins.
+
+## V2.9 founder rigid batching
+
+Merge only opaque primitives with matching material properties apart from color, preserving vertex normals, indices and the source material lighting. Transform geometry into the original animation group's local coordinates, not world coordinates. Keep head, torso, each eye, calf and arm pivot independently animated. Do not merge across those moving joints; torso batching selects only direct mesh children. Duplicate geometry can be disposed after a successful merge because the founder creates unique primitives; shared source materials must not be disposed. The camera, navigation, visual clock and simulation are unchanged.

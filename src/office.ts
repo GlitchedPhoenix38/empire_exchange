@@ -101,6 +101,48 @@ function batch(root: T.Group) {
   root.add(m);
   parts.forEach((g) => g.dispose());
 }
+// Unlike room batching, a moving joint needs geometry in its own local space.
+// Preserve indexed vertices and the source material's lighting parameters.
+// Only use on mesh() primitives whose materials differ solely by color.
+// Use recursive=false on a joint whose child joints animate independently.
+function batchRigid(root:T.Group,recursive=true){
+  const meshes:T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>[]=[]
+  const visit=(obj:T.Object3D)=>{
+    if(obj instanceof T.Mesh&&obj.material instanceof T.MeshStandardMaterial)meshes.push(obj)
+  }
+  if(recursive)root.traverse(visit)
+  else root.children.forEach(visit)
+  if(meshes.length<2)return
+  root.updateWorldMatrix(true,true)
+  const inverse=root.matrixWorld.clone().invert(),local=new T.Matrix4()
+  const parts=meshes.map(obj=>{
+    const geometry=obj.geometry.clone()
+    geometry.applyMatrix4(local.multiplyMatrices(inverse,obj.matrixWorld))
+    const count=geometry.attributes.position.count
+    if(!geometry.index){
+      const index=count>65535?new Uint32Array(count):new Uint16Array(count)
+      for(let i=0;i<count;i++)index[i]=i
+      geometry.setIndex(new T.BufferAttribute(index,1))
+    }
+    const colors=new Float32Array(count*3)
+    for(let i=0;i<colors.length;i+=3)obj.material.color.toArray(colors,i)
+    geometry.setAttribute('color',new T.BufferAttribute(colors,3))
+    return geometry
+  })
+  const geometry=mergeGeometries(parts)
+  parts.forEach(part=>part.dispose())
+  if(!geometry)return
+  const material=meshes[0].material.clone()
+  material.color.setHex(0xffffff)
+  material.vertexColors=true
+  const combined=new T.Mesh(geometry,material)
+  combined.castShadow=combined.receiveShadow=true
+  for(const obj of meshes){
+    obj.removeFromParent()
+    obj.geometry.dispose()
+  }
+  root.add(combined)
+}
 const navy = 0x243954,
   wood = 0xae6339,
   oak = 0xe1a35e,
@@ -180,6 +222,14 @@ function character(scene: T.Scene) {
   oval(face,hair,.277,.551,.154,.113,.11,.177).rotation.z=-.58
   oval(face,0xd89364,0,.206,.321,.047,.046,.042)
   mesh(face,new T.TorusGeometry(.096,.01,5,14,1.85),0x67372a,0,.203,.304).rotation.z=3.79
+  // The founder's face, eyelids, boots and sleeves are rigid inside their
+  // respective animated pivots. Keep calves, arms, eye scales, head and torso
+  // independent, rather than drawing each button, lock and shoe detail.
+  batchRigid(face)
+  eyes.forEach(eye=>batchRigid(eye))
+  knees.forEach(knee=>batchRigid(knee))
+  arms.forEach(arm=>batchRigid(arm))
+  batchRigid(torso,false)
   hero.rotation.y=.14
   let stride=0,phase=0,weight=0
   function animate(dt:number,dx:number,dz:number){
