@@ -74,6 +74,20 @@ try {
       assert.equal(await page.locator('#upgrade').isVisible(),false)
     }
     await page.locator('#buy.highlight').waitFor()
+    assert.match(await read('#buyPreviewTotal'),/1 share/)
+    assert.match(await read('#buyPreviewDetail'),/Cash after.*reward/)
+    assert.equal(await read('#sellPreviewTotal'),'Unavailable')
+    assert.equal(await page.locator('#sell').isDisabled(),true)
+    const qty=page.locator('#quantity')
+    await qty.fill('abc')
+    assert.equal(await qty.getAttribute('aria-invalid'),'true')
+    assert.equal(await page.locator('#buy').isDisabled(),true)
+    await qty.fill('1000000000')
+    assert.equal(await read('#buyPreviewTotal'),'Unavailable')
+    await page.locator('.qty button').last()[touch?'tap':'click']()
+    assert.match(await read('#buyPreviewTotal'),/shares/)
+    await qty.fill('1')
+    await check('.order-preview')
     await click('#bulletin')
     assert.match(await read('#story'),/Chip deliveries stall/)
     await check('#report')
@@ -82,6 +96,15 @@ try {
     assert.match(await read('#ticker'),/Nova Robotics/i)
     await click('#buy')
     await page.locator('#sell.highlight').waitFor()
+    assert.match(await read('#sellPreviewTotal'),/1 share/)
+    assert.match(await read('#sellPreviewDetail'),/P\/L.*Cash after/)
+    assert.equal(await page.locator('#sell').isEnabled(),true)
+    if(!touch){
+      await qty.focus()
+      await page.keyboard.press('Tab')
+      assert.equal(await page.evaluate(()=>document.activeElement?.id),'buy')
+    }
+
     await click('#bulletin')
     assert.match(await read('#exposure'),/Technology holdings · \$[1-9]/)
     await click('#report .close')
@@ -90,9 +113,14 @@ try {
       for(const [width,height] of [[360,740],[1024,768],[800,450]]){
         await page.setViewportSize({width,height})
         await check('#terminal')
+        await check('.order-preview')
+        if(process.env.QA_CAPTURE){
+          await page.locator('#buy').scrollIntoViewIfNeeded()
+          await page.screenshot({path:process.env.QA_CAPTURE+'/order-ticket-'+width+'.png',scale:'css'})
+        }
       }
     }
-    if(process.env.QA_CAPTURE)await page.screenshot({path:'/tmp/desk'+Number(touch)+'.png',scale:'css'})
+    if(process.env.QA_CAPTURE)await page.screenshot({path:process.env.QA_CAPTURE+'/order-ticket-'+Number(touch)+'.png',scale:'css'})
     await click('#sell')
     await page.locator('#upgrade.highlight').waitFor()
     await click('#skipDesk')

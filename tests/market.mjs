@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   candles, quantity, start,
   restore,
-  trade,
+  trade, previewTrade,
   worth,
   advance,
   install,
@@ -160,3 +160,22 @@ test('skipping guidance never skips objectives or changes existing trades',()=>{
   assert.equal(migrated.step,1)
   assert.equal(migrated.positions[0].qty,1)
 })
+
+test("order preview is read-only and agrees with executed buy and sell including reward",()=>{
+  const g=start();
+  for(const [q,buy] of [[3,true],[1,false],[2,false]]){
+    const before=structuredClone(g),p=previewTrade(g,0,q,buy);
+    assert.ok(p);
+    assert.deepEqual(g,before);
+    const actual=trade(g,0,q,buy);
+    assert.deepEqual(actual,{cost:p.cost,profit:p.profit,bonus:p.bonus});
+    assert.equal(g.cash,p.cashAfter);
+    assert.equal(g.positions[0].qty,p.quantityAfter);
+  }
+});
+test("preview rejects invalid or unaffordable orders without state mutation",()=>{
+  const g=start(),before=structuredClone(g);
+  for(const [i,q,buy] of [[0,0,true],[0,-1,true],[0,1,false],[0,1e12,true],[99,1,true],[0,1.5,true]])
+    assert.equal(previewTrade(g,i,q,buy),null);
+  assert.deepEqual(g,before);
+});

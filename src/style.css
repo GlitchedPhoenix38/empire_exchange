@@ -821,3 +821,17 @@ header .pause{min-width:44px}
   #intro button{padding-inline:6px;font-size:.8rem}
   #planBar{padding-inline:6px}
 }
+
+/* An executable order quote, not a second set of controls. */
+.order-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ticket{min-width:0;display:grid;gap:4px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#09182b;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.ticket small{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.ticket b{font-size:.86rem;color:#f0f5fc}
+.ticket span,.quote-note{font-size:.76rem;color:#c2d2e6;line-height:1.35}
+.buy-ticket{border-top:2px solid var(--mint)}
+.buy-ticket small{color:var(--mint)}
+.sell-ticket{border-top:2px solid #ff968f}
+.sell-ticket small{color:#ff968f}
+.quote-note{text-transform:none;letter-spacing:normal}
+@media(min-width:961px) and (min-height:800px){.order-preview{grid-template-columns:1fr}}
+@media(max-height:450px){.ticket{padding:5px;gap:2px}.quote-note{font-size:.7rem}}

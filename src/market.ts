@@ -271,7 +271,8 @@ function reward(g: Game) {
 export function saleBasis(p:Game["positions"][number],qty:number){
   return Number((BigInt(p.basis)*BigInt(qty)+BigInt(p.qty)/2n)/BigInt(p.qty))
 }
-export function trade(g: Game, i: number, qty: number, buy: boolean) {
+// Read-only executable quote; shares the same checks as trade.
+export function previewTrade(g: Game, i: number, qty: number, buy: boolean) {
   const p = g.positions[i];
   if (!p || !natural(qty) || !qty) return null;
   const cost = quote(g, i) * qty;
@@ -280,6 +281,15 @@ export function trade(g: Game, i: number, qty: number, buy: boolean) {
   const basis = buy ? cost : saleBasis(p,qty)
   const profit=buy?0:cost-basis
   if (!Number.isSafeInteger(g.realized+profit) || (buy && !natural(p.basis+cost))) return null
+  const bonus = (buy && g.step === 0) || (!buy && g.step === 1) ? rewards[g.step] : 0;
+  const cashAfter = g.cash + (buy ? -cost : cost) + bonus;
+  return {cost,basis,profit,bonus,cashAfter,quantityAfter:p.qty+(buy?qty:-qty)};
+}
+export function trade(g: Game, i: number, qty: number, buy: boolean) {
+  const preview=previewTrade(g,i,qty,buy);
+  if(!preview)return null;
+  const p=g.positions[i];
+  const {cost,basis,profit}=preview;
   p.basis += buy ? basis : -basis;
   p.qty += buy ? qty : -qty;
   g.cash += buy ? -cost : cost;

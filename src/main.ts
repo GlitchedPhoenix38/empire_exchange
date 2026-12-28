@@ -20,7 +20,7 @@ import {
   quote,
   rewards,
   targets,
-  trade,
+  trade, previewTrade,
   worth,
 } from "./market";
 
@@ -384,9 +384,18 @@ function market() {
   else if(!amount)estimate.textContent='Max buy '+limit+' · Max sell '+p.qty
   else if(amount>limit&&amount>p.qty)estimate.textContent='Can buy '+limit+' · Can sell '+p.qty
   else estimate.textContent='Total '+money(amount*price)+' · Can buy '+limit
-  button("buy").disabled =
-    orderSize(true) * price > game.cash || !orderSize(true);
-  button("sell").disabled = orderSize(false) > p.qty || !orderSize(false);
+  for(const buy of [true,false]){
+    const side=buy?'buy':'sell',n=orderSize(buy);
+    const preview=previewTrade(game,selected,n,buy);
+    button(side).disabled=!preview;
+    el(side+'PreviewTotal').textContent=preview
+      ? n+(n===1?' share · ':' shares · ')+money(preview.cost)
+      : 'Unavailable';
+    el(side+'PreviewDetail').textContent=preview
+      ? (buy?'':'P/L '+money(preview.profit)+' · ')+
+        'Cash after '+money(preview.cashAfter)+(preview.bonus?' (incl. '+money(preview.bonus)+' reward)':'')
+      : (amount===null?'Enter a valid quantity':buy&&(!n||n>limit)?'Insufficient buying power':!buy&&(!n||n>p.qty)?'Not enough shares':'Order outside supported range');
+  }
   const upgrade = button("upgrade");
   const recovery=contract(game)
   upgrade.hidden = game.step !== 2 && !recovery

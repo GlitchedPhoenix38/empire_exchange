@@ -1,5 +1,14 @@
 # Empire Exchange · V2.9 partial
 
+## V2.9 partial — 2026-12-28 — Executable trading order ticket
+
+The supplied reference 19 depicts a dedicated order-execution column. The previous screen showed one ambiguous quantity estimate, particularly in Max mode. The new compact buy/sell cards display the actual executable share count, gross quote, cash after order (including tutorial reward when applicable) and realized sale P/L. Invalid/insufficient orders show an unavailable state, with no newly invented economy data. The read-only preview and trade execution share validation and integer basis allocation; no save-format or economy changes. The desktop cards sit side by side on shorter displays, while the portrait layout scrolls with large retained Buy/Sell targets. No artwork, audio, packages or external media added.
+
+66 Node tests passed (including preview nonmutation, execution equivalence and rejection), TypeScript and both production builds passed. Actual isolated Chrome software-WebGL trading flow at 1100×675 desktop and 667×375 touch, including resized 360×740, 1024×768 and 800×450: invalid and oversized amounts, Max, keyboard navigation, buy/sell preview, guide, report, trade history and installation passed. Real desktop and portrait screenshots inspected. Repeated both desktop and touch trading paths using the locally simulated CrazyGames SDK and verified save isolation. Test-only fixtures, no actual player saves or portal traffic. The native RTX diagnostic from previous checkpoint remains valid for that exact checkpoint: 180 seconds total; 45.9–55.2% lower draw calls, equal triangles, no measured FPS gain at apparent scheduler cap. V2.9 remains partial pending actual device/user acceptance, not another milestone or a performance sign-off. No public deployment.
+
+Files: index.html, src/main.ts, src/market.ts, src/style.css, tests/market.mjs, qa/trading.mjs; docs. No removals. Next verify actual-person touch portrait and landscape flow, sustained device memory/frame pacing and first-session clarity before V3.0.
+
+
 Read [AGENTS.md](AGENTS.md), [CURRENT_PROGRESS.md](CURRENT_PROGRESS.md) and [CONTINUE_PROMPT.md](CONTINUE_PROMPT.md). Check the latest commit on [develop](https://github.com/GlitchedPhoenix38/empire_exchange/tree/develop) before editing. Preserve original references and saves. Keep main and deployment untouched.
 
 ## V2.9 partial · 2026-12-28 · Founder render submission reduction

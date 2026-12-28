@@ -222,6 +222,11 @@
           </div>
           <label class="custom">Shares<input id="quantity" inputmode="numeric" autocomplete="off" maxlength="12" value="1"></label>
           <div id="estimate"></div>
+          <div class="order-preview" aria-label="Order previews at current quote">
+            <div class="ticket buy-ticket"><small>Buy preview</small><b id="buyPreviewTotal"></b><span id="buyPreviewDetail"></span></div>
+            <div class="ticket sell-ticket"><small>Sell preview</small><b id="sellPreviewTotal"></b><span id="sellPreviewDetail"></span></div>
+          </div>
+          <small class="quote-note">Simulated market · at current quote</small>
           <div class="row">
             <button id="buy" class="green">Buy</button
             ><button id="sell">Sell</button>
