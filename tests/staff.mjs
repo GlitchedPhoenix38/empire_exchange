@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {start,placeItem,restore,worth,trade,staffReport} from '../src/market.ts'
-import {hire,assign,candidates,seatName} from '../src/staff.ts'
+import {hire,assign,candidates,seatName,recruitmentQuote} from '../src/staff.ts'
+import {shiftQuote,startShift} from '../src/payroll.ts'
 import {SaveSlot,key,backupKey} from '../src/storage.ts'
 
 const station={kind:'workstation',x:-1.5,z:1.5,turn:0}
@@ -76,4 +77,39 @@ test('V2.2 saves retain inventory, backup and guide choice. Invalid staff cannot
     assert.throws(()=>restore(JSON.stringify({...slot.game,employee})))
   }
   assert.throws(()=>restore(JSON.stringify({...start(),employee:{id:'leo',assigned:true}})))
+})
+
+test('recruitment budget is read-only and agrees with hire, assignment and first payroll quote',()=>{
+  for(const c of candidates){
+    const g=start()
+    assert.match(recruitmentQuote(g,c.id).issue,/workstation/)
+    assert.ok(placeItem(g,station))
+    const before=structuredClone(g),q=recruitmentQuote(g,c.id)
+    assert.deepEqual(g,before)
+    assert.equal(q.issue,'')
+    assert.ok(hire(g,c.id))
+    assert.equal(g.cash,q.cashAfterHire)
+    assert.ok(assign(g,c.id,seatName(g.layout)))
+    const payroll=shiftQuote(g)
+    assert.equal(q.shiftIssue,payroll.issue)
+    assert.equal(q.gross,payroll.gross)
+    assert.equal(q.net,payroll.net)
+    assert.equal(q.wage,payroll.wage)
+    assert.equal(startShift(g),!q.shiftIssue)
+    if(!q.shiftIssue)assert.equal(g.cash,q.cashAfterWage)
+  }
+})
+test('candidate preview distinguishes hire from optional first-wage affordability',()=>{
+  const g=start()
+  assert.equal(recruitmentQuote(g,'invalid'),null)
+  assert.ok(placeItem(g,station))
+  g.cash=47000
+  const q=recruitmentQuote(g,'leo')
+  assert.equal(q.issue,'')
+  assert.match(q.shiftIssue,/second monitor/)
+  assert.equal(q.cashAfterHire,35000)
+  g.cash--
+  assert.match(recruitmentQuote(g,'leo').issue,/second monitor/)
+  Object.assign(g,{upgraded:true,cash:12000})
+  assert.match(recruitmentQuote(g,'leo').shiftIssue,/cash/)
 })

@@ -1,5 +1,14 @@
 # Change history
 
+## V2.9 partial — 2026-12-28 — Recruitment budget preview
+
+Reference 21 inspires selected candidate details and a dedicated budget row, but not its placeholder department counts, skill percentages or unsupported training buttons. Candidate selection now previews cash remaining after hiring, the real first-shift wage, net sales after wage at full morale (10 ticks) and the cash needed for the first wage. A hire can be affordable while its optional first shift is not; the quote uses the same hireIssue and shiftQuote rules including the monitor reserve. A blocked hire shows unavailable cash and the existing reason; no staff seat is invented. Selection is read-only; assignment remains explicit. The panel hides the preview once hired, and the existing paid-shift/research tabs remain authoritative. No economy or save-format changes, asset/audio changes or packages.
+
+68 Node tests passed; two new tests check non-mutation, actual hire and first-shift equivalence and the reserve/affordability distinction. Both TypeScript production builds passed. Actual isolated Chrome software-WebGL hands-on tutorial and hire/assignment/reload/workstation-move/trading passed at 1100×675 desktop and 360×740 touch, with candidate selection by keyboard and touch. Initial 568×320 layout exposed an off-screen Hire action; compact horizontal details were corrected and the final checks passed at 320×568, 568×320, 667×375 and 800×450. Desktop and portrait/landscape screenshots inspected. Separate payroll, research, auto-break, cancellation and reload regression passed at 1100×675, 568×320 and 360×740; trading preview/regression passed at 1100×675 and 667×375 touch. Actual phone/user acceptance, wider sustained device testing and V2.9 completion remain pending. No portal, publication or real saves.
+
+Files: src/staff.ts, src/team.ts, index.html, src/style.css, tests/staff.mjs, qa/team.mjs and documentation. No removals. Next assess first-session playability and physical touch/low-memory devices before V3.0.
+
+
 ## V2.9 partial — 2026-12-28 — Executable trading order ticket
 
 The supplied reference 19 depicts a dedicated order-execution column. The previous screen showed one ambiguous quantity estimate, particularly in Max mode. The new compact buy/sell cards display the actual executable share count, gross quote, cash after order (including tutorial reward when applicable) and realized sale P/L. Invalid/insufficient orders show an unavailable state, with no newly invented economy data. The read-only preview and trade execution share validation and integer basis allocation; no save-format or economy changes. The desktop cards sit side by side on shorter displays, while the portrait layout scrolls with large retained Buy/Sell targets. No artwork, audio, packages or external media added.

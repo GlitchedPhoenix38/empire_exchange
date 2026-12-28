@@ -1,5 +1,6 @@
 import type {Game} from './market.ts'
 import {inspectTile,type Placement} from './navigation.ts'
+import {newPayroll,shiftQuote} from './payroll.ts'
 
 export const candidates=[
   {id:'leo',name:'Leo Thorne',role:'Junior trader',fee:12000,service:'Market breadth',
@@ -30,6 +31,20 @@ export function hireIssue(g:Game,id:string){
   if(g.cash<candidate.fee)return 'Earn more cash or sell shares to cover the fee.'
   if(!g.upgraded&&g.cash-candidate.fee<35000)return 'Keep $350 for the second monitor.'
   return ''
+}
+
+// Quote candidate economics from the exact hire and payroll rules, without mutation.
+export function recruitmentQuote(g:Game,id:string){
+  const candidate=candidates.find(c=>c.id===id)
+  if(!candidate)return null
+  const issue=hireIssue(g,id)
+  const cashAfterHire=g.cash-candidate.fee
+  const firstShift=shiftQuote({...g,cash:cashAfterHire,
+    employee:{id:candidate.id,assigned:true},payroll:newPayroll()})!
+  return {fee:candidate.fee,issue,cashAfterHire,
+    wage:firstShift.wage,net:firstShift.net,gross:firstShift.gross,
+    cashAfterWage:cashAfterHire-firstShift.wage,
+    shiftIssue:issue||firstShift.issue}
 }
 
 export function hire(g:Game,id:string){

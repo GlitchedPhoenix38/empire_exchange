@@ -1,7 +1,7 @@
 import {staffReport,firms,type Game} from './market'
 import {projects,beginResearch,researchIssue,scan} from './research'
-import {candidates,seatName,hireIssue,hire,assign} from './staff'
-import {terms,shiftQuote,startShift,stopRepeating} from './payroll'
+import {candidates,seatName,recruitmentQuote,hire,assign} from './staff'
+import {shiftQuote,startShift,stopRepeating} from './payroll'
 
 type Candidate=typeof candidates[number]
 const color=(n:number)=>'#'+n.toString(16).padStart(6,'0')
@@ -116,10 +116,21 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
   function render(){
     const g=state(),seat=seatName(g.layout),person=g.employee
     const c=candidates.find(entry=>entry.id===person?.id)??selected
-    const issue=hireIssue(g,c.id)
+    const q=recruitmentQuote(g,c.id)!
+    const issue=q.issue
     el('teamTitle').textContent=person?'Your team':'Recruitment'
     el('seatStatus').textContent=seat?'Starter suite · Desk '+seat:'Starter suite · No staff desk'
     el('roster').hidden=!!person
+    el('candidateQuote').hidden=!!person
+    el('candidateCash').textContent=q.issue?'Unavailable':money(q.cashAfterHire)
+    el('candidateWage').textContent=money(q.wage)
+    el('candidateNet').textContent='+'+money(q.net)
+    el('candidateBudget').textContent=q.issue
+      ? 'Full morale, 10-tick shift; requires hire and assignment.'
+      : q.shiftIssue
+        ? 'First shift blocked: '+q.shiftIssue
+        : 'After hire and first wage: '+money(q.cashAfterWage)+' · 10 ticks at full morale.'
+    el('candidateBudget').classList.toggle('down',!q.issue&&!!q.shiftIssue)
     cards.forEach((card,i)=>card.setAttribute('aria-pressed',String(candidates[i]===c)))
     if(el('portrait').dataset.person!==c.id){
       el('portrait').innerHTML=portrait(c)
@@ -131,7 +142,7 @@ export function teamPanel(state:()=>Game,money:(value:number)=>string,changed:()
     el('reportText').textContent=person?.assigned?staffReport(g,money):c.detail
     el('hireInfo').textContent=person?
       (person.assigned?'Assigned to '+seat+' · Report updates every 3s.':'Hired · Assign the seat for free to activate the report.'):
-      issue||'Permanent hire · '+money(g.cash-c.fee)+' left. Optional shifts cost '+money(terms[c.id].wage)+' each.'
+      issue||'Permanent hire · One starter staff seat. Optional paid shifts.'
     shifts(g)
     button('addDesk').hidden=!!seat
     const recruit=button('hire'),place=button('assign')

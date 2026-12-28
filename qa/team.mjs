@@ -21,7 +21,7 @@ try{
     const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).game,key)
     const ready=()=>page.waitForFunction(()=>document.querySelector('#interact').textContent)
     const capture=async name=>{
-      if(process.env.QA_CAPTURE)await page.screenshot({path:'/tmp/'+name+Number(touch)+'.png',scale:'css'})
+      if(process.env.QA_CAPTURE)await page.screenshot({path:process.env.QA_CAPTURE+'/'+name+Number(touch)+'.png',scale:'css'})
     }
     const fits=async s=>assert.ok(await page.locator(s).evaluate(e=>{
       const r=e.getBoundingClientRect()
@@ -71,20 +71,36 @@ try{
     await click('#manage')
     await click('#team')
     await fits('#recruit')
+    assert.match(await read('#candidateCash'),/Unavailable/)
+    assert.match(await read('#candidateBudget'),/requires hire and assignment/)
     await click('#addDesk')
     await click('#place')
     await click('#team')
-    await click('#roster button:nth-child(2)')
+    const preselect=await saved()
+    if(touch)await click('#roster button:nth-child(2)')
+    else {
+      await page.locator('#roster button:nth-child(2)').focus()
+      await page.keyboard.press('Enter')
+    }
+    assert.match(await read('#candidateWage'),/\$24/)
+    assert.match(await read('#candidateNet'),/\+\$22/)
+    assert.notEqual(await read('#candidateCash'),'Unavailable')
+    assert.match(await read('#candidateBudget'),/After hire and first wage/)
+    assert.deepEqual((await saved()).employee,preselect.employee)
+    assert.equal((await saved()).cash,preselect.cash)
     assert.match(await read('#hire'),/Sara.*180/)
     await capture('staff')
     for(const [width,height] of (touch?[[320,568],[568,320],[667,375]]:[[800,450]])){
       await page.setViewportSize({width,height})
       await fits('#recruit')
       await fits('#hire')
+      await fits('#candidateQuote')
+      await capture('candidate-'+width+'x'+height+'-')
     }
     await click('#hire')
     await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k)).game.employee?.id==='sara',key)
     assert.equal((await saved()).employee.assigned,false)
+    assert.ok(await page.isHidden('#candidateQuote'))
     await page.reload()
     await ready()
     assert.match(await read('#guideOpen'),/7\/12/)

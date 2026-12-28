@@ -835,3 +835,26 @@ header .pause{min-width:44px}
 .quote-note{text-transform:none;letter-spacing:normal}
 @media(min-width:961px) and (min-height:800px){.order-preview{grid-template-columns:1fr}}
 @media(max-height:450px){.ticket{padding:5px;gap:2px}.quote-note{font-size:.7rem}}
+
+/* Candidate decision ticket: actual payroll rules, never invented skill scores. */
+#candidateQuote:not([hidden]){display:grid;gap:6px;margin:0 0 8px;padding:8px;border:1px solid #bfa67766;border-radius:9px;background:#09182b}
+.candidate-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.candidate-metrics div{min-width:0;display:grid;gap:3px;padding:6px;border-radius:5px;background:#152940;overflow-wrap:anywhere}
+.candidate-metrics small{letter-spacing:normal;text-transform:none;color:#d3e2f2;font-size:.75rem}
+.candidate-metrics b{color:var(--gold);font-size:.9rem;font-variant-numeric:tabular-nums}
+#candidateNet{color:var(--mint)}
+#candidateBudget{margin:0;color:#d3e2f2;font-size:.8rem}
+#candidateBudget.down{color:#ff968f}
+@media(max-height:450px){#candidateQuote:not([hidden]){padding:4px;gap:3px;margin-bottom:3px}.candidate-metrics div{padding:3px;gap:1px}#candidateBudget{font-size:.74rem}}
+@media(max-height:450px) and (min-width:531px){
+  #recruit[open]:has(#roster:not([hidden])){display:grid;grid-template-columns:1fr 1.2fr;gap:6px;align-items:start}
+  #recruit:has(#roster:not([hidden])) .title,
+  #recruit:has(#roster:not([hidden])) #roster,
+  #recruit:has(#roster:not([hidden])) #offer{grid-column:1/-1;margin:0}
+  #recruit:has(#roster:not([hidden])) #profile{padding:3px 0;gap:5px}
+  #recruit:has(#roster:not([hidden])) #portrait{display:none}
+  #recruit:has(#roster:not([hidden])) #profile h2{font-size:1rem}
+  #recruit:has(#roster:not([hidden])) #profile p{font-size:.8rem}
+  #recruit:has(#roster:not([hidden])) #offer{padding-top:4px}
+  #recruit:has(#roster:not([hidden])) #roster svg{width:35px}
+}
