@@ -87,3 +87,18 @@ test('format 6 planter migrates once, keeps a rollback snapshot and rejects fore
   assert.throws(()=>restore(JSON.stringify({...start(),marketVersion:6,layout:[server]})))
   assert.throws(()=>restore(JSON.stringify({...start(),marketVersion:13})),RangeError)
 })
+
+test('placement diagnostics never charge or alter furniture until valid confirmation',()=>{
+  const g=start()
+  const before=structuredClone(g)
+  const blocked={...planter,x:3.5,turn:0}
+  assert.equal(quotePlacement(g,blocked).error,'Item extends outside the room')
+  assert.equal(placeItem(g,blocked),false)
+  assert.deepEqual(g,before)
+  assert.ok(placeItem(g,planter))
+  const occupied={...server,x:planter.x,z:planter.z}
+  const placed=structuredClone(g)
+  assert.equal(quotePlacement(g,occupied).error,'F5 is occupied')
+  assert.equal(placeItem(g,occupied),false)
+  assert.deepEqual(g,placed)
+})

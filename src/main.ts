@@ -8,7 +8,7 @@ import {shiftQuote} from './payroll'
 import {scan} from './research'
 import {platform} from "./platform"
 import { preferences } from "./preferences";
-import {desk,route,type Point,inspectTile,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
+import {desk,route,type Point,inspectTile,footprintLabel,type Placement,type Kind,spans,clear,spawn,chairApproach} from "./navigation";
 import { SaveSlot, key } from "./storage";
 import { office } from "./office";
 import {
@@ -503,7 +503,7 @@ function launch() {
     button("rooms").hidden=button("team").hidden=button("done").hidden=button("furnish").hidden=!!item
     view.inspect(null,false)
     view.furnish(roomLayout(game),item,valid,game.room?null:game.employee)
-    el("cell").textContent=item?furnishings[item.kind].name+" · "+inspectTile(item)?.name+" · "+(item.turn*90)+"°":"Inspect floor"
+    el("cell").textContent=item?furnishings[item.kind].name+" · "+footprintLabel(item)+" · "+(item.turn*90)+"°":"Inspect floor"
     const info=el("cellInfo")
     info.classList.toggle("down",!!item&&!valid)
     if(!quote){

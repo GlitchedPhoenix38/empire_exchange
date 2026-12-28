@@ -1,6 +1,6 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {validPlan,clear,footprint,route,desk,spawn,visible} from '../src/navigation.ts'
+import {validPlan,planIssue,footprintLabel,clear,footprint,route,desk,spawn,visible} from '../src/navigation.ts'
 import {start,restore} from '../src/market.ts'
 const item={kind:'planter',x:1.5,z:1.5,turn:0}
 test('rotate at grid edges and reject placing through founder, counter or desk aisle',()=>{
@@ -39,4 +39,17 @@ test('save migration leaves old furniture alone and rejects an invalid plan',()=
   assert.deepEqual(restore(JSON.stringify(g)),g)
   for(const bad of [null,[null],[item,item],[{...item,x:2}],[{...item,kind:"unknown"}]])
     assert.throws(()=>restore(JSON.stringify({...g,layout:bad})))
+})
+
+test('full footprint labels and specific placement reasons track actual geometry',()=>{
+  assert.equal(footprintLabel(item),'F5 / G5')
+  assert.equal(footprintLabel({...item,turn:1}),'F5 / F6')
+  assert.equal(footprintLabel({...item,x:3.5}),'H5 / outside')
+  assert.equal(planIssue([{...item,x:3.5}]),'Item extends outside the room')
+  assert.equal(planIssue([{...item,x:-1.5,z:-.5}]),'C3 is reserved')
+  assert.equal(planIssue([{...item,x:.5,z:.5}]),'Entrance needs space')
+  assert.equal(planIssue([item],{x:2.5,z:1.5}),'Founder needs space')
+  assert.equal(planIssue([item,{kind:'server',x:2.5,z:1.5,turn:0}]),'G5 is occupied')
+  assert.equal(planIssue([{kind:'workstation',x:-1.5,z:2.5,turn:0}]),'Staff chair needs space')
+  assert.equal(planIssue([item]),null)
 })

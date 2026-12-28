@@ -3,7 +3,7 @@ import {newPayroll,validPayroll,payrollTick,forecast} from './payroll.ts'
 import {newResearch,validResearch,researchTick} from './research.ts'
 import {rooms,roomLayout,layouts,validRooms} from './rooms.ts'
 import {licenseIncome,licenseValue,newHQ,validHQ} from './headquarters.ts'
-import {validPlan,type Placement,type Point,type Kind} from "./navigation.ts"
+import {validPlan,planIssue,type Placement,type Point,type Kind} from "./navigation.ts"
 export const firms = [
   {
     "name": "Solaris Energy",
@@ -389,7 +389,8 @@ export function quotePlacement(g:Game,item:Placement,player?:Point):PlacementQuo
   const current=roomLayout(g)
   const owned=current.some(existing=>existing.kind===item.kind)
   const layout=[...current.filter(existing=>existing.kind!==item.kind),{...item}]
-  if(!validPlan(layout,player))return {error:"Blocked · keep aisles clear"}
+  const issue=planIssue(layout,player)
+  if(issue)return {error:issue}
   const cost=owned?0:furnishings[item.kind].cost
   if(cost>g.cash)return {error:"Not enough cash"}
   if(cost&&!g.upgraded&&g.cash-cost<equipment)return {error:"Keep $350 for the monitor"}

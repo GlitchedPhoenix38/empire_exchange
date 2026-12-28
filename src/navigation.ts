@@ -80,25 +80,42 @@ export function chairApproach(item:Placement){
   return {x:b.x+[0,-1,0,1][item.turn],z:b.z+[1,0,-1,0][item.turn]}
 }
 
-export function validPlan(items:Placement[],player:Point=spawn){
-  if(!Array.isArray(items)||items.length>Object.keys(spans).length)return false
+// Keep every placement diagnostic on the same validation path used by saves and purchases.
+export function planIssue(items:Placement[],player:Point=spawn):string|null{
+  if(!Array.isArray(items)||items.length>Object.keys(spans).length)return "Invalid layout"
   const occupied=new Set<string>(),kinds=new Set<Kind>()
-  const sources=player===spawn?[spawn]:[spawn,player]
+  const sources:{point:Point,label:string}[]=[{point:spawn,label:"Entrance"}]
+  if(player!==spawn)sources.push({point:player,label:"Founder"})
   for(const item of items){
-    if(typeof item?.kind!=="string"||!Object.hasOwn(spans,item.kind)||kinds.has(item.kind))return false
-    if(!Number.isInteger(item.turn)||item.turn<0||item.turn>3)return false
+    if(typeof item?.kind!=="string"||!Object.hasOwn(spans,item.kind)||kinds.has(item.kind))return "Invalid layout"
+    if(!Number.isInteger(item.turn)||item.turn<0||item.turn>3)return "Invalid rotation"
     const anchor=inspectTile(item)
-    if(!anchor?.free||anchor.x!==item.x||anchor.z!==item.z)return false
+    if(!anchor||anchor.x!==item.x||anchor.z!==item.z)return "Choose a floor tile"
+    if(!anchor.free)return anchor.name+" is reserved"
     const b=footprint(item)
     const end=inspectTile({x:2*b.x-item.x,z:2*b.z-item.z})
-    if(!end?.free||occupied.has(anchor.name)||occupied.has(end.name))return false
+    if(!end)return "Item extends outside the room"
+    if(!end.free)return end.name+" is reserved"
+    for(const tile of [anchor,end]){
+      if(occupied.has(tile.name))return tile.name+" is occupied"
+    }
     occupied.add(anchor.name)
     occupied.add(end.name)
     kinds.add(item.kind)
-    if(item.kind==='workstation')sources.push(chairApproach(item))
+    if(item.kind==='workstation')sources.push({point:chairApproach(item),label:"Staff chair"})
   }
-  for(const source of sources){
-    if(!clear(source.x,source.z,items)||!route(source,desk,items).length)return false
+  for(const {point,label} of sources){
+    if(!clear(point.x,point.z,items))return label+" needs space"
+    if(!route(point,desk,items).length)return label+" needs a clear aisle"
   }
-  return true
+  return null
+}
+export function validPlan(items:Placement[],player:Point=spawn){
+  return planIssue(items,player)===null
+}
+export function footprintLabel(item:Placement){
+  const b=footprint(item),anchor=inspectTile(item)
+  const end=inspectTile({x:2*b.x-item.x,z:2*b.z-item.z})
+  if(!anchor)return "Outside room"
+  return spans[item.kind]===1?anchor.name:anchor.name+" / "+(end?.name??"outside")
 }
